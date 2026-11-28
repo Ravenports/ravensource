@@ -1,4 +1,4 @@
---- src/bootstrap/src/core/builder/cargo.rs.orig	2026-11-09 22:11:55 UTC
+--- src/bootstrap/src/core/builder/cargo.rs.orig	2026-11-25 14:51:28 UTC
 +++ src/bootstrap/src/core/builder/cargo.rs
 @@ -360,12 +360,13 @@ impl Cargo {
                  && !target.contains("xous")

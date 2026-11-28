@@ -1,5 +1,5 @@
-DEF[PORTVERSION]=	1.100.0
-DEF[RUSTX_BOOT]=	1.99.1
+DEF[PORTVERSION]=	1.100.1
+DEF[RUSTX_BOOT]=	1.100.0
 DEF[CURL_VERSION]=	7.88.0
 DEF[MBSD64_TARGET]=	EXTRACT_INFO(MIDNIGHT64_CC_TARGET)
 DEF[LIBC_PT1]=		155 158 164
@@ -200,15 +200,6 @@ pre-build-dragonfly:
 	${REINPLACE_CMD} -e '/__errno_location/d' \
 	${WRKSRC}/vendor/libc-0.2.${libcver}/src/unix/bsd/freebsdlike/dragonfly/errno.rs
 .endfor
-	# temporary hack: remove for 1.100.1 and later
-	(cd ${WRKDIR}/bootstrap/lib/rustlib//x86_64-unknown-dragonfly/lib/ && \
-		mv librustc_demangle-* /tmp && \
-		mv librustc_literal_escaper-* /tmp && \
-		mv librustc_std_workspace_alloc-* /tmp && \
-		mv librustc_std_workspace_core-* /tmp && \
-		mv librustc_std_workspace_std-* /tmp && \
-		rm librustc_* && \
-		mv /tmp/librustc_* .)
 
 pre-build-freebsd:
 	${LN} -s ${LOCALBASE}/toolchain/ravensys-gcc/lib/libstdc++.so \

@@ -1,4 +1,4 @@
---- library/std/src/sys/fs/unix.rs.orig	2026-11-09 22:11:55 UTC
+--- library/std/src/sys/fs/unix.rs.orig	2026-11-25 14:51:28 UTC
 +++ library/std/src/sys/fs/unix.rs
 @@ -322,7 +322,7 @@ fn get_path_from_fd(fd: c_int) -> Option
          run_path_with_cstr(&p, &readlink).ok()

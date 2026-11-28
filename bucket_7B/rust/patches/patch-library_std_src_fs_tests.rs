@@ -1,4 +1,4 @@
---- library/std/src/fs/tests.rs.orig	2026-11-09 22:11:55 UTC
+--- library/std/src/fs/tests.rs.orig	2026-11-25 14:51:28 UTC
 +++ library/std/src/fs/tests.rs
 @@ -180,6 +180,7 @@ fn file_test_io_seek_and_write() {
          target_os = "aix",
