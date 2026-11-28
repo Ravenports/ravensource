@@ -110,8 +110,8 @@ do
    echo "${1}" > "${RASSY}/${name}/version"
    echo "${manifest}" > "${RASSY}/${name}/components"
    cp -a "${RASSY}/raven/lib/rustlib/rust-installer-version" "${RASSY}/${name}/"
-   cp -a "${RASSY}/raven/lib/rustlib/manifest-${manifest}"  "${RASSY}/${name}/${manifest}/manifest.in"
-   transfer "${RASSY}/raven/lib/rustlib/manifest-${manifest}" "${RASSY}" "${RASSY}/${name}"
+   sed -e 's|/raven/||' "${RASSY}/raven/lib/rustlib/manifest-${manifest}" > "${RASSY}/${name}/${manifest}/manifest.in"
+   transfer "${RASSY}/raven/lib/rustlib/manifest-${manifest}" "${RASSY}" "${RASSY}/${name}/${manifest}"
    ${RINST}/target/debug/rust-installer script \
 	--product-name=Rust \
 	--rel-manifest-dir=rustlib \
