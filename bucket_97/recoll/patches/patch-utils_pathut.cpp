@@ -1,4 +1,4 @@
---- utils/pathut.cpp.orig	2026-10-23 07:49:11 UTC
+--- utils/pathut.cpp.orig	2026-11-25 17:05:24 UTC
 +++ utils/pathut.cpp
 @@ -63,6 +63,8 @@
  #include <stdio.h>
@@ -21,7 +21,7 @@
  
  #ifdef _WIN32
  static bool onwindows = true;
-@@ -546,10 +553,20 @@ std::string path_which(const std::string
+@@ -559,10 +566,20 @@ std::string path_which(const std::string
  std::string path_thisexecdir()
  {
      char pathbuf[PATH_MAX];
