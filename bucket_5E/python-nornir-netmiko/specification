@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	1.0.1
+DEF[PORTVERSION]=	1.1.0
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-nornir-netmiko
@@ -7,11 +7,11 @@ KEYWORDS=		python
 VARIANTS=		v14 v15
 SDESC[v14]=		Netmiko's plugins for Nornir (3.14)
 SDESC[v15]=		Netmiko's plugins for Nornir (3.15)
-HOMEPAGE=		https://github.com/ktbyers/nornir_netmiko
+HOMEPAGE=		https://pypi.org/project/nornir-netmiko/
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/13/16/63764c64087f14b2cd66f205da8570dfc13887ec43aa668de0c55a3ff92b
+SITES[main]=		PYPIWHL/c3/b3/21b7232176ac92e103075afa60668f5b76f03bc0c7188f25363794431db2
 DISTFILE[1]=		nornir_netmiko-${PORTVERSION}-py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -30,10 +30,13 @@ GENERATED=		yes
 DISTNAME=		nornir_netmiko-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
-# netmiko (>=4.0.0,<5.0.0)
+# netmiko>=4.8.0
+# nornir>=3.5.0
 
 [PY314].USES_ON=			python:v14,wheel
 [PY314].RUN_DEPENDS_ON=			python-netmiko:single:v14
+					python-nornir:single:v14
 [PY315].USES_ON=			python:v15,wheel
 [PY315].RUN_DEPENDS_ON=			python-netmiko:single:v15
+					python-nornir:single:v15
 
