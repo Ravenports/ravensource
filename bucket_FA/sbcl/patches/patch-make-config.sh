@@ -1,8 +1,8 @@
 Linux LARGEFILE option does not seem to build.
 
---- make-config.sh.orig	2026-09-26 13:30:05 UTC
+--- make-config.sh.orig	2026-11-29 12:14:47 UTC
 +++ make-config.sh
-@@ -301,7 +301,7 @@ case `uname` in
+@@ -323,7 +323,7 @@ case `uname` in
          ;;
      *BSD)
          case `uname` in
@@ -11,7 +11,7 @@ Linux LARGEFILE option does not seem to build.
                  sbcl_os="freebsd"
                  ;;
              GNU/kFreeBSD)
-@@ -595,7 +595,6 @@ case "$sbcl_os" in
+@@ -617,7 +617,6 @@ case "$sbcl_os" in
          # src/runtime/Config.foo-linux too.
          case "$sbcl_arch" in
  	    mips | arm | x86 | x86-64)

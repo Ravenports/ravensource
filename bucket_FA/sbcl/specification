@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	2.6.10
+DEF[PORTVERSION]=	2.6.11
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		sbcl
@@ -85,8 +85,8 @@ VAR_OPSYS[netbsd]=	MAKE_ENV=SBCL_PAXCTL="{{PAXCTL}} +m"
 [CONCURRENCY].CMAKE_ARGS_OFF=		--without-sb-thread
 [CONCURRENCY].CMAKE_ARGS_ON=		--with-sb-thread
 
-[SIMD].CMAKE_ARGS_ON=			--with-sb-simd
-[SIMD].CMAKE_ARGS_OFF=			--without-sb-simd
+[SIMD].CMAKE_ARGS_ON=			--with%-sb-simd
+[SIMD].CMAKE_ARGS_OFF=			--without%-sb-simd
 
 [CLISP].BUILD_DEPENDS_ON=		clisp:primary:std
 [CLISP].CMAKE_ARGS_ON=			--xc-host=clisp
