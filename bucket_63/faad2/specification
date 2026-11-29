@@ -1,6 +1,6 @@
-DEF[PORTVERSION]=	2.11.4
-DEF[DASH]=		-1
+DEF[PORTVERSION]=	2.12.0
 DEF[SOVERSION]=		${PORTVERSION}
+DEF[TAG]=		${PORTVERSION}
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		faad2
@@ -8,33 +8,35 @@ VERSION=		${PORTVERSION}
 KEYWORDS=		audio
 VARIANTS=		std
 SDESC[std]=		Freeware Advanced Audio Decoder version 2
-HOMEPAGE=		https://github.com/knik0/faad2
+HOMEPAGE=		https://github.com/FreewareAdvancedAudio/faad2
 CONTACT=		nobody
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		https://salsa.debian.org/multimedia-team/faad2/-/archive/debian/${PORTVERSION}${DASH}/
-DISTFILE[1]=		faad2-debian-${PORTVERSION}${DASH}.tar.gz:main
+SITES[main]=		GITHUB/FreewareAdvancedAudio:faad2:${TAG}
+DISTFILE[1]=		generated:main
 
-SPKGS[std]=		set primary tools dev man
+SPKGS[std]=		set primary dev man
 
 OPTIONS_AVAILABLE=	none
 OPTIONS_STANDARD=	none
 
 LICENSE=		GPLv2+:primary
-LICENSE_TERMS=		primary:{{WRKSRC}}/README
+LICENSE_TERMS=		primary:{{WRKDIR}}/TERMS
 LICENSE_FILE=		GPLv2+:{{WRKSRC}}/COPYING
 LICENSE_SCHEME=		solo
 
 FPC_EQUIVALENT=		audio/faad
 
-EXRUN[tools]=		primary
+BUILD_DEPENDS=		faac:dev:std
+BUILDRUN_DEPENDS=	faac:primary:std
 
 USES=			cpe cmake
 CPE_VENDOR=		audiocoding
-DISTNAME=		faad2-debian-${PORTVERSION}${DASH}
 SOVERSION=		${SOVERSION}
 
+post-extract:
+	${AWK} '/^## License/,EOF' ${WRKSRC}/README.md > ${WRKDIR}/TERMS
+
 post-install:
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/faad
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libfaad.so
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libfaad_drm.so
