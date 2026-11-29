@@ -1,6 +1,6 @@
---- storage.c.orig	2026-05-18 21:43:09 UTC
+--- storage.c.orig	2026-11-24 00:25:25 UTC
 +++ storage.c
-@@ -310,7 +310,11 @@ int storage_get_item(LIBEVENT_THREAD *t,
+@@ -311,7 +311,11 @@ int storage_get_item(LIBEVENT_THREAD *t,
          }
  
          // fill the header so we can get the full data + crc back.
