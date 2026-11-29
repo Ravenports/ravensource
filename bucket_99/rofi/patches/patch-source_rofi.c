@@ -1,6 +1,6 @@
---- source/rofi.c.orig	2026-11-10 17:07:26 UTC
+--- source/rofi.c.orig	2026-11-29 12:10:58 UTC
 +++ source/rofi.c
-@@ -39,6 +39,9 @@
+@@ -38,6 +38,9 @@
  #include <string.h>
  #include <sys/stat.h>
  #include <sys/types.h>
