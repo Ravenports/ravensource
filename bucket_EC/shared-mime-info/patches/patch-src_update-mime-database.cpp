@@ -1,6 +1,6 @@
---- src/update-mime-database.cpp.orig	2023-11-12 08:52:33 UTC
+--- src/update-mime-database.cpp.orig	2026-06-29 15:04:47 UTC
 +++ src/update-mime-database.cpp
-@@ -2159,7 +2159,7 @@ static void check_in_path_xdg_data(const
+@@ -2157,7 +2157,7 @@ static void check_in_path_xdg_data(const
  
  	env = getenv("XDG_DATA_DIRS");
  	if (!env)
