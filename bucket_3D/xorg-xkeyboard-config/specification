@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	2.48
+DEF[PORTVERSION]=	2.49
 DEF[XNAME]=		xkeyboard-config
 DEF[ALTNAME]=		xkeyboard-config
 # ----------------------------------------------------------------------------
@@ -12,8 +12,9 @@ HOMEPAGE=		https://www.x.org/
 CONTACT=		nobody
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		XORG/individual/data/${ALTNAME}
-DISTFILE[1]=		${ALTNAME}-${PORTVERSION}.tar.xz:main
+# SITES[main]=		XORG/individual/data/${ALTNAME}
+SITES[main]=		https://gitlab.freedesktop.org/${XNAME}/${XNAME}/-/archive/${XNAME}-${PORTVERSION}/
+DISTFILE[1]=		${XNAME}-${XNAME}-${PORTVERSION}.tar.bz2:main
 DIST_SUBDIR=		xorg
 
 SPKGS[std]=		set primary dev nls man
@@ -31,7 +32,7 @@ XORG_COMPONENTS=	x11
 GNOME_COMPONENTS=	libxslt
 CPE_VENDOR=		xkeyboard_config_project
 CPE_PRODUCT=		${ALTNAME}
-DISTNAME=		${ALTNAME}-${PORTVERSION}
+DISTNAME=		${XNAME}-${XNAME}-${PORTVERSION}
 MESON_ARGS=		-Dxorg-rules-symlinks=true
 			-Dcompat-rules=true
 FPC_EQUIVALENT=		x11/${ALTNAME}
