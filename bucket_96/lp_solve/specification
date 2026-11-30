@@ -3,7 +3,7 @@ DEF[PORTVERSION]=	5.5.2.14
 
 NAMEBASE=		lp_solve
 VERSION=		${PORTVERSION}
-REVISION=		1
+REVISION=		2
 KEYWORDS=		math
 VARIANTS=		std
 SDESC[std]=		Linear Programming Solver
@@ -52,9 +52,9 @@ do-install:
 		${STAGEDIR}${PREFIX}/bin
 	${INSTALL_DATA} ${WRKSRC}/lpsolve55/bin/ux64/liblpsolve55.a \
 		${STAGEDIR}${PREFIX}/lib
-	${INSTALL_LIB} ${WRKSRC}/lpsolve55/bin/ux64/liblpsolve55.so \
+	${INSTALL_LIB} ${WRKSRC}/lpsolve55/bin/ux64/liblpsolve55.so.1 \
 		${STAGEDIR}${PREFIX}/lib
-	${LN} -sf liblpsolve55.so ${STAGEDIR}${PREFIX}/lib/liblpsolve55.so.1
+	${LN} -sf liblpsolve55.so.1 ${STAGEDIR}${PREFIX}/lib/liblpsolve55.so
 	${MKDIR} ${STAGEDIR}${PREFIX}/include/lpsolve
 .for i in declare.h fortify.h ini.h lp_*.h lpkit.h lpsolve.h ufortify.h yacc_read.h
 	${INSTALL_DATA} ${WRKSRC}/${i} ${STAGEDIR}${PREFIX}/include/lpsolve
