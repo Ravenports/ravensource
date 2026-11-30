@@ -1,4 +1,4 @@
---- sal/osl/unx/uunxapi.cxx.orig	2026-04-24 19:21:51 UTC
+--- sal/osl/unx/uunxapi.cxx.orig	2026-11-09 22:45:30 UTC
 +++ sal/osl/unx/uunxapi.cxx
 @@ -618,6 +618,7 @@ std::string UnixErrnoString(int nErrno)
  #pragma clang diagnostic ignored "-Wdeprecated-pragma"

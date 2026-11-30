@@ -1,4 +1,4 @@
---- sysui/desktop/share/create_tree.sh.orig	2026-04-24 19:21:51 UTC
+--- sysui/desktop/share/create_tree.sh.orig	2026-11-09 22:45:30 UTC
 +++ sysui/desktop/share/create_tree.sh
 @@ -37,7 +37,7 @@ test -n "${OFFICE_PREFIX}" && office_pre
  office_root=${office_prefix}/${PREFIX}

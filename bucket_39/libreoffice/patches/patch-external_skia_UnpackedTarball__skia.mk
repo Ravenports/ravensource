@@ -1,14 +1,14 @@
---- external/skia/UnpackedTarball_skia.mk.orig	2026-04-24 19:21:51 UTC
+--- external/skia/UnpackedTarball_skia.mk.orig	2026-11-09 22:45:30 UTC
 +++ external/skia/UnpackedTarball_skia.mk
-@@ -23,7 +23,6 @@ skia_patches := \
+@@ -22,7 +22,6 @@ skia_patches := \
      windows-do-not-modify-logfont.patch.0 \
      windows-force-unicode-api.patch.0 \
      fix-without-gl.patch.1 \
 -    windows-typeface-directwrite.patch.1 \
      windows-raster-surface-no-copies.patch.1 \
-     fix-windows-dwrite.patch.1 \
      swap-buffers-rect.patch.1 \
-@@ -33,6 +32,9 @@ skia_patches := \
+     ubsan.patch.1 \
+@@ -31,6 +30,9 @@ skia_patches := \
      allow-no-es2restrictions.patch.1 \
      vk_mem_alloc.patch.1 \
      macosmetal.patch.1 \

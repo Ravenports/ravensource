@@ -1,6 +1,6 @@
---- drawinglayer/source/tools/primitive2dxmldump.cxx.orig	2026-04-24 19:21:51 UTC
+--- drawinglayer/source/tools/primitive2dxmldump.cxx.orig	2026-11-09 22:45:30 UTC
 +++ drawinglayer/source/tools/primitive2dxmldump.cxx
-@@ -13,6 +13,7 @@
+@@ -14,6 +14,7 @@
  #include <rtl/ustrbuf.hxx>
  #include <tools/stream.hxx>
  #include <tools/XmlWriter.hxx>

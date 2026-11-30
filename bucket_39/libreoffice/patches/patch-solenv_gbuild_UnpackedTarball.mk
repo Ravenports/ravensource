@@ -1,4 +1,4 @@
---- solenv/gbuild/UnpackedTarball.mk.orig	2026-04-24 19:21:51 UTC
+--- solenv/gbuild/UnpackedTarball.mk.orig	2026-11-09 22:45:30 UTC
 +++ solenv/gbuild/UnpackedTarball.mk
 @@ -23,6 +23,7 @@ $(GNUTAR) \
  	-x \
@@ -7,4 +7,4 @@
 +	--no-same-owner --no-same-permissions \
  	$(STRIP_COMPONENTS)=$(UNPACKED_STRIP_COMPONENTS) \
  	--no-same-owner \
- 	-f $(call gb_Helper_cyg_path,$(UNPACKED_TARBALL))
+ 	$(if $(EXCLUDE_PATTERN),--exclude=$(EXCLUDE_PATTERN)) \

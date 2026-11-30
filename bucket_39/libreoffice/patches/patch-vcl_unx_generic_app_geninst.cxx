@@ -1,14 +1,4 @@
-$NetBSD: patch-vcl_unx_generic_app_geninst.cxx,v 1.3 2022/08/22 13:58:32 ryoon Exp $
-
-Set "OS Environment" on NetBSD,same as FreeBSD.
-
-To Fix:
-Help -> About LibreOffice
- Environment: OS: unknown
-
-Tweaked by Yasushi Oshima, PR pkg/56048.
-
---- vcl/unx/generic/app/geninst.cxx.orig	2026-04-24 19:21:51 UTC
+--- vcl/unx/generic/app/geninst.cxx.orig	2026-11-09 22:45:30 UTC
 +++ vcl/unx/generic/app/geninst.cxx
 @@ -22,7 +22,7 @@
  #if defined(LINUX)
@@ -18,8 +8,8 @@ Tweaked by Yasushi Oshima, PR pkg/56048.
 +#if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__NetBSD__)
  #  include <sys/utsname.h>
  #endif
- #if defined(EMSCRIPTEN)
-@@ -75,14 +75,18 @@ OUString SalGenericInstance::getOSVersio
+ #if defined(__EMSCRIPTEN__)
+@@ -62,14 +62,18 @@ OUString SalGenericInstance::getOSVersio
          }
          fclose( pVersion );
      }
@@ -40,11 +30,11 @@ Tweaked by Yasushi Oshima, PR pkg/56048.
      while ( nIndex++ < aKernelVer.getLength() )
      {
          const char c = stName.release[ nIndex ];
-@@ -90,6 +94,7 @@ OUString SalGenericInstance::getOSVersio
+@@ -77,6 +81,7 @@ OUString SalGenericInstance::getOSVersio
              break;
      }
      aKernelVer = OUString::createFromAscii(stName.sysname) + " " + aKernelVer.copy(0, nIndex);
 +#endif
- #elif defined(EMSCRIPTEN)
-     aKernelVer = u"Emscripten "_ustr + OUString::number(__EMSCRIPTEN_major__) + u"."_ustr
-                  + OUString::number(__EMSCRIPTEN_minor__) + u"."_ustr
+ #elif defined(__EMSCRIPTEN__)
+ #if defined __EMSCRIPTEN_MAJOR__
+     aKernelVer = u"Emscripten "_ustr + OUString::number(__EMSCRIPTEN_MAJOR__) + u"."_ustr

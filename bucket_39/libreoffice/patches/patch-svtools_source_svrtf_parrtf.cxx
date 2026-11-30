@@ -1,6 +1,6 @@
---- svtools/source/svrtf/parrtf.cxx.orig	2026-04-24 19:21:51 UTC
+--- svtools/source/svrtf/parrtf.cxx.orig	2026-11-09 22:45:30 UTC
 +++ svtools/source/svrtf/parrtf.cxx
-@@ -52,6 +52,7 @@ SvRTFParser::~SvRTFParser()
+@@ -53,6 +53,7 @@ SvRTFParser::~SvRTFParser()
  {
  }
  
