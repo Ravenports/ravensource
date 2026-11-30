@@ -94,15 +94,14 @@ BUILD_DEPENDS=		bash:primary:std
 			unixODBC:dev:std
 			neon:dev:std
 			argon2:dev:std
-			coinmp:dev:std
 			zxcvbn-c:dev:std
 			redland:dev:std
 			hunspell:dev:std
 			hyphen:dev:std
 			libvisio:dev:std
 			md4c:dev:std
+			lp_solve:dev:std
 BUILDRUN_DEPENDS=	clucene:single:std
-			coinmp:primary:std
 			glew:primary:std
 			gstreamer1:primary:std
 			gstreamer1-plugins-base:primary:std
@@ -130,7 +129,7 @@ BUILDRUN_DEPENDS=	clucene:single:std
 			libwpg:primary:std
 			libwps:primary:std
 			libzmf:single:std
-			lp_solve:single:std
+			lp_solve:primary:std
 			mythes:single:std
 			neon:primary:std
 			nspr:primary:std
@@ -184,6 +183,7 @@ CONFIGURE_ARGS=		--enable-gtk3
 			--disable-dconf
 			--disable-zxing
 			--disable-eot
+			--disable-coinmp
 			--exec-prefix={{PREFIX}}
 			--with-boost={{LOCALBASE}}
 			--with-vendor="Ravenports"
@@ -207,6 +207,7 @@ CONFIGURE_ARGS=		--enable-gtk3
 			--with-system-postgresql
 			--with-system-mariadb
 			--with-system-frozen
+			--with-system-lpsolve
 			--with-system-libcmis=no
 			--with-system-dragonbox=no
 			--with-system-libfixmath=no
