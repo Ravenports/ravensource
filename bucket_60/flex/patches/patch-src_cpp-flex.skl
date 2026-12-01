@@ -1,0 +1,12 @@
+--- src/cpp-flex.skl.orig	2026-12-01 11:03:58 UTC
++++ src/cpp-flex.skl
+@@ -283,7 +283,9 @@ m4_ifdef( [[M4_YY_ALWAYS_INTERACTIVE]],
+ #if defined(__STRICT_ANSI__) && !(defined(_POSIX_C_SOURCE) || \
+     defined(_XOPEN_SOURCE) || defined(_POSIX_SOURCE))
+ # include <stdio.h>
++# ifndef fileno
+ extern int fileno(FILE *);
++# endif
+ #endif]])]])
+ #include <stdio.h>
+ #include <string.h>
