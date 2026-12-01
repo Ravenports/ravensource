@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	2.7.12
+DEF[PORTVERSION]=	2.7.14
 DEF[SOVERSION]=		2.0.0
 # ----------------------------------------------------------------------------
 
@@ -29,13 +29,12 @@ LICENSE_SCHEME=		solo
 FPC_EQUIVALENT=		textproc/flex
 
 BUILD_DEPENDS=		help2man:primary:std
-BUILDRUN_DEPENDS=	m4:primary:std
+
 
 USES=			cpe bison gmake libtool mbsdfix
 CPE_VENDOR=		westes
 MUST_CONFIGURE=		gnu
 CONFIGURE_ARGS=		--includedir={{PREFIX}}/include/flex
-CONFIGURE_ENV=		M4={{LOCALBASE}}/bin/gm4
 INSTALL_TARGET=		install-strip
 SOVERSION=		${SOVERSION}
 CPE_VENDOR=		flex_project
@@ -57,6 +56,9 @@ CVE_FIXED=		CVE-2019-6293
 					--enable-shared
 [RAVENSYS].CONFIGURE_ARGS_ON=		--disable-nls
 					--disable-shared
+[RAVENSYS].CONFIGURE_ENV_ON=		M4=/usr/bin/gm4
+[RAVENSYS].CONFIGURE_ENV_OFF=		M4={{LOCALBASE}}/bin/gm4
+[RAVENSYS].BUILDRUN_DEPENDS_OFF=	m4:primary:std
 
 post-patch:
 	${REINPLACE_CMD} -Ee 's/tests//' \
