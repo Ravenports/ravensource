@@ -5,12 +5,11 @@ DEF[FORMAT_TAG]=	v4.8
 DEF[SQLITE_VER]=	3.44.2
 DEF[SQLITE_LONGVER]=	${SQLITE_VER:S/.//:S/./0/}00
 DEF[SQLITE_YEAR]=	2023
-DEF[PY3_DEFAULT]=	EXTRACT_VERSION(PYTHON3_DEFAULT)
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		rvn
 VERSION=		${PORTVERSION}
-REVISION=		2
+REVISION=		3
 KEYWORDS=		raven
 VARIANTS=		std
 SDESC[std]=		Ravenports binary package manager
@@ -52,7 +51,7 @@ USES=			pkgconfig zstd:build zlib:build gprbuild
 MAKE_ENV=		WRKSRC={{WRKSRC}}
 			RVNUSER=rvnsign
 			RVNGROUP=rvnsign
-			PY3COMMAND={{LOCALBASE}}/bin/python${PY3_DEFAULT}
+			PY3COMMAND={{LOCALBASE}}/bin/python3
 			PROCESSORS={{MAKE_JOBS_NUMBER}}
 INFRASTRUCTURE=		yes
 SET_DEBUGGING_ON=	yes
