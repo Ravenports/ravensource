@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	4.1.0
 
 NAMEBASE=		ctwm
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		x11_wm
 VARIANTS=		std
 SDESC[std]=		Window manager that iterated on twm
@@ -27,6 +28,7 @@ LICENSE_SCHEME=		solo
 USES=			cmake jpeg
 XORG_COMPONENTS=	x11 xft xinerama xmu xpm xext xrandr
 CMAKE_ARGS=		-DMANDIR:STRING="share/man"
+			-DFORCE_PREGEN_FILES:BOOL=ON
 
 post-patch:
 	${REINPLACE_CMD} 's!__PREFIX__!${PREFIX}!g' \
