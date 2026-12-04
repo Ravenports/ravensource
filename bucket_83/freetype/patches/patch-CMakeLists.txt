@@ -1,0 +1,14 @@
+--- CMakeLists.txt.orig	2026-10-11 05:38:17 UTC
++++ CMakeLists.txt
+@@ -574,11 +574,6 @@ if (BUILD_SHARED_LIBS)
+       # libtool does not define its internal `soname_spec` variable
+       # for OpenBSD. So skipping the SOVERSION option.
+       VERSION ${LIBTOOL_CURRENT}.${LIBTOOL_REVISION})
+-  elseif (CMAKE_SYSTEM_NAME STREQUAL "NetBSD")
+-    # For NetBSD, libtool follows `sunos` version type.
+-    set_target_properties(freetype PROPERTIES
+-      VERSION ${LIBTOOL_CURRENT}.${LIBTOOL_REVISION}
+-      SOVERSION ${LIBTOOL_CURRENT})
+   else ()
+     set_target_properties(freetype PROPERTIES
+       VERSION ${LIBRARY_VERSION}
