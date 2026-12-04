@@ -1,7 +1,8 @@
-DEF[PORTVERSION]=	4.6.10
-DEF[SOVERSION]=		19.1.10
-DEF[SO_WIRETAP]=	16.0.10
-DEF[SO_WSUTIL]=		17.0.0
+DEF[PORTVERSION]=	5.0.0
+DEF[SOVERSION]=		20.0.0
+DEF[SO_WIRETAP]=	17.0.0
+DEF[SO_WSUTIL]=		18.0.0
+DEF[SO_UIQT]=		0.0.0
 DEF[PLUGIN_VER]=	${PORTVERSION:R}
 # ----------------------------------------------------------------------------
 
@@ -48,7 +49,7 @@ BUILD_DEPENDS=		bison:primary:std
 			opus:dev:std
 			qt6-qtbase:dev:std
 			qt6-qttools:set:std
-			qt6-qt5compat:dev:std
+			qt6-qtsvg:dev:std
 			ruby-asciidoctor:single:ruby_default
 			snappy:dev:std
 			speexdsp:dev:std
@@ -65,7 +66,7 @@ BUILDRUN_DEPENDS=	brotli:primary:std
 			minizip:primary:std
 			opus:primary:std
 			qt6-qtbase:primary:std
-			qt6-qt5compat:primary:std
+			qt6-qtsvg:primary:std
 			snappy:primary:std
 			speexdsp:primary:std
 
@@ -100,8 +101,10 @@ INSTALL_REQ_TOOLCHAIN=	yes
 SOVERSION=		${SOVERSION}
 PLIST_SUB=		SO_WIRETAP=${SO_WIRETAP}
 			SO_WSUTIL=${SO_WSUTIL}
+			SO_UIQT=${SO_UIQT}
 			MAJ_WIRETAP=${SO_WIRETAP:R:R}
 			MAJ_WSUTIL=${SO_WSUTIL:R:R}
+			MAJ_UIQT=${SO_UIQT:R:R}
 			PLUGIN_VER=${PLUGIN_VER}
 
 # USES=cmake + qt6 don't play nice together wrt DESTDIR
