@@ -1,4 +1,4 @@
---- roms/u-boot/include/compiler.h.orig	2026-09-29 13:35:22 UTC
+--- roms/u-boot/include/compiler.h.orig	2026-10-28 20:01:54 UTC
 +++ roms/u-boot/include/compiler.h
 @@ -14,6 +14,7 @@
      defined(__NetBSD__)  || \
