@@ -1,4 +1,4 @@
---- src/nvim/os/proc.c.orig	2026-08-23 16:59:44 UTC
+--- src/nvim/os/proc.c.orig	2026-10-09 15:05:39 UTC
 +++ src/nvim/os/proc.c
 @@ -15,13 +15,13 @@
  # include <tlhelp32.h>

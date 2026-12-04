@@ -1,6 +1,6 @@
 Rename structure to avoid name collision on solaris.
 
---- src/nvim/lib/queue_defs.h.orig	2026-08-23 16:59:44 UTC
+--- src/nvim/lib/queue_defs.h.orig	2026-10-09 15:05:39 UTC
 +++ src/nvim/lib/queue_defs.h
 @@ -21,9 +21,9 @@
  
