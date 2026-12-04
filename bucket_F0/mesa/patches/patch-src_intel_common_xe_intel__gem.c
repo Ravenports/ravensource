@@ -1,4 +1,4 @@
---- src/intel/common/xe/intel_gem.c.orig	2026-11-11 16:03:52 UTC
+--- src/intel/common/xe/intel_gem.c.orig	2026-08-20 08:57:40 UTC
 +++ src/intel/common/xe/intel_gem.c
 @@ -74,7 +74,7 @@ xe_gem_read_correlate_cpu_gpu_timestamp(
     case CLOCK_MONOTONIC_RAW:

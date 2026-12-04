@@ -1,4 +1,4 @@
---- src/gallium/winsys/virgl/vtest/virgl_vtest_socket.c.orig	2026-11-11 16:03:52 UTC
+--- src/gallium/winsys/virgl/vtest/virgl_vtest_socket.c.orig	2026-08-20 08:57:40 UTC
 +++ src/gallium/winsys/virgl/vtest/virgl_vtest_socket.c
 @@ -21,6 +21,7 @@
   * USE OR OTHER DEALINGS IN THE SOFTWARE.
