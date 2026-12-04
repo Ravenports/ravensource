@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	0.40.19
+DEF[PORTVERSION]=	0.40.20
 DEF[GGML]=		1.0.0
 DEF[LLAMA]=		1.0.0
 #
@@ -93,19 +93,19 @@ SITES[md66]=		GITHUB/xo:terminfo:abceb7e1c41eed2857facd9bbdaaa5ff8137d901:vendor
 SITES[md67]=		GITHUB/mongodb:mongo-go-driver:df261dcb3f58dcedb9464bd8e7cd79f4e6657579:vendor/go.mongodb.org/mongo-driver/v2
 SITES[md68]=		GITHUB/yaml:go-yaml:e16c7af9361b241fa02d91582fb59ce4954d8afc:vendor/go.yaml.in/yaml/v3
 SITES[md69]=		GITHUB/golang:arch:ab53fe6c43b6b90f0ebbe11e7834ba3621be3d07:vendor/golang.org/x/arch
-SITES[md70]=		GITHUB/golang:crypto:8fdf07b3114278fb3b78c1cf1814e08bd851eb4c:vendor/golang.org/x/crypto
+SITES[md70]=		GITHUB/golang:crypto:6c966a7517bfc4fa0f268afb1fe663013ed932a5:vendor/golang.org/x/crypto
 SITES[md71]=		GITHUB/golang:exp:aa4b98e5adaa776b18e544db3ee2b32a74335849:vendor/golang.org/x/exp
 SITES[md72]=		GITHUB/golang:image:c437a9130dcb43e6df402a034160826e29fd29b8:vendor/golang.org/x/image
 SITES[md73]=		GITHUB/golang:mod:b5136e5ba156da612a1efc6e49b55988a134a5e0:vendor/golang.org/x/mod
-SITES[md74]=		GITHUB/golang:net:c1d31df183e51b1075a2fd670d6f6f4efb871773:vendor/golang.org/x/net
-SITES[md75]=		GITHUB/golang:sync:36f2d70ecde9857dc4e363242a1369c7645d6770:vendor/golang.org/x/sync
-SITES[md76]=		GITHUB/golang:sys:b6b8557e8e2974925aec7a136ba0e323eedc5f43:vendor/golang.org/x/sys
-SITES[md77]=		GITHUB/golang:term:0851034afad912733699827b3bb94436f059797f:vendor/golang.org/x/term
-SITES[md78]=		GITHUB/golang:text:ac40b0f06c159afb5bfca4d1860f8b4b60dbc160:vendor/golang.org/x/text
+SITES[md74]=		GITHUB/golang:net:e573c118f8a9bddf68306f814cd38dbe11bf7b10:vendor/golang.org/x/net
+SITES[md75]=		GITHUB/golang:sync:1f920df1e8fcf601d1aaf0f2ea500e1d2ccce105:vendor/golang.org/x/sync
+SITES[md76]=		GITHUB/golang:sys:00227f1d192842e243cba7763c1f9a1fcb1c4344:vendor/golang.org/x/sys
+SITES[md77]=		GITHUB/golang:term:91b12352ff53e31b89c322da2261ab29e7af83f1:vendor/golang.org/x/term
+SITES[md78]=		GITHUB/golang:text:6070ac32abcdd1670599eeb3ee4d513c8184a513:vendor/golang.org/x/text
 SITES[md79]=		GITHUB/protocolbuffers:protobuf-go:cdd4c5f7406e82462949c7a65defa9f3029c162d:vendor/google.golang.org/protobuf
 SITES[md80]=		GITHUB/go-yaml:yaml:v3.0.1:vendor/gopkg.in/yaml.v3
-SITES[md81]=		GITHUB/ggml-org:llama.cpp:b12734
-SITES[md82]=		GITHUB/ml-explore:mlx:fc344c986c4169d99f76b5d95ae6b4a58a359a63
+SITES[md81]=		GITHUB/ggml-org:llama.cpp:b12910
+SITES[md82]=		GITHUB/ml-explore:mlx:6a4891e5bc7e26dbe992a552eeffc9f0e397e5e3
 SITES[md83]=		GITHUB/ml-explore:mlx-c:a26f2d584a14ec619ae8db9a09be03becd47598a
 DISTFILE[1]=		generated:main
 DISTFILE[2]=		generated:md01
@@ -218,7 +218,7 @@ BUILDRUN_DEPENDS=	ocl-icd:primary:std
 USES=			c++:single cmake cpe python:build
 CMAKE_ARGS=		-DOLLAMA_LLAMA_BACKENDS=""
 			-DGGML_OPENCL=ON
-			-DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP=../llama.cpp-b12734
+			-DFETCHCONTENT_SOURCE_DIR_LLAMA_CPP=../llama.cpp-b12910
 
 MAKE_ENV=		CGO_CPPFLAGS="{{CPPFLAGS}}"
 			CGO_CFLAGS="{{CFLAGS}}"
@@ -240,7 +240,7 @@ PLIST_SUB=		GGML=${GGML}
 			MTMD_MAJ=${LLAMA:R:R}
 
 post-patch:
-	cd ${WRKDIR}/llama.cpp-b12734 && patch -i ${WRKSRC}/llama/compat/001-llama-cpp-hooks.patch
+	cd ${WRKDIR}/llama.cpp-b12910 && patch -i ${WRKSRC}/llama/compat/001-llama-cpp-hooks.patch
 	${LN} -s ${WRKSRC}/vendor/github.com/bytedance/sonic/loader+subdir/loader ${WRKSRC}/vendor/github.com/bytedance/sonic/loader
 	${LN} -s ${WRKSRC}/vendor/github.com/charmbracelet/x/ansi+subdir/ansi ${WRKSRC}/vendor/github.com/charmbracelet/x/ansi
 	${LN} -s ${WRKSRC}/vendor/github.com/charmbracelet/x/cellbuf+subdir/cellbuf ${WRKSRC}/vendor/github.com/charmbracelet/x/cellbuf
