@@ -1,6 +1,6 @@
---- cmake/Depends.cmake.orig	2026-09-30 18:09:12 UTC
+--- cmake/Depends.cmake.orig	2026-11-07 17:12:33 UTC
 +++ cmake/Depends.cmake
-@@ -69,6 +69,7 @@ else ()
+@@ -87,6 +87,7 @@ else ()
          find_package (OpenSSL QUIET)
          find_package (ZLIB QUIET)
      endif ()
