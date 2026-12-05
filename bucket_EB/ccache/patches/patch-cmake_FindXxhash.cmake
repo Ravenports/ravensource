@@ -1,4 +1,4 @@
---- cmake/FindXxhash.cmake.orig	2026-10-18 11:12:58 UTC
+--- cmake/FindXxhash.cmake.orig	2026-11-08 18:25:18 UTC
 +++ cmake/FindXxhash.cmake
 @@ -43,7 +43,7 @@ if(_download_xxhash)
    include(FetchContent)

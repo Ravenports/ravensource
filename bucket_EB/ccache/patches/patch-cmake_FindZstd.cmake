@@ -1,4 +1,4 @@
---- cmake/FindZstd.cmake.orig	2026-10-18 11:12:58 UTC
+--- cmake/FindZstd.cmake.orig	2026-11-08 18:25:18 UTC
 +++ cmake/FindZstd.cmake
 @@ -9,7 +9,7 @@ if(DEPS STREQUAL "DOWNLOAD" OR DEP_ZSTD
    set(_download_zstd TRUE)
