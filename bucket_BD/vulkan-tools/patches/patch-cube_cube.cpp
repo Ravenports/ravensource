@@ -1,6 +1,6 @@
---- cube/cube.cpp.orig	2026-10-02 05:42:20 UTC
+--- cube/cube.cpp.orig	2026-11-20 05:55:59 UTC
 +++ cube/cube.cpp
-@@ -4153,6 +4153,7 @@ int WINAPI WinMain(HINSTANCE hInstance,
+@@ -4157,6 +4157,7 @@ int WINAPI WinMain(HINSTANCE hInstance,
  }
  
  #elif defined(__linux__) || defined(__FreeBSD__) || defined(__OpenBSD__) || defined(__QNX__) || defined(__GNU__) || \

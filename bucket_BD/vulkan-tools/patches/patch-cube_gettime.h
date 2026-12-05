@@ -1,4 +1,4 @@
---- cube/gettime.h.orig	2026-10-02 05:42:20 UTC
+--- cube/gettime.h.orig	2026-11-20 05:55:59 UTC
 +++ cube/gettime.h
 @@ -26,7 +26,7 @@
  
