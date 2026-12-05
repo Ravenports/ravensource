@@ -1,4 +1,4 @@
---- libqpdf/QUtil.cc.orig	2026-08-27 23:28:59 UTC
+--- libqpdf/QUtil.cc.orig	2026-09-26 21:35:09 UTC
 +++ libqpdf/QUtil.cc
 @@ -898,6 +898,9 @@ QUtil::get_current_qpdf_time()
  # if HAVE_TM_GMTOFF
