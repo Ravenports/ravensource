@@ -1,6 +1,6 @@
---- ipc/glue/SharedMemoryPlatform_posix.cpp.orig	2025-05-12 16:04:52 UTC
+--- ipc/glue/SharedMemoryPlatform_posix.cpp.orig	2026-11-18 22:06:18 UTC
 +++ ipc/glue/SharedMemoryPlatform_posix.cpp
-@@ -449,7 +449,7 @@ bool Platform::Protect(char* aAddr, size
+@@ -476,7 +476,7 @@ bool Platform::Protect(char* aAddr, size
  }
  
  void* Platform::FindFreeAddressSpace(size_t aSize) {

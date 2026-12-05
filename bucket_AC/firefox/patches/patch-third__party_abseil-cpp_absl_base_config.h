@@ -1,4 +1,4 @@
---- third_party/abseil-cpp/absl/base/config.h.orig	2026-11-07 02:40:19 UTC
+--- third_party/abseil-cpp/absl/base/config.h.orig	2026-11-18 22:06:19 UTC
 +++ third_party/abseil-cpp/absl/base/config.h
 @@ -355,6 +355,7 @@ static_assert(ABSL_INTERNAL_INLINE_NAMES
  #ifdef ABSL_HAVE_PTHREAD_GETSCHEDPARAM

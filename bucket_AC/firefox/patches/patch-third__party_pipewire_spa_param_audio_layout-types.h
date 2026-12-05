@@ -7,9 +7,9 @@ Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
 diff --git third_party/pipewire/spa/param/audio/layout-types.h third_party/pipewire/spa/param/audio/layout-types.h
 index 33650202ab85..45cca3a6f335 100644
---- third_party/pipewire/spa/param/audio/layout-types.h
+--- third_party/pipewire/spa/param/audio/layout-types.h.orig	2026-11-18 22:06:18 UTC
 +++ third_party/pipewire/spa/param/audio/layout-types.h
-@@ -87,7 +87,7 @@ spa_audio_layout_info_parse_name(struct spa_audio_layout_info *layout, size_t si
+@@ -87,7 +87,7 @@ spa_audio_layout_info_parse_name(struct
  		uint32_t i, n_pos;
  		if (spa_atou32(name+3, &n_pos, 10)) {
  			if (n_pos > max_position)
@@ -18,7 +18,7 @@ index 33650202ab85..45cca3a6f335 100644
  			for (i = 0; i < 0x1000 && i < n_pos; i++)
  				layout->position[i] = SPA_AUDIO_CHANNEL_AUX0 + i;
  			for (; i < n_pos; i++)
-@@ -99,7 +99,7 @@ spa_audio_layout_info_parse_name(struct spa_audio_layout_info *layout, size_t si
+@@ -99,7 +99,7 @@ spa_audio_layout_info_parse_name(struct
  	SPA_FOR_EACH_ELEMENT_VAR(spa_type_audio_layout_info, i) {
  		if (spa_streq(name, i->name)) {
  			if (i->layout.n_channels > max_position)

@@ -1,6 +1,6 @@
---- security/sandbox/chromium/build/build_config.h.orig	2024-12-09 19:17:31 UTC
+--- security/sandbox/chromium/build/build_config.h.orig	2026-11-18 22:06:20 UTC
 +++ security/sandbox/chromium/build/build_config.h
-@@ -51,7 +51,7 @@
+@@ -103,7 +103,7 @@
  #define OS_WIN 1
  #elif defined(__Fuchsia__)
  #define OS_FUCHSIA 1

@@ -5,7 +5,7 @@ Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
 diff --git third_party/sqlite3/ext/sqlite-vec/sqlite-vec.c third_party/sqlite3/ext/sqlite-vec/sqlite-vec.c
 index 5511263765d7..6f9d64c730de 100644
---- third_party/sqlite3/ext/sqlite-vec/sqlite-vec.c
+--- third_party/sqlite3/ext/sqlite-vec/sqlite-vec.c.orig	2026-11-18 22:06:18 UTC
 +++ third_party/sqlite3/ext/sqlite-vec/sqlite-vec.c
 @@ -11,6 +11,10 @@
  #include <stdlib.h>

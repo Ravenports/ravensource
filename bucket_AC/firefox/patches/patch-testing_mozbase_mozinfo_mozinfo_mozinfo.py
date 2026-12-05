@@ -1,6 +1,6 @@
---- testing/mozbase/mozinfo/mozinfo/mozinfo.py.orig	2024-10-13 21:12:22 UTC
+--- testing/mozbase/mozinfo/mozinfo/mozinfo.py.orig	2026-11-18 22:06:16 UTC
 +++ testing/mozbase/mozinfo/mozinfo/mozinfo.py
-@@ -106,7 +106,7 @@ elif system == "Linux":
+@@ -95,7 +95,7 @@ elif system == "Linux":
  
      info["os"] = "linux"
      info["linux_distro"] = distribution

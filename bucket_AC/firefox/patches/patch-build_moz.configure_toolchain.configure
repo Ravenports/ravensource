@@ -10,7 +10,7 @@ Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
 diff --git build/moz.configure/toolchain.configure build/moz.configure/toolchain.configure
 index d58f3eb65ce0..5795049ce073 100644
---- build/moz.configure/toolchain.configure
+--- build/moz.configure/toolchain.configure.orig	2026-11-18 22:06:18 UTC
 +++ build/moz.configure/toolchain.configure
 @@ -653,6 +653,7 @@ def same_arch_different_bits():
  
@@ -20,7 +20,7 @@ index d58f3eb65ce0..5795049ce073 100644
  def check_compiler(
      configure_cache, compiler, language, target, android_version, wrapper=[]
  ):
-@@ -700,9 +701,10 @@ def check_compiler(
+@@ -693,9 +694,10 @@ def check_compiler(
      elif (
          target.kernel == "WASI"
          and info.type == "clang"
@@ -32,7 +32,7 @@ index d58f3eb65ce0..5795049ce073 100644
          toolchain = "wasm32-wasip1"
      else:
          toolchain = target.toolchain
-@@ -1034,8 +1036,9 @@ set_config("CC_KNOWN_WRAPPER_CUSTOM", cc_known_wrapper_custom)
+@@ -1032,8 +1034,9 @@ set_config("CC_KNOWN_WRAPPER_CUSTOM", cc
  
  
  @dependable

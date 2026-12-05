@@ -5,7 +5,7 @@ Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
 diff --git ipc/glue/ForkServer.cpp ipc/glue/ForkServer.cpp
 index d18fab02d686..837d0ac62f40 100644
---- ipc/glue/ForkServer.cpp
+--- ipc/glue/ForkServer.cpp.orig	2026-11-18 22:06:18 UTC
 +++ ipc/glue/ForkServer.cpp
 @@ -22,12 +22,15 @@
  #include <string.h>
@@ -24,7 +24,7 @@ index d18fab02d686..837d0ac62f40 100644
  #  include "BinaryPath.h"
  #  include <err.h>
  #endif
-@@ -76,7 +79,7 @@ ForkServer::ForkServer(int* aArgc, char*** aArgv) : mArgc(aArgc), mArgv(aArgv) {
+@@ -76,7 +79,7 @@ ForkServer::ForkServer(int* aArgc, char*
   */
  static void ForkServerPreload(int& aArgc, char** aArgv) {
    Omnijar::ChildProcessInit(aArgc, aArgv);

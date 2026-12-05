@@ -8,7 +8,7 @@ Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
 diff --git toolkit/components/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc toolkit/components/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc
 index 8f951683e8dc..9ea26c340961 100644
---- toolkit/components/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc
+--- toolkit/components/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc.orig	2026-11-18 22:06:19 UTC
 +++ toolkit/components/protobuf/src/google/protobuf/io/zero_copy_stream_impl.cc
 @@ -9,8 +9,10 @@
  //  Based on original Protocol Buffers design by

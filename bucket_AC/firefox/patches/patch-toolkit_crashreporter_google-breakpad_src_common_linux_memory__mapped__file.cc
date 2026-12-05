@@ -9,7 +9,7 @@ Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
 diff --git toolkit/crashreporter/google-breakpad/src/common/linux/memory_mapped_file.cc toolkit/crashreporter/google-breakpad/src/common/linux/memory_mapped_file.cc
 index c18ddb01f8bc..98506221e3ba 100644
---- toolkit/crashreporter/google-breakpad/src/common/linux/memory_mapped_file.cc
+--- toolkit/crashreporter/google-breakpad/src/common/linux/memory_mapped_file.cc.orig	2026-11-18 22:06:20 UTC
 +++ toolkit/crashreporter/google-breakpad/src/common/linux/memory_mapped_file.cc
 @@ -58,6 +58,9 @@ MemoryMappedFile::~MemoryMappedFile() {
  
@@ -21,7 +21,7 @@ index c18ddb01f8bc..98506221e3ba 100644
  
    int fd = sys_open(path, O_RDONLY, 0);
    if (fd == -1) {
-@@ -97,13 +100,16 @@ bool MemoryMappedFile::Map(const char* path, size_t offset) {
+@@ -97,13 +100,16 @@ bool MemoryMappedFile::Map(const char* p
  
    content_.Set(data, file_len - offset);
    return true;

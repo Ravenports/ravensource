@@ -1,4 +1,4 @@
---- media/ffvpx/libavutil/cpu.c.orig	2025-04-12 05:13:46 UTC
+--- media/ffvpx/libavutil/cpu.c.orig	2026-11-18 22:06:18 UTC
 +++ media/ffvpx/libavutil/cpu.c
 @@ -49,6 +49,13 @@
  #include <unistd.h>

@@ -7,9 +7,9 @@ Author: Christoph Moench-Tegeder <cmt@burggraben.net>
 
 diff --git js/public/Utility.h js/public/Utility.h
 index 0d745e9df785..f0ca7ea37162 100644
---- js/public/Utility.h
+--- js/public/Utility.h.orig	2026-11-18 22:06:18 UTC
 +++ js/public/Utility.h
-@@ -480,6 +480,7 @@ static inline void js_free(void* p) {
+@@ -494,6 +494,7 @@ static inline void js_free(void* p) {
   * Note: Do not add a ; at the end of a use of JS_DECLARE_NEW_METHODS,
   * or the build will break.
   */
@@ -17,7 +17,7 @@ index 0d745e9df785..f0ca7ea37162 100644
  #define JS_DECLARE_NEW_METHODS(NEWNAME, ALLOCATOR, QUALIFIERS)              \
    template <class T, typename... Args>                                      \
    QUALIFIERS T* MOZ_HEAP_ALLOCATOR NEWNAME(Args&&... args) {                \
-@@ -490,6 +491,15 @@ static inline void js_free(void* p) {
+@@ -504,6 +505,15 @@ static inline void js_free(void* p) {
      return MOZ_LIKELY(memory) ? new (memory) T(std::forward<Args>(args)...) \
                                : nullptr;                                    \
    }

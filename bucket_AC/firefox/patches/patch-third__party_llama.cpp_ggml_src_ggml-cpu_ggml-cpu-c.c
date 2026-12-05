@@ -1,4 +1,4 @@
---- third_party/llama.cpp/ggml/src/ggml-cpu/ggml-cpu-c.c.orig	2025-10-16 03:20:41 UTC
+--- third_party/llama.cpp/ggml/src/ggml-cpu/ggml-cpu-c.c.orig	2026-11-18 22:06:17 UTC
 +++ third_party/llama.cpp/ggml/src/ggml-cpu/ggml-cpu-c.c
 @@ -17,7 +17,7 @@
  

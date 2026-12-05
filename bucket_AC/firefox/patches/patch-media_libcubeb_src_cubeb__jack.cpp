@@ -1,4 +1,4 @@
---- media/libcubeb/src/cubeb_jack.cpp.orig	2023-06-08 22:09:41 UTC
+--- media/libcubeb/src/cubeb_jack.cpp.orig	2026-11-18 22:06:18 UTC
 +++ media/libcubeb/src/cubeb_jack.cpp
 @@ -8,7 +8,7 @@
   */

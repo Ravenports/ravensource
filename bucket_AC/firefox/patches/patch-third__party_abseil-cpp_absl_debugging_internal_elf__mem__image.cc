@@ -1,6 +1,6 @@
 Fix build on NetBSD 10 (and 11)
 
---- third_party/abseil-cpp/absl/debugging/internal/elf_mem_image.cc.orig	2026-11-07 02:40:20 UTC
+--- third_party/abseil-cpp/absl/debugging/internal/elf_mem_image.cc.orig	2026-11-18 22:06:19 UTC
 +++ third_party/abseil-cpp/absl/debugging/internal/elf_mem_image.cc
 @@ -377,7 +377,7 @@ void ElfMemImage::SymbolIterator::Update
    const ElfW(Versym) *version_symbol = image->GetVersym(index_);

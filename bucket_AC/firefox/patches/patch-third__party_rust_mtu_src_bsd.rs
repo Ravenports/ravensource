@@ -1,4 +1,4 @@
---- third_party/rust/mtu/src/bsd.rs.orig	2026-07-28 12:51:01 UTC
+--- third_party/rust/mtu/src/bsd.rs.orig	2026-11-18 22:06:19 UTC
 +++ third_party/rust/mtu/src/bsd.rs
 @@ -33,6 +33,7 @@ use static_assertions::{const_assert, co
  )]

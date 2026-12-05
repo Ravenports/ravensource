@@ -1,4 +1,4 @@
---- third_party/llama.cpp/ggml/src/ggml-c.c.orig	2025-12-05 17:43:19 UTC
+--- third_party/llama.cpp/ggml/src/ggml-c.c.orig	2026-11-18 22:06:17 UTC
 +++ third_party/llama.cpp/ggml/src/ggml-c.c
 @@ -16,7 +16,7 @@
  

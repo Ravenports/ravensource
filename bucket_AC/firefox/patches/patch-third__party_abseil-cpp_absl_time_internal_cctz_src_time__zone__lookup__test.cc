@@ -1,4 +1,4 @@
---- third_party/abseil-cpp/absl/time/internal/cctz/src/time_zone_lookup_test.cc.orig	2026-11-07 02:40:19 UTC
+--- third_party/abseil-cpp/absl/time/internal/cctz/src/time_zone_lookup_test.cc.orig	2026-11-18 22:06:19 UTC
 +++ third_party/abseil-cpp/absl/time/internal/cctz/src/time_zone_lookup_test.cc
 @@ -476,7 +476,7 @@ TEST(MakeTime, SysSecondsLimits) {
      const time_zone cut = LoadZone("libc:UTC");

@@ -1,4 +1,4 @@
---- third_party/abseil-cpp/absl/base/internal/sysinfo.cc.orig	2026-11-07 02:40:20 UTC
+--- third_party/abseil-cpp/absl/base/internal/sysinfo.cc.orig	2026-11-18 22:06:19 UTC
 +++ third_party/abseil-cpp/absl/base/internal/sysinfo.cc
 @@ -45,11 +45,11 @@
  #include <unistd.h>

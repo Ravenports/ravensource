@@ -1,4 +1,4 @@
---- third_party/abseil-cpp/absl/debugging/internal/vdso_support.cc.orig	2026-11-07 02:40:20 UTC
+--- third_party/abseil-cpp/absl/debugging/internal/vdso_support.cc.orig	2026-11-18 22:06:19 UTC
 +++ third_party/abseil-cpp/absl/debugging/internal/vdso_support.cc
 @@ -28,11 +28,15 @@
  

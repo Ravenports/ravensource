@@ -1,6 +1,6 @@
---- mozglue/static/rust/lib.rs.orig	2024-07-04 17:04:21 UTC
+--- mozglue/static/rust/lib.rs.orig	2026-11-18 22:06:18 UTC
 +++ mozglue/static/rust/lib.rs
-@@ -157,7 +157,7 @@ extern "C" {
+@@ -158,7 +158,7 @@ extern "C" {
      fn _aligned_free(ptr: *mut c_void);
  
      #[cfg(not(windows))]
@@ -9,7 +9,7 @@
  }
  
  #[cfg(windows)]
-@@ -177,7 +177,9 @@ fn need_memalign(layout: Layout) -> bool
+@@ -183,7 +183,9 @@ fn need_memalign(layout: Layout) -> bool
  unsafe impl GlobalAlloc for GeckoAlloc {
      unsafe fn alloc(&self, layout: Layout) -> *mut u8 {
          if need_memalign(layout) {

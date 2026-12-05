@@ -5,9 +5,9 @@ Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
 diff --git build/gn_processor.py build/gn_processor.py
 index c2d98c299082..64b286f5425e 100644
---- build/gn_processor.py
+--- build/gn_processor.py.orig	2026-11-18 22:06:18 UTC
 +++ build/gn_processor.py
-@@ -227,6 +227,7 @@ def filter_gn_config(path, gn_result, sandbox_vars, input_vars, gn_target):
+@@ -227,6 +227,7 @@ def filter_gn_config(path, gn_result, sa
      }
      os_targets = {
          "android": "Android",
@@ -15,7 +15,7 @@ index c2d98c299082..64b286f5425e 100644
          "linux": "Linux",
          "mac": "Darwin",
          "ios": "Darwin",
-@@ -237,6 +238,7 @@ def filter_gn_config(path, gn_result, sandbox_vars, input_vars, gn_target):
+@@ -237,6 +238,7 @@ def filter_gn_config(path, gn_result, sa
      # macOS and iOS (which both have OS_TARGET == "Darwin").
      target_oses = {
          "android": "Android",
@@ -23,7 +23,7 @@ index c2d98c299082..64b286f5425e 100644
          "linux": "GNU",
          "mac": "OSX",
          "ios": "iOS",
-@@ -1154,17 +1156,17 @@ def generate_gn_configs(topsrcdir, config):
+@@ -1154,17 +1156,17 @@ def generate_gn_configs(topsrcdir, confi
  
      vars_set = []
      for is_debug in (True, False):
@@ -46,7 +46,7 @@ index c2d98c299082..64b286f5425e 100644
                  target_cpus.extend(["loong64", "ppc64", "mipsel", "mips64el"])
              for target_cpu in target_cpus:
                  vars = {
-@@ -1178,7 +1180,7 @@ def generate_gn_configs(topsrcdir, config):
+@@ -1178,7 +1180,7 @@ def generate_gn_configs(topsrcdir, confi
                  vars.update(config_args.get("*", {}))
                  vars.update(config_args.get(target_os, {}))
  

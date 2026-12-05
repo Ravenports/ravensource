@@ -5,9 +5,9 @@
 
 diff --git third_party/libwebrtc/modules/portal/pipewire.sigs third_party/libwebrtc/modules/portal/pipewire.sigs
 index cab90280ef40..13718b8ce83c 100644
---- third_party/libwebrtc/modules/portal/pipewire.sigs
+--- third_party/libwebrtc/modules/portal/pipewire.sigs.orig	2026-11-18 22:06:16 UTC
 +++ third_party/libwebrtc/modules/portal/pipewire.sigs
-@@ -15,8 +15,8 @@ pw_loop * pw_loop_new(const spa_dict *props);
+@@ -15,8 +15,8 @@ pw_loop * pw_loop_new(const spa_dict *pr
  
  
  // pipewire.h
@@ -18,11 +18,9 @@ index cab90280ef40..13718b8ce83c 100644
  
  const char* pw_get_library_version();
  
-diff --git third_party/libwebrtc/modules/portal/pipewire_utils.cc third_party/libwebrtc/modules/portal/pipewire_utils.cc
-index 7008696b7d20..758b21e2677c 100644
---- third_party/libwebrtc/modules/portal/pipewire_utils.cc
+--- third_party/libwebrtc/modules/portal/pipewire_utils.cc.orig	2026-11-18 22:06:16 UTC
 +++ third_party/libwebrtc/modules/portal/pipewire_utils.cc
-@@ -108,7 +108,7 @@ PipeWireThreadLoopLock::~PipeWireThreadLoopLock() {
+@@ -113,7 +113,7 @@ PipeWireThreadLoopLock::~PipeWireThreadL
  
  RTC_NO_SANITIZE("cfi-icall")
  PipeWireInitializer::PipeWireInitializer() {
@@ -31,7 +29,7 @@ index 7008696b7d20..758b21e2677c 100644
  }
  
  RTC_NO_SANITIZE("cfi-icall")
-@@ -116,7 +116,7 @@ PipeWireInitializer::~PipeWireInitializer() {
+@@ -121,7 +121,7 @@ PipeWireInitializer::~PipeWireInitialize
    PipeWireVersion pw_client_version =
        PipeWireVersion::Parse(pw_get_library_version());
    if (pw_client_version >= kReentrantDeinitMinVersion) {
@@ -40,11 +38,9 @@ index 7008696b7d20..758b21e2677c 100644
    }
  }
  
-diff --git third_party/pipewire/libpipewire/mozpipewire.cpp third_party/pipewire/libpipewire/mozpipewire.cpp
-index 11f938b1de20..0191e557374d 100644
---- third_party/pipewire/libpipewire/mozpipewire.cpp
+--- third_party/pipewire/libpipewire/mozpipewire.cpp.orig	2026-11-18 22:06:18 UTC
 +++ third_party/pipewire/libpipewire/mozpipewire.cpp
-@@ -28,8 +28,8 @@ struct pw_context * (*pw_context_new_fn)(struct pw_loop *main_loop,
+@@ -28,8 +28,8 @@ struct pw_context * (*pw_context_new_fn)
                                        struct pw_properties *props,
                                        size_t user_data_size);
  static int (*pw_core_disconnect_fn)(struct pw_core *core);
@@ -55,7 +51,7 @@ index 11f938b1de20..0191e557374d 100644
  static void (*pw_proxy_destroy_fn)(struct pw_proxy *proxy);
  static void (*pw_stream_add_listener_fn)(struct pw_stream *stream,
                                        struct spa_hook *listener,
-@@ -74,8 +74,8 @@ bool IsPwLibraryLoaded() {
+@@ -82,8 +82,8 @@ bool IsPwLibraryLoaded() {
            IS_FUNC_LOADED(pw_context_destroy_fn) &&
            IS_FUNC_LOADED(pw_context_new_fn) &&
            IS_FUNC_LOADED(pw_core_disconnect_fn) &&
@@ -66,7 +62,7 @@ index 11f938b1de20..0191e557374d 100644
            IS_FUNC_LOADED(pw_proxy_destroy_fn) &&
            IS_FUNC_LOADED(pw_stream_add_listener_fn) &&
            IS_FUNC_LOADED(pw_stream_connect_fn) &&
-@@ -118,8 +118,8 @@ bool LoadPWLibrary() {
+@@ -130,8 +130,8 @@ bool LoadPWLibrary() {
      GET_FUNC(pw_context_destroy, pwLib);
      GET_FUNC(pw_context_new, pwLib);
      GET_FUNC(pw_core_disconnect, pwLib);
@@ -77,7 +73,7 @@ index 11f938b1de20..0191e557374d 100644
      GET_FUNC(pw_stream_add_listener, pwLib);
      GET_FUNC(pw_stream_connect, pwLib);
      GET_FUNC(pw_stream_disconnect, pwLib);
-@@ -199,21 +199,21 @@ pw_core_disconnect(struct pw_core *core)
+@@ -215,21 +215,21 @@ pw_core_disconnect(struct pw_core *core)
  }
  
  void
@@ -103,9 +99,7 @@ index 11f938b1de20..0191e557374d 100644
  }
  
  void
-diff --git third_party/pipewire/pipewire/log.h third_party/pipewire/pipewire/log.h
-index a95a64fef26d..e3d4ebd51285 100644
---- third_party/pipewire/pipewire/log.h
+--- third_party/pipewire/pipewire/log.h.orig	2026-11-18 22:06:18 UTC
 +++ third_party/pipewire/pipewire/log.h
 @@ -31,8 +31,8 @@ extern enum spa_log_level pw_log_level;
  extern struct spa_log_topic * const PW_LOG_TOPIC_DEFAULT;
@@ -118,11 +112,9 @@ index a95a64fef26d..e3d4ebd51285 100644
  void pw_log_set(struct spa_log *log);
  
  /** Get the log interface */
-diff --git third_party/pipewire/pipewire/pipewire.h third_party/pipewire/pipewire/pipewire.h
-index 870f2f178e24..2bfd4ba46dae 100644
---- third_party/pipewire/pipewire/pipewire.h
+--- third_party/pipewire/pipewire/pipewire.h.orig	2026-11-18 22:06:18 UTC
 +++ third_party/pipewire/pipewire/pipewire.h
-@@ -49,9 +49,9 @@ extern "C" {
+@@ -53,9 +53,9 @@ extern "C" {
   * \{
   */
  void

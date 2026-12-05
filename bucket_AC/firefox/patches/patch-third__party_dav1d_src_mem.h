@@ -1,4 +1,4 @@
---- third_party/dav1d/src/mem.h.orig	2025-01-13 13:46:01 UTC
+--- third_party/dav1d/src/mem.h.orig	2026-11-18 22:06:20 UTC
 +++ third_party/dav1d/src/mem.h
 @@ -33,7 +33,9 @@
  #include <stdlib.h>

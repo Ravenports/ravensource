@@ -1,6 +1,6 @@
---- toolkit/library/gen_buildid.py.orig	2024-07-04 17:04:30 UTC
+--- toolkit/library/gen_buildid.py.orig	2026-11-18 22:06:20 UTC
 +++ toolkit/library/gen_buildid.py
-@@ -78,7 +78,7 @@ def write_file(output, maybe_buildid):
+@@ -70,7 +70,7 @@ def write_file(output, maybe_buildid):
  #endif
  
  struct note {{

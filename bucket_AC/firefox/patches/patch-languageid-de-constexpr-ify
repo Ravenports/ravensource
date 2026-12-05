@@ -21,7 +21,7 @@ Author: Christoph Moench-Tegeder <cmt@FreeBSD.org>
 
 diff --git js/src/builtin/intl/LocaleNegotiation.cpp js/src/builtin/intl/LocaleNegotiation.cpp
 index d6c6a9c7760b..c23315ede19c 100644
---- js/src/builtin/intl/LocaleNegotiation.cpp
+--- js/src/builtin/intl/LocaleNegotiation.cpp.orig	2026-11-18 22:06:18 UTC
 +++ js/src/builtin/intl/LocaleNegotiation.cpp
 @@ -1163,13 +1163,13 @@ struct OldStyleLanguageTagMapping {
    LanguageId oldStyle;
@@ -39,11 +39,9 @@ index d6c6a9c7760b..c23315ede19c 100644
      {"pa-PK", "pa-Arab-PK"}, {"zh-CN", "zh-Hans-CN"}, {"zh-HK", "zh-Hant-HK"},
      {"zh-SG", "zh-Hans-SG"}, {"zh-TW", "zh-Hant-TW"},
  };
-diff --git js/src/builtin/intl/SharedIntlData.cpp js/src/builtin/intl/SharedIntlData.cpp
-index 5ab01896f32f..c5834175f80d 100644
---- js/src/builtin/intl/SharedIntlData.cpp
+--- js/src/builtin/intl/SharedIntlData.cpp.orig	2026-11-18 22:06:18 UTC
 +++ js/src/builtin/intl/SharedIntlData.cpp
-@@ -431,12 +431,12 @@ bool js::intl::SharedIntlData::getAvailableLocales(
+@@ -431,12 +431,12 @@ bool js::intl::SharedIntlData::getAvaila
    // directly support it (but does support it through fallback, e.g. supporting
    // "en-GB" indirectly using "en" support).
    {
@@ -60,9 +58,7 @@ index 5ab01896f32f..c5834175f80d 100644
  
      MOZ_ASSERT(locales.has(lastDitchParent),
                 "shouldn't be a need to add every locale implied by the "
-diff --git js/src/util/LanguageId.h js/src/util/LanguageId.h
-index cb8561f952d0..f8fd1766987d 100644
---- js/src/util/LanguageId.h
+--- js/src/util/LanguageId.h.orig	2026-11-18 22:06:18 UTC
 +++ js/src/util/LanguageId.h
 @@ -230,7 +230,7 @@ class LanguageId final {
  
