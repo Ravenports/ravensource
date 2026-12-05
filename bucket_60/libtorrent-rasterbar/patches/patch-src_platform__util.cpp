@@ -1,4 +1,4 @@
---- src/platform_util.cpp.orig	2026-03-13 22:16:55 UTC
+--- src/platform_util.cpp.orig	2026-06-09 10:47:23 UTC
 +++ src/platform_util.cpp
 @@ -40,7 +40,7 @@ POSSIBILITY OF SUCH DAMAGE.
  
