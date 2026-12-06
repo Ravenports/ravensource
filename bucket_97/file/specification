@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	5.48
 
 NAMEBASE=		file
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		sysutils
 VARIANTS=		std ravensys
 SDESC[std]=		Utility to determine file type
@@ -34,10 +35,11 @@ CONFIGURE_ARGS=		--enable-fsect-man5
 			--enable-static
 MAKE_ENV=		INSTALL_STRIP_FLAG="{{STRIP}}"
 CPE_VENDOR=		file_project
+SINGLE_JOB=		yes
 
 [RAVENSYS].DESCRIPTION=			Static version of file used by raven-sysroot
 [RAVENSYS].USES_ON=			zlib:build
-[RAVENSYS].USES_OFF=			zlib
+[RAVENSYS].USES_OFF=			zlib bz2 xz
 [RAVENSYS].CONFIGURE_ARGS_OFF=		--enable-shared=yes
 [RAVENSYS].CONFIGURE_ARGS_ON=		--enable-shared=no
 					--datarootdir=/usr/share
