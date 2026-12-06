@@ -1,0 +1,41 @@
+DEF[PORTVERSION]=	7.2.2
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		opensupaplex
+VERSION=		${PORTVERSION}
+KEYWORDS=		games
+VARIANTS=		std
+SDESC[std]=		Reimplementation of the '90s puzzle game
+HOMEPAGE=		https://github.com/sergiou87/open-supaplex/
+CONTACT=		Michael_Reim[kraileth@elderlinux.org]
+
+DOWNLOAD_GROUPS=	main gamedata
+SITES[main]=		GITHUB/sergiou87:open-supaplex:v${PORTVERSION}
+DISTFILE[1]=		generated:main
+
+SPKGS[std]=		set primary data
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+# GPLv3 for the engine, freeware for the game assets
+LICENSE=		GPLv3:primary
+LICENSE_FILE=		GPLv3:stock
+LICENSE_TERMS=		primary:{{WRKDIR}}/TERMS
+LICENSE_SOURCE=		TERMS:{{WRKSRC}}/src/config.h
+LICENSE_AWK=		TERMS:"^$$"
+LICENSE_SCHEME=		solo
+
+BUILD_WRKSRC=		{{WRKSRC}}/linux
+BUILD_TARGET=		opensupaplex
+CFLAGS=			-DFILE_FHS_XDG_DIRS -DFILE_DATA_PATH={{PREFIX}}/share/OpenSupaplex
+
+USES=			gmake
+SDL_COMPONENTS=		sdl2 gfx2 mixer2
+
+do-install:
+	${INSTALL_PROGRAM} ${WRKSRC}/linux/opensupaplex \
+		${STAGEDIR}${PREFIX}/bin/
+	${MKDIR} ${STAGEDIR}${PREFIX}/share/OpenSupaplex
+	${INSTALL_DATA} ${WRKSRC}/resources/*.* \
+		${STAGEDIR}${PREFIX}/share/OpenSupaplex
