@@ -142,7 +142,7 @@ function set_python_version($ravensource) {
 
 # Given a python version ("25, "26, "27", etc) and a minimum version string,
 # return True if the port builds on the given version.
-function meets_version_requirements ($PYVER, $requirements_string) {
+function meets_version_requirements ($PYVER, $requirements_string, $namebase) {
     global
         $DUO,
         $PYTHON_VERSION_A,
@@ -174,11 +174,11 @@ function meets_version_requirements ($PYVER, $requirements_string) {
             $target   = $matches[2];
             if (!in_array($operator, $valid_operators)) {
                exit ("Dev error: unrecognized version comparison" .
-                     " operator: $operator\n");
+                     " operator: $operator ($namebase)\n");
             }
         } else {
             exit ("Dev error: failed to match '$requirement' " .
-                  "version ($requirements_string)\n");
+                  "version ($requirements_string)($namebase)\n");
         }
         $minver = 0;
         $nexver = 0;
@@ -209,7 +209,7 @@ function meets_version_requirements ($PYVER, $requirements_string) {
                           100;
                 break;
         default:
-            exit ("Dev error: too many version parts: $target\n");
+            exit ("Dev error: too many version parts: $target ($namebase)\n");
         }
 
         switch ($operator) {
@@ -267,7 +267,7 @@ function determine_variants($namebase, $requirements) {
 
     $variants = array();
     foreach ($DUO as $V) {
-       if (meets_version_requirements($V["version"], $requirements)) {
+       if (meets_version_requirements($V["version"], $requirements, $namebase)) {
            array_push($variants, $V["variant"]);
        }
     }

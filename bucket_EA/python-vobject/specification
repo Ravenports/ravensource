@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	0.9.10
+DEF[PORTVERSION]=	0.9.12
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-vobject
@@ -11,7 +11,7 @@ HOMEPAGE=		https://pypi.org/project/vobject/
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/66/53/b6e227bc0822d24ee40b7ca312fcf4e2902d434610b861fe42a099a863cf
+SITES[main]=		PYPIWHL/28/58/a0f0604547ead2a77d710cc19efad92a448396af611bc53305e8adfae8c9
 DISTFILE[1]=		vobject-${PORTVERSION}-py2.py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -30,17 +30,20 @@ GENERATED=		yes
 DISTNAME=		vobject-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
+# python-dateutil>=2.5.0; python_version < "3.10"
+# python-dateutil>=2.7.0; python_version >= "3.10"
 # pytz
 # six
-# python-dateutil (>=2.5.0) ; python_version < "3.10"
-# python-dateutil (>=2.7.0) ; python_version >= "3.10"
+# tzdata; python_version >= "3.9"
 
 [PY314].USES_ON=			python:v14,wheel
-[PY314].RUN_DEPENDS_ON=			python-pytz:single:v14
+[PY314].RUN_DEPENDS_ON=			python-python-dateutil:single:v14
+					python-pytz:single:v14
 					python-six:single:v14
-					python-python-dateutil:single:v14
+					python-tzdata:single:v14
 [PY315].USES_ON=			python:v15,wheel
-[PY315].RUN_DEPENDS_ON=			python-pytz:single:v15
+[PY315].RUN_DEPENDS_ON=			python-python-dateutil:single:v15
+					python-pytz:single:v15
 					python-six:single:v15
-					python-python-dateutil:single:v15
+					python-tzdata:single:v15
 

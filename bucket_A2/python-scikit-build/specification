@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	0.19.1
+DEF[PORTVERSION]=	1.0.0
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-scikit-build
@@ -11,7 +11,7 @@ HOMEPAGE=		https://github.com/scikit-build/scikit-build
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/47/ef/53c5d9293d1d11ed4e682fdd7f32c776b79ee30f83757395db0d4d0f0276
+SITES[main]=		PYPIWHL/01/23/485d0ee66a98ac60d2ba62f08505d793f32da809c2688b24a620bf520aa8
 DISTFILE[1]=		scikit_build-${PORTVERSION}-py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -30,38 +30,12 @@ GENERATED=		yes
 DISTNAME=		scikit_build-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
-# distro
-# packaging
-# setuptools>=42.0.0
-# tomli; python_version < '3.11'
-# wheel>=0.32.0
-# coverage[toml]>=4.2; extra == 'cov'
-# pytest-cov>=2.7.1; extra == 'cov'
-# pygments; extra == 'docs'
-# sphinx-issues; extra == 'docs'
-# sphinx-rtd-theme>=1.0; extra == 'docs'
-# sphinx>=4; extra == 'docs'
-# sphinxcontrib-moderncmakedomain>=3.19; extra == 'docs'
-# ubelt>=0.8.2; extra == 'doctest'
-# xdoctest>=0.10.0; extra == 'doctest'
-# build>=0.7; extra == 'test'
-# cython>=0.25.1; extra == 'test'
-# pip; extra == 'test'
-# pytest-mock>=1.10.4; extra == 'test'
-# pytest>=6.0.0; extra == 'test'
-# requests; extra == 'test'
-# virtualenv; extra == 'test'
+# scikit-build-core[setuptools]>=1.0
 
 [PY314].USES_ON=			python:v14,wheel
-[PY314].RUN_DEPENDS_ON=			python-distro:single:v14
-					python-packaging:single:v14
-					python-setuptools:single:v14
-					python-wheel:single:v14
+[PY314].RUN_DEPENDS_ON=			python-scikit-build-core:single:v14
 [PY315].USES_ON=			python:v15,wheel
-[PY315].RUN_DEPENDS_ON=			python-distro:single:v15
-					python-packaging:single:v15
-					python-setuptools:single:v15
-					python-wheel:single:v15
+[PY315].RUN_DEPENDS_ON=			python-scikit-build-core:single:v15
 
 pre-install:
 	${SED} -i'' -e "s|os400|dragonfly|" \

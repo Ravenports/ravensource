@@ -43,6 +43,53 @@ https://mail.python.org/mailman/listinfo/cryptography-dev
 Release Information
 ===================
 
+26.5.1 (2026-12-02)
+-------------------
+
+Backward-incompatible changes:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Deprecations:
+^^^^^^^^^^^^^
+
+Changes:
+^^^^^^^^
+
+- Fixed invalid markup in the changelog that prevented 26.5.0 from being
+uploaded to PyPI. There are no other changes from 26.5.0.
+
+26.5.0 (2026-12-02)
+-------------------
+
+Backward-incompatible changes:
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+- ``OpenSSL.crypto.X509.set_serial_number() now raises ValueError`` for a
+negative serial number, which
+  `RFC 5280 section 4.1.2.2
+<https://datatracker.ietf.org/doc/html/rfc5280#section-4.1.2.2>`_ does not
+permit.
+  Passing one previously crashed the interpreter.
+  [`#1534 <https://github.com/pyca/pyopenssl/pull/1534>`_]
+
+Deprecations:
+^^^^^^^^^^^^^
+
+Changes:
+^^^^^^^^
+
+- Fixed a race in which an exception raised by a verify, ALPN selection,
+OCSP, or DTLS cookie callback for one Connection could be raised on an
+unrelated Connection created from the same Context and used concurrently
+from another thread. Exceptions from these callbacks are now tracked per
+Connection. Discovered and reported by SecDim Security Research.
+- Fixed exceptions raised by a verify callback registered with
+``Connection.set_verify`` being swallowed instead of being propagated to
+the caller.
+- ``Connection.master_key() now returns None`` for TLS 1.3 connections,
+which have no master secret, instead of raising ``OpenSSL.SSL.Error``.
+- Maximum supported cryptography version is now 51.x.
+
 26.4.0 (2026-08-01)
 -------------------
 
@@ -51,50 +98,3 @@ Backward-incompatible changes:
 
 Deprecations:
 ^^^^^^^^^^^^^
-
-Changes:
-^^^^^^^^
-
-- Maximum supported cryptography version is now 50.x.
-
-26.3.0 (2026-06-12)
--------------------
-
-Backward-incompatible changes:
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-- Dropped support for Python 3.8.
-- The minimum cryptography version is now 49.0.0.
-- Removed deprecated ``OpenSSL.crypto.X509Req``,
-``OpenSSL.crypto.dump_certificate_request``, and
-``OpenSSL.crypto.load_certificate_request``. ``cryptography.x509`` should
-be used instead.
-- ``OpenSSL.SSL.Connection.set_session now raises ValueError if the Session
-was obtained from a Connection that was using a different Context`` than
-this one. OpenSSL requires (but does not verify) that sessions only be
-re-used with a compatible SSL_CTX, so this contract is now enforced.
-
-Deprecations:
-^^^^^^^^^^^^^
-
-- Deprecated ``OpenSSL.crypto.PKey.generate_key and
-OpenSSL.crypto.PKey.check``. The key generation and loading APIs in
-cryptography should be used instead.
-- Deprecated ``OpenSSL.crypto.dump_privatekey``. The serialization APIs on
-cryptography private key types should be used instead.
-- Deprecated all the mutable APIs on ``OpenSSL.crypto.X509``: set_version,
-set_pubkey, sign, set_serial_number, gmtime_adj_notAfter,
-gmtime_adj_notBefore, set_notBefore, set_notAfter, set_issuer, and
-set_subject. ``cryptography.x509.CertificateBuilder`` should be used
-instead.
-- Deprecated ``OpenSSL.SSL.Context.set_passwd_cb``. Users should decrypt
-and load their private keys themselves, with cryptography's key loading
-APIs, and then call ``OpenSSL.SSL.Context.use_privatekey``.
-- Deprecated ``OpenSSL.crypto.X509Name``, as well as the remaining APIs
-that consume or return it: ``OpenSSL.crypto.X509.get_issuer``,
-``OpenSSL.crypto.X509.get_subject``, and
-``OpenSSL.SSL.Context.set_client_ca_list``. The APIs in
-``cryptography.x509`` should be used instead.
-
-Changes:
-^^^^^^^^
