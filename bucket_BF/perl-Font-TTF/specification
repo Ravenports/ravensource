@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	1.06
+DEF[PORTVERSION]=	1.07
 # ------------------------------------------------------------------------
 
 NAMEBASE=		perl-Font-TTF
@@ -29,8 +29,27 @@ GENERATED=		yes
 SINGLE_JOB=		yes
 DISTNAME=		Font-TTF-${PORTVERSION}
 
-# This perl port has no dependencies at all.
+# ----------------------------------------------
+# |   Prerequisites extracted from META.json
+# ----------------------------------------------
+# |      runtime : Carp (perl 5.42 core) (perl 5.44 core)
+# |      runtime : Class::Tiny
+# |      runtime : Clone
+# |      runtime : Data::Dumper (perl 5.42 core) (perl 5.44 core)
+# |      runtime : File::Temp (perl 5.42 core) (perl 5.44 core)
+# |      runtime : IO::String
+# |      runtime : List::Util (perl 5.42 core) (perl 5.44 core)
+# |      runtime : POSIX (perl 5.42 core) (perl 5.44 core)
+# |      runtime : Scalar::Util (perl 5.42 core) (perl 5.44 core)
+# |        build : ExtUtils::MakeMaker (perl 5.42 core) (perl 5.44 core)
+# |    configure : ExtUtils::MakeMaker (perl 5.42 core) (perl 5.44 core)
 
 [PERL_542].USES_ON=			perl:542,configure
+[PERL_542].BUILDRUN_DEPENDS_ON=		perl-Class-Tiny:single:542
+					perl-Clone:single:542
+					perl-IO-String:single:542
 [PERL_544].USES_ON=			perl:544,configure
+[PERL_544].BUILDRUN_DEPENDS_ON=		perl-Class-Tiny:single:544
+					perl-Clone:single:544
+					perl-IO-String:single:544
 
