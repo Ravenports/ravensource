@@ -1,0 +1,34 @@
+DEF[PORTVERSION]=	%%VERSION%%
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		gray
+VERSION=		${PORTVERSION}
+KEYWORDS=		rust sysutils
+VARIANTS=		std
+SDESC[std]=		Tiny AI agent harness that supports plugins
+HOMEPAGE=		https://github.com/vstaln/gray
+CONTACT=		Michael_Reim[kraileth@elderlinux.org]
+
+%%DOWNLOAD_GROUPS%%
+SITES[main]=		GITHUB/vstaln:gray:v${PORTVERSION}
+%%CR_SITES%%
+DISTFILE[1]=		generated:main
+%%CR_DISTFILES%%
+%%DF_INDEX%%
+
+SPKGS[std]=		single
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+LICENSE=		MIT:single
+LICENSE_FILE=		MIT:"{{WRKSRC}}/LICENSE"
+LICENSE_SCHEME=		solo
+
+USES=			cargo
+
+do-build:
+	(cd ${WRKSRC} && cargo build --release -p gray)
+
+do-install:
+	${INSTALL_PROGRAM} ${WRKSRC}/target/release/gray ${STAGEDIR}${PREFIX}/bin
