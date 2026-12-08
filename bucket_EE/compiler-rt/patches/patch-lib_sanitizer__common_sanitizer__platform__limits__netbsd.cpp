@@ -8,14 +8,35 @@
  #include <sys/midiio.h>
  #include <sys/mtio.h>
  #include <sys/power.h>
-@@ -493,10 +492,6 @@ struct urio_command {
- #include <semaphore.h>
- #include <signal.h>
- #include <stddef.h>
--#include <md2.h>
--#include <md4.h>
--#include <md5.h>
--#include <rmd160.h>
- #include <soundcard.h>
- #include <termios.h>
- #include <time.h>
+@@ -865,10 +864,10 @@ unsigned struct_ksyms_gvalue_sz = sizeof
+ unsigned struct_ksyms_ogsymbol_sz = sizeof(ksyms_ogsymbol);
+ unsigned struct_kttcp_io_args_sz = sizeof(kttcp_io_args);
+ unsigned struct_ltchars_sz = sizeof(ltchars);
+-unsigned struct_lua_create_sz = sizeof(struct lua_create);
+-unsigned struct_lua_info_sz = sizeof(struct lua_info);
+-unsigned struct_lua_load_sz = sizeof(struct lua_load);
+-unsigned struct_lua_require_sz = sizeof(lua_require);
++unsigned struct_lua_create_sz = 0;
++unsigned struct_lua_info_sz = 0;
++unsigned struct_lua_load_sz = 0;
++unsigned struct_lua_require_sz = 0;
+ unsigned struct_mbpp_param_sz = sizeof(mbpp_param);
+ unsigned struct_md_conf_sz = sizeof(md_conf);
+ unsigned struct_meteor_capframe_sz = sizeof(meteor_capframe);
+@@ -2154,11 +2153,11 @@ unsigned IOCTL_OKIOCGVALUE = OKIOCGVALUE
+ unsigned IOCTL_KIOCGSIZE = KIOCGSIZE;
+ unsigned IOCTL_KIOCGVALUE = KIOCGVALUE;
+ unsigned IOCTL_KIOCGSYMBOL = KIOCGSYMBOL;
+-unsigned IOCTL_LUAINFO = LUAINFO;
+-unsigned IOCTL_LUACREATE = LUACREATE;
+-unsigned IOCTL_LUADESTROY = LUADESTROY;
+-unsigned IOCTL_LUAREQUIRE = LUAREQUIRE;
+-unsigned IOCTL_LUALOAD = LUALOAD;
++unsigned IOCTL_LUAINFO = IOCTL_NOT_PRESENT;
++unsigned IOCTL_LUACREATE = IOCTL_NOT_PRESENT;
++unsigned IOCTL_LUADESTROY = IOCTL_NOT_PRESENT;
++unsigned IOCTL_LUAREQUIRE = IOCTL_NOT_PRESENT;
++unsigned IOCTL_LUALOAD = IOCTL_NOT_PRESENT;
+ unsigned IOCTL_MIDI_PRETIME = MIDI_PRETIME;
+ unsigned IOCTL_MIDI_MPUMODE = MIDI_MPUMODE;
+ unsigned IOCTL_MIDI_MPUCMD = MIDI_MPUCMD;
