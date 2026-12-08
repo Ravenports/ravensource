@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	0.5.1
 
 NAMEBASE=		anet
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		net
 VARIANTS=		std
 SDESC[std]=		Networking library for Ada
@@ -15,11 +16,11 @@ DISTFILE[1]=		libanet-${PORTVERSION}.tar.bz2:main
 
 SPKGS[std]=		set primary docs
 
-OPTIONS_AVAILABLE=	TESTED BSD
-OPTIONS_STANDARD=	TESTED BSD
+OPTIONS_AVAILABLE=	TESTED BSD NODOC
+OPTIONS_STANDARD=	TESTED BSD NODOC
 OPT_ON[dragonfly]=	BSD
 OPT_ON[freebsd]=	BSD
-OPT_ON[netbsd]=		BSD
+OPT_ON[netbsd]=		BSD NODOC
 OPT_ON[midnightbsd]=	BSD
 
 LICENSE=		GMGPL:primary
@@ -29,11 +30,8 @@ LICENSE_AWK=		TERMS:"^pragma"
 LICENSE_SOURCE=		TERMS:{{WRKSRC}}/src/anet.ads
 LICENSE_SCHEME=		solo
 
-BUILD_DEPENDS=		ruby-asciidoctor:single:ruby_default
-			source-highlight:tools:std
-
 USES=			gprbuild gmake ada:primary
-BUILD_TARGET=		all build-doc
+BUILD_TARGET=		all
 DISTNAME=		libanet-${PORTVERSION}
 MAKE_ARGS=		NUM_CPUS={{MAKE_JOBS_NUMBER}}
 INSTALL_REQ_TOOLCHAIN=	yes
@@ -46,10 +44,45 @@ INSTALL_REQ_TOOLCHAIN=	yes
 [BSD].EXTRA_PATCHES_ON=			extra-src_anet-sockets-inet.adb
 [BSD].MAKE_ARGS_ON=			OS=bsd
 
+[NODOC].DESCRIPTION=			Skip building documentation
+[NODOC].BUILD_TARGET_OFF=		build-doc
+[NODOC].BUILD_DEPENDS_OFF=		ruby-asciidoctor:single:ruby_default
+					source-highlight:tools:std
+
 pre-configure:
 	${REINPLACE_CMD} -e 's|=lib/gnat|=share/gpr|' ${WRKSRC}/Makefile
 	${REINPLACE_CMD} -e 's|"dynamic"|"static-pic"|' ${WRKSRC}/anet.gpr
 
-post-install:
+post-install-NODOC-OFF:
 	(cd ${WRKSRC}/obj && \
 		${COPYTREE_SHARE} html ${STAGEDIR}${STD_DOCDIR})
+
+
+# Why NetBSD doesn't build documenation:
+# /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:301: [BUG] Segmentation fault
+# ruby 3.4.13 (2026-11-19 revision 48857d6f2e) +PRISM [x86_64-netbsd10]
+#
+# -- Control frame information -----------------------------------------------
+# c:0011 p:---- s:0050 e:000049 CFUNC  :gsub
+# c:0010 p:0011 s:0045 e:000044 METHOD /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:301
+# c:0009 p:0006 s:0038 e:000037 BLOCK  /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:319 [FINISH]
+# c:0008 p:---- s:0034 e:000033 CFUNC  :each_value
+# c:0007 p:2045 s:0030 e:000029 CLASS  /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:318
+# c:0006 p:0007 s:0027 e:000026 TOP    /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:11 [FINISH]
+# c:0005 p:---- s:0024 e:000023 CFUNC  :require
+# c:0004 p:0005 s:0019 e:000018 TOP    /raven/lib/ruby/site_ruby/3.4/rubygems.rb:9 [FINISH]
+# c:0003 p:---- s:0012 e:000011 CFUNC  :require
+# c:0002 p:0012 s:0007 e:000006 TOP    <internal:gem_prelude>:2 [FINISH]
+# c:0001 p:0000 s:0003 E:000ee0 DUMMY  [FINISH]
+#
+# -- Ruby level backtrace information ----------------------------------------
+# <internal:gem_prelude>:2:in '<internal:gem_prelude>'
+# <internal:gem_prelude>:2:in 'require'
+# /raven/lib/ruby/site_ruby/3.4/rubygems.rb:9:in '<top (required)>'
+# /raven/lib/ruby/site_ruby/3.4/rubygems.rb:9:in 'require'
+# /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:11:in '<top (required)>'
+# /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:318:in '<module:RbConfig>'
+# /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:318:in 'each_value'
+# /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:319:in 'block in <module:RbConfig>'
+# /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:301:in 'expand'
+# /raven/lib/ruby/3.4/x86_64-netbsd10/rbconfig.rb:301:in 'gsub'
