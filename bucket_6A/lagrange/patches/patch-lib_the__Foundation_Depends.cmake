@@ -1,4 +1,4 @@
---- lib/the_Foundation/Depends.cmake.orig	2026-11-09 08:07:29 UTC
+--- lib/the_Foundation/Depends.cmake.orig	2026-11-15 05:23:15 UTC
 +++ lib/the_Foundation/Depends.cmake
 @@ -84,24 +84,7 @@ if (NOT IOS AND NOT ANDROID AND NOT EMSC
          if (TFDN_ENABLE_TLSREQUEST)
