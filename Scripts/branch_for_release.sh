@@ -7,6 +7,11 @@ fail() {
     exit 1
 }
 
+maintainer=marino
+myid=$(id -un) || fail 'Cannot determine the current username.'
+[ "$myid" = "$maintainer" ] ||
+    fail "Only $maintainer is allowed to run this script."
+
 # Anchor both Git and the schedule to the repository containing this script.
 case $0 in
     /*) script_path=$0 ;;
