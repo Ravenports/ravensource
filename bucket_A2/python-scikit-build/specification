@@ -38,6 +38,4 @@ DISTNAME=		scikit_build-${PORTVERSION}.dist-info
 [PY315].RUN_DEPENDS_ON=			python-scikit-build-core:single:v15
 
 pre-install:
-	${SED} -i'' -e "s|os400|dragonfly|" \
-		${STAGEDIR}${PREFIX}/lib/py*/site-packages/skbuild/platform_specifics/platform_factory.py
 	(cd ${STAGEDIR} && ${PYTHON_CMD} -m compileall -f -d / . ||:)
