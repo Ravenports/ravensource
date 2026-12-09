@@ -13,7 +13,7 @@ index dfbb5e25b873..6053f94a2a2f 100644
          "/third_party/angle/src/common/system_utils_posix.cpp"
      ]
  
-+if CONFIG["OS_TARGET"] in ("FreeBSD", "DragonFly"):
++if CONFIG["OS_TARGET"] in ("FreeBSD", "DragonFly", "NetBSD"):
 +
 +    DEFINES["ANGLE_USE_VULKAN_DISPLAY"] = True
 +    DEFINES["ANGLE_VULKAN_DISPLAY_MODE_HEADLESS"] = True
@@ -913,7 +913,7 @@ index dfbb5e25b873..6053f94a2a2f 100644
          script="/python/mozbuild/mozbuild/action/file_generate_wrapper.py",
      )
  
-+if CONFIG["OS_TARGET"] in ("FreeBSD", "DragonFly"):
++if CONFIG["OS_TARGET"] in ("FreeBSD", "DragonFly", "NetBSD"):
 +
 +    GeneratedFile(
 +        "/third_party/angle/gen/ANGLEShaderProgramVersion.h.rsp",
@@ -1808,7 +1808,7 @@ index dfbb5e25b873..6053f94a2a2f 100644
      GeneratedFile(
 --- /dev/null	2026-12-05 16:06:07 UTC
 +++ third_party/angle/src/common/system_utils_freebsd.cpp
-@@ -0,0 +1,46 @@
+@@ -0,0 +1,50 @@
 +//
 +// Copyright 2015 The ANGLE Project Authors. All rights reserved.
 +// Use of this source code is governed by a BSD-style license that can be
@@ -1852,6 +1852,10 @@ index dfbb5e25b873..6053f94a2a2f 100644
 +
 +void SetCurrentThreadName(const char *name)
 +{
++#if defined(__NetBSD__)
++    pthread_setname_np(pthread_self(), "%s", const_cast<char *>(name));
++#else
 +    pthread_setname_np(pthread_self(), name);
++#endif
 +}
 +}  // namespace angle
