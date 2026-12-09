@@ -1,6 +1,6 @@
 --- source/Host/CMakeLists.txt.orig	2026-11-16 12:46:15 UTC
 +++ source/Host/CMakeLists.txt
-@@ -155,12 +155,18 @@ else()
+@@ -155,17 +155,28 @@ else()
          android/HostInfoAndroid.cpp
          )
      endif()
@@ -20,3 +20,13 @@
    elseif (CMAKE_SYSTEM_NAME MATCHES "NetBSD")
      add_host_subdirectory(netbsd
        netbsd/HostNetBSD.cpp
+       netbsd/HostInfoNetBSD.cpp
+       )
++    if (LLDB_ENABLE_PYTHON)
++      add_host_subdirectory(linux
++        linux/PythonRuntimeLoaderLinux.cpp
++        )
++    endif()
+ 
+   elseif (CMAKE_SYSTEM_NAME MATCHES "OpenBSD")
+     add_host_subdirectory(openbsd
