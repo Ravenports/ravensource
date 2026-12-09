@@ -12,7 +12,7 @@ myid=$(id -un) || fail 'Cannot determine the current username.'
 [ "$myid" = "$maintainer" ] ||
     fail "Only $maintainer is allowed to run this script."
 
-# Anchor both Git and the schedule to the repository containing this script.
+# Locate the schedule relative to the script, not the working directory.
 case $0 in
     /*) script_path=$0 ;;
     *)  script_path=./$0 ;;
@@ -21,7 +21,7 @@ script_dir=$(CDPATH= cd -P "$(dirname "$script_path")" && pwd -P) ||
     fail 'Cannot locate the script directory.'
 repo=$(git -C "$script_dir" rev-parse --show-toplevel) ||
     fail 'Place this script inside a Git working tree.'
-schedule=$repo/miscellaneous/release-schedule.csv
+schedule=$script_dir/miscellaneous/release-schedule.csv
 [ -f "$schedule" ] && [ -r "$schedule" ] ||
     fail "Cannot read the schedule: $schedule"
 
