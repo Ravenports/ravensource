@@ -1,4 +1,4 @@
---- cmake/modules/HandleLLVMOptions.cmake.orig	2026-11-16 12:46:15 UTC
+--- cmake/modules/HandleLLVMOptions.cmake.orig	2026-11-30 20:42:02 UTC
 +++ cmake/modules/HandleLLVMOptions.cmake
 @@ -336,7 +336,7 @@ endif()
  

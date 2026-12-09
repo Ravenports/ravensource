@@ -1,4 +1,4 @@
---- cmake/modules/AddLLVM.cmake.orig	2026-11-16 12:46:15 UTC
+--- cmake/modules/AddLLVM.cmake.orig	2026-11-30 20:42:02 UTC
 +++ cmake/modules/AddLLVM.cmake
 @@ -323,14 +323,10 @@ if (NOT DEFINED LLVM_LINKER_DETECTED AND
        set(LLVM_LINKER_DETECTED YES CACHE INTERNAL "")

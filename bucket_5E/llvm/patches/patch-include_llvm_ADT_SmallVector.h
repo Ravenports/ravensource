@@ -1,6 +1,6 @@
 Fix SunOS CS,DS conflict not handled by include/llvm-c/DataTypes.h
 
---- include/llvm/ADT/SmallVector.h.orig	2026-11-16 12:46:15 UTC
+--- include/llvm/ADT/SmallVector.h.orig	2026-11-30 20:42:02 UTC
 +++ include/llvm/ADT/SmallVector.h
 @@ -32,6 +32,11 @@
  #include <type_traits>

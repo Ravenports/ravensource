@@ -1,4 +1,4 @@
---- lib/Driver/ToolChains/DragonFly.cpp.orig	2026-11-16 12:46:15 UTC
+--- lib/Driver/ToolChains/DragonFly.cpp.orig	2026-11-30 20:42:02 UTC
 +++ lib/Driver/ToolChains/DragonFly.cpp
 @@ -76,7 +76,7 @@ void dragonfly::Linker::ConstructJob(Com
        CmdArgs.push_back("-shared");

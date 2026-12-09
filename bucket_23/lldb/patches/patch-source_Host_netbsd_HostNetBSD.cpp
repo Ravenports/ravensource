@@ -1,4 +1,4 @@
---- source/Host/netbsd/HostNetBSD.cpp.orig	2026-11-16 12:46:15 UTC
+--- source/Host/netbsd/HostNetBSD.cpp.orig	2026-11-30 20:42:02 UTC
 +++ source/Host/netbsd/HostNetBSD.cpp
 @@ -69,7 +69,7 @@ static bool GetNetBSDProcessArgs(const P
                                             FileSpec::Style::native);
