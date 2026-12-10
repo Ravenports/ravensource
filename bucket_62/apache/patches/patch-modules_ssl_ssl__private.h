@@ -1,7 +1,7 @@
---- modules/ssl/ssl_private.h.orig	2026-11-09 03:07:05 UTC
+--- modules/ssl/ssl_private.h.orig	2026-12-06 21:25:29 UTC
 +++ modules/ssl/ssl_private.h
-@@ -151,7 +151,7 @@
- #define MODSSL_X509_EXT_CONST
+@@ -157,7 +157,7 @@
+ #define MODSSL_X509_NAME_CONST
  #endif
  
 -#if defined(LIBRESSL_VERSION_NUMBER)
