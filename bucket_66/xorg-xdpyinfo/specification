@@ -5,6 +5,7 @@ DEF[ALTNAME]=		xdpyinfo
 
 NAMEBASE=		xorg-${XNAME}
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		x11
 VARIANTS=		std
 SDESC[std]=		Display information utility for X
@@ -25,7 +26,10 @@ LICENSE=		MIT:primary
 LICENSE_FILE=		MIT:{{WRKSRC}}/COPYING
 LICENSE_SCHEME=		solo
 
-XORG_COMPONENTS=	dmx xext xtst xcb xrender xcomposite xinerama
+BUILD_DEPENDS=		libdmx:dev:std
+BUILDRUN_DEPENDS=	libdmx:primary:std
+
+XORG_COMPONENTS=	xext xtst xcb xrender xcomposite xinerama
 			xxf86vm xxf86dga
 
 DISTNAME=		${ALTNAME}-${PORTVERSION}
