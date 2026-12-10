@@ -1,4 +1,4 @@
---- src/mkreleasehdr.sh.orig	2026-11-22 12:33:24 UTC
+--- src/mkreleasehdr.sh.orig	2026-12-08 07:16:02 UTC
 +++ src/mkreleasehdr.sh
 @@ -1,6 +1,6 @@
  #!/bin/sh

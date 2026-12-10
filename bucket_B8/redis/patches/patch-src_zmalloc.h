@@ -1,4 +1,4 @@
---- src/zmalloc.h.orig	2026-11-22 12:33:24 UTC
+--- src/zmalloc.h.orig	2026-12-08 07:16:02 UTC
 +++ src/zmalloc.h
 @@ -61,7 +61,7 @@
       defined(USE_MALLOC_USABLE_SIZE))
