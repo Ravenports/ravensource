@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	0.7.0
+DEF[PORTVERSION]=	0.7.1
 DEF[SOVERSION]=		4.0.0
 DEF[TAG]=		lutok-${PORTVERSION}
 # ----------------------------------------------------------------------------
@@ -39,6 +39,7 @@ CONFIGURE_ARGS=		--docdir={{STD_DOCDIR}}
 			--with-doxygen
 			LUA_CFLAGS="-I{{LUA_INCDIR}}"
 			LUA_LIBS="-L{{LUA_LIBDIR}} -llua-{{LUA_VER}} -lm"
+CXXFLAGS=		-I{{LUA_INCDIR}}
 MAKE_ARGS=		examplesdir={{STD_EXAMPLESDIR}}
 INSTALL_TARGET=		install-strip
 SOVERSION=		${SOVERSION}
