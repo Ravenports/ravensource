@@ -1,8 +1,8 @@
---- src/tds/gssapi.c.orig	2025-03-06 20:38:39 UTC
+--- src/tds/gssapi.c.orig	2026-11-12 10:45:07 UTC
 +++ src/tds/gssapi.c
-@@ -71,6 +71,10 @@
- #include <freetds/utils/string.h>
+@@ -72,6 +72,10 @@
  #include <freetds/replacements.h>
+ #include <freetds/tds/tls.h>
  
 +#if !defined(AI_V4MAPPED)
 +#define AI_V4MAPPED    0

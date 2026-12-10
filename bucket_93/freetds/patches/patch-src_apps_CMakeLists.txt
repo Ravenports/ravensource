@@ -1,15 +1,20 @@
---- src/apps/CMakeLists.txt.orig	2025-03-06 20:38:15 UTC
+--- src/apps/CMakeLists.txt.orig	2026-11-12 10:45:07 UTC
 +++ src/apps/CMakeLists.txt
-@@ -18,7 +18,11 @@ endif(WIN32)
+@@ -18,7 +18,17 @@ endif(WIN32)
  add_executable(bsqlodbc bsqlodbc.c)
  target_link_libraries(bsqlodbc tdsodbc replacements tdsutils ${libs})
  
--INSTALL(TARGETS tsql bsqlodbc defncopy freebcp datacopy bsqldb
-+add_executable(fisql fisql/fisql.c fisql/edit.c fisql/handlers.c fisql/interrupt.c fisql/terminal.c)
++add_executable(fisql
++    fisql/fisql.c
++    fisql/terminal.c
++    fisql/edit.c
++    fisql/handlers.c
++    fisql/interrupt.c)
 +target_include_directories(fisql PRIVATE fisql)
 +target_link_libraries(fisql sybdb replacements readline)
 +
-+INSTALL(TARGETS tsql bsqlodbc defncopy freebcp datacopy bsqldb fisql
- 	PUBLIC_HEADER DESTINATION include
- 		RUNTIME DESTINATION bin
- 		LIBRARY DESTINATION lib
+ INSTALL(TARGETS tsql bsqlodbc defncopy freebcp datacopy bsqldb
++        fisql
+ 	PUBLIC_HEADER DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
+ 		RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
+ 		LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
