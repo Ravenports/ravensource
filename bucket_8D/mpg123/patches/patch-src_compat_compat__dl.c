@@ -1,4 +1,4 @@
---- src/compat/compat_dl.c.orig	2026-08-02 21:07:42 UTC
+--- src/compat/compat_dl.c.orig	2026-12-04 08:21:03 UTC
 +++ src/compat/compat_dl.c
 @@ -10,11 +10,10 @@
  */
