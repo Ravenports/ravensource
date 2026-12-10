@@ -1,7 +1,7 @@
 Sunos link complains when -Wl,-soname is applied to an executable
 rather than a library.  The test is bad!!  Force test success.
 
---- autosetup/proj.tcl.orig	2025-11-28 17:50:50 UTC
+--- autosetup/proj.tcl.orig	2026-12-07 14:46:40 UTC
 +++ autosetup/proj.tcl
 @@ -1196,17 +1196,8 @@ proc proj-check-rpath {} {
  #
