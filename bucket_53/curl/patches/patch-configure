@@ -1,7 +1,7 @@
---- configure.orig	2026-09-02 05:47:45 UTC
+--- configure.orig	2026-12-09 06:46:17 UTC
 +++ configure
-@@ -24621,14 +24621,14 @@ ${trc}
-     if test -z "$HAVE_LIBZ"; then
+@@ -24535,14 +24535,14 @@ ${trc}
+     if test -z "$CURL_HAVE_ZLIB"; then
  
  
 -      { printf "%s\n" "$as_me:${as_lineno-$LINENO}: checking for inflateEnd in -lz" >&5
@@ -18,16 +18,16 @@
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -24659,7 +24659,7 @@ if test "x$ac_cv_lib_z_inflateEnd" = xye
+@@ -24573,7 +24573,7 @@ if test "x$ac_cv_lib_z_inflateEnd" = xye
  then :
  
-           HAVE_LIBZ="1"
+           CURL_HAVE_ZLIB="1"
 -          ZLIB_LIBS="-lz"
 +          ZLIB_LIBS="-lz_pic"
            LIBS="$ZLIB_LIBS $LIBS"
  
  else $as_nop
-@@ -24690,7 +24690,7 @@ then :
+@@ -24604,7 +24604,7 @@ then :
    printf %s "(cached) " >&6
  else $as_nop
    ac_check_lib_save_LIBS=$LIBS
@@ -36,16 +36,16 @@
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -24721,7 +24721,7 @@ if test "x$ac_cv_lib_z_gzread" = xyes
+@@ -24635,7 +24635,7 @@ if test "x$ac_cv_lib_z_gzread" = xyes
  then :
  
-                         HAVE_LIBZ="1"
+                         CURL_HAVE_ZLIB="1"
 -            ZLIB_LIBS="-lz"
 +            ZLIB_LIBS="-lz_pic"
              LIBS="$ZLIB_LIBS $LIBS"
  
  else $as_nop
-@@ -31908,7 +31908,7 @@ ${trc}
+@@ -31812,7 +31812,7 @@ ${trc}
    esac
  
      if test -n "$PREFIX_SSH2"; then
@@ -54,7 +54,7 @@
      LD_SSH2=-L${PREFIX_SSH2}/lib$libsuff
      CPP_SSH2=-I${PREFIX_SSH2}/include
      DIR_SSH2=${PREFIX_SSH2}/lib$libsuff
-@@ -31926,7 +31926,7 @@ then :
+@@ -31830,7 +31830,7 @@ then :
    printf %s "(cached) " >&6
  else $as_nop
    ac_check_lib_save_LIBS=$LIBS
@@ -63,7 +63,7 @@
  cat confdefs.h - <<_ACEOF >conftest.$ac_ext
  /* end confdefs.h.  */
  
-@@ -31957,7 +31957,7 @@ if test "x$ac_cv_lib_ssh2_libssh2_agent_
+@@ -31861,7 +31861,7 @@ if test "x$ac_cv_lib_ssh2_libssh2_agent_
  then :
    printf "%s\n" "#define HAVE_LIBSSH2 1" >>confdefs.h
  
