@@ -1,4 +1,4 @@
---- scheduler/auth.c.orig	2026-10-05 15:26:07 UTC
+--- scheduler/auth.c.orig	2026-12-08 14:15:30 UTC
 +++ scheduler/auth.c
 @@ -455,7 +455,7 @@ cupsdAuthorize(cupsd_client_t *con)	/* I
  
@@ -18,7 +18,7 @@
  				     struct pam_response **,
  				     void *))pam_func;
  #  else
-@@ -865,7 +865,7 @@ cupsdAuthorize(cupsd_client_t *con)	/* I
+@@ -870,7 +870,7 @@ cupsdAuthorize(cupsd_client_t *con)	/* I
  
        peersize = sizeof(peercred);
  

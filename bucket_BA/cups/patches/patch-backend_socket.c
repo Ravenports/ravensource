@@ -1,4 +1,4 @@
---- backend/socket.c.orig	2026-10-05 15:26:07 UTC
+--- backend/socket.c.orig	2026-12-08 14:15:30 UTC
 +++ backend/socket.c
 @@ -293,7 +293,6 @@ main(int  argc,				/* I - Number of comm
    */

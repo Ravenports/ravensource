@@ -1,6 +1,6 @@
---- scheduler/client.c.orig	2026-10-05 15:26:07 UTC
+--- scheduler/client.c.orig	2026-12-08 14:15:30 UTC
 +++ scheduler/client.c
-@@ -3619,8 +3619,8 @@ pipe_command(cupsd_client_t *con,	/* I -
+@@ -3624,8 +3624,8 @@ pipe_command(cupsd_client_t *con,	/* I -
    * Then execute the command...
    */
  

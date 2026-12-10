@@ -1,4 +1,4 @@
---- scheduler/subscriptions.c.orig	2026-10-05 15:26:07 UTC
+--- scheduler/subscriptions.c.orig	2026-12-08 14:15:30 UTC
 +++ scheduler/subscriptions.c
 @@ -1584,8 +1584,8 @@ cupsd_start_notifier(
    * Create the notifier process...
