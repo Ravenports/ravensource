@@ -1,4 +1,4 @@
---- wasm/WasmSignalHandlers.cpp.orig	2026-11-17 21:34:45 UTC
+--- wasm/WasmSignalHandlers.cpp.orig	2026-12-02 03:32:39 UTC
 +++ wasm/WasmSignalHandlers.cpp
 @@ -36,6 +36,12 @@
  #  include <signal.h>

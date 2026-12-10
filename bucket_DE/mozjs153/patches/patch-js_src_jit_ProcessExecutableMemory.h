@@ -1,4 +1,4 @@
---- ../../js/src/jit/ProcessExecutableMemory.h.orig	2026-11-17 21:34:42 UTC
+--- ../../js/src/jit/ProcessExecutableMemory.h.orig	2026-12-02 03:32:37 UTC
 +++ ../../js/src/jit/ProcessExecutableMemory.h
 @@ -16,7 +16,7 @@ namespace jit {
  
