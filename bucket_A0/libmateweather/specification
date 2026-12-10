@@ -1,10 +1,11 @@
 DEF[PORTVERSION]=	1.28.2
 DEF[SOVERSION]=		1.6.9
-DEF[TAG]=		v${PORTVERSION}
+DEF[FOLDER]=		v${PORTVERSION}
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		libmateweather
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		net
 VARIANTS=		std
 SDESC[std]=		MATE library to access online weather information
@@ -12,10 +13,8 @@ HOMEPAGE=		https://mate-desktop.org/
 CONTACT=		Michael_Reim[kraileth@elderlinux.org]
 
 DOWNLOAD_GROUPS=	main
-# SITES[main]=		https://pub.mate-desktop.org/releases/${PORTVERSION:R}/
-# DISTFILE[1]=		libmateweather-${PORTVERSION}.tar.xz:main
-SITES[main]=		GITHUB/mate-desktop:libmateweather:${TAG}
-DISTFILE[1]=		generated:main
+SITES[main]=		https://github.com/mate-desktop/libmateweather/releases/download/${FOLDER}/
+DISTFILE[1]=		libmateweather-${PORTVERSION}.tar.xz:main
 DIST_SUBDIR=		mate
 
 SPKGS[std]=		set primary dev nls docs
