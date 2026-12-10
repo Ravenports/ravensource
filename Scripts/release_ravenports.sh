@@ -17,10 +17,10 @@ case $0 in
 esac
 script_dir=$(CDPATH= cd -P "$(dirname "$script_path")" && pwd -P) ||
     fail 'Cannot locate the script directory.'
-repo=$(git -C "$script_dir" rev-parse --show-toplevel) ||
+script_repo=$(git -C "$script_dir" rev-parse --show-toplevel) ||
     fail 'Place this script inside a Git working tree.'
 
-branch=$(git -C "$repo" symbolic-ref --quiet --short HEAD) ||
+branch=$(git -C "$script_repo" symbolic-ref --quiet --short HEAD) ||
     fail 'Cannot determine the current branch. Check out a release branch first.'
 case $branch in
     master) fail 'Tagging from master is no longer allowed. Check out a release branch.' ;;
@@ -73,8 +73,26 @@ release_date=
 [ -n "$release_date" ] || fail "No entry in the release schedule matches '$branch'."
 tag_date=$year$month$day
 
-# Scan the entire local tag namespace, not just tags reachable from HEAD.
-tags=$(git -C "$repo" tag --list "$tag_date.*") ||
+# ravenadm identifies the source checkout, which can differ from the
+# checkout containing this script and the schedule.
+if [ -x /raven/bin/ravenadm ]; then
+    ravenadm=/raven/bin/ravenadm
+else
+    ravenadm=ravenadm
+fi
+location=$("$ravenadm" dev info D) ||
+    fail 'Could not locate the source checkout with ravenadm dev info D.'
+case $location in
+    /*) ;;
+    *) fail "ravenadm dev info D did not return an absolute path: '$location'." ;;
+esac
+release_repo=$(CDPATH= cd -P "$location" && pwd -P) ||
+    fail "Cannot access the source checkout: $location"
+[ "$(git -C "$release_repo" rev-parse --is-inside-work-tree 2>/dev/null)" = true ] ||
+    fail "The source checkout is not a Git working tree: $release_repo"
+
+# Look at matching local tags in the repository where we'll create the tag.
+tags=$(git -C "$release_repo" tag --list "$tag_date.*") ||
     fail "Could not list existing tags for $release_date."
 highest=0
 while IFS= read -r tag; do
@@ -94,34 +112,35 @@ EOF
 newtag=$tag_date.$((highest + 1))
 
 if [ "${1-}" != confirm ]; then
-    printf "The tag '%s' would be created from %s (scheduled release: %s).\n" "$newtag" "$branch" "$release_date"
+    printf "The tag '%s' would be created in %s\n(%s, scheduled release: %s).\n" \
+        "$newtag" "$release_repo" "$branch" "$release_date"
     exit 0
 fi
 [ "$#" -eq 1 ] || fail 'Usage: release_ravenports.sh [confirm]'
 
 misc=Mk/Misc
 infofile=$misc/latest_release.txt
-[ -d "$repo/$misc" ] || fail "Missing directory: $repo/$misc"
-[ ! -L "$repo/Mk" ] && [ ! -L "$repo/$misc" ] && [ ! -L "$repo/$infofile" ] ||
+[ -d "$release_repo/$misc" ] || fail "Missing directory: $release_repo/$misc"
+[ ! -L "$release_repo/Mk" ] && [ ! -L "$release_repo/$misc" ] && [ ! -L "$release_repo/$infofile" ] ||
     fail "Refusing to write $infofile through a symbolic link."
-git -C "$repo" rev-parse --verify --quiet 'HEAD^{commit}' >/dev/null ||
-    fail 'The current branch has no commit.'
-file_status=$(git -C "$repo" status --porcelain --untracked-files=all -- "$infofile") ||
+git -C "$release_repo" rev-parse --verify --quiet 'HEAD^{commit}' >/dev/null ||
+    fail "The source checkout has no commit: $release_repo"
+file_status=$(git -C "$release_repo" status --porcelain --untracked-files=all -- "$infofile") ||
     fail "Could not check the status of $infofile."
 [ -z "$file_status" ] || fail "Save or revert your existing changes to $infofile first."
-if [ -e "$repo/$infofile" ]; then
-    [ -f "$repo/$infofile" ] || fail "Not a regular file: $repo/$infofile"
-    git -C "$repo" ls-files --error-unmatch -- "$infofile" >/dev/null 2>&1 ||
+if [ -e "$release_repo/$infofile" ]; then
+    [ -f "$release_repo/$infofile" ] || fail "Not a regular file: $release_repo/$infofile"
+    git -C "$release_repo" ls-files --error-unmatch -- "$infofile" >/dev/null 2>&1 ||
         fail "Refusing to overwrite an untracked $infofile."
 fi
 
 # Include all changes under Mk/Misc, leaving staged changes elsewhere alone.
-printf '%s\n' "$newtag" > "$repo/$infofile" || fail "Could not write $infofile."
-git -C "$repo" add -- "$misc" || fail "Could not stage $misc. No tag was created."
-git -C "$repo" commit --only -m "Create Ravenports release $newtag" -- "$misc" ||
+printf '%s\n' "$newtag" > "$release_repo/$infofile" || fail "Could not write $infofile."
+git -C "$release_repo" add -- "$misc" || fail "Could not stage $misc. No tag was created."
+git -C "$release_repo" commit --only -m "Create Ravenports release $newtag" -- "$misc" ||
     fail "Could not commit $misc. No tag was created; check git status."
-release_commit=$(git -C "$repo" rev-parse --verify HEAD) ||
+release_commit=$(git -C "$release_repo" rev-parse --verify HEAD) ||
     fail 'The release commit was made, but its ID could not be read. No tag was created.'
-git -C "$repo" tag -a -m "Ravenports release $newtag" "$newtag" "$release_commit" ||
+git -C "$release_repo" tag -a -m "Ravenports release $newtag" "$newtag" "$release_commit" ||
     fail "Release commit $release_commit was made, but tagging failed. Inspect it before retrying."
-printf 'Created annotated tag %s on %s. Nothing was pushed.\n' "$newtag" "$branch"
+printf 'Created annotated tag %s in %s (scheduled by %s). Nothing was pushed.\n' "$newtag" "$release_repo" "$branch"
