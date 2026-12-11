@@ -1,9 +1,10 @@
-# After upgrade test one port (e. g. flac) that uses doxygen to see if
-# manifest changes occur. If so, all such ports require maintenance.
+# After upgrade, but before committing, check ravenports catalog and
+# build every port that requres doxygen.  Ensure all builds complete.
+# Several will require REV bump and updates the the plist.
+# Once all affect ports build, push in two commits (one for doxygen,
+# one for the combined fallout)
 
-# NOTE: version 1.18.0 segfaults, at least on DF.  Maybe skip that version?
-
-DEF[PORTVERSION]=	1.17.0
+DEF[PORTVERSION]=	1.18.0
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		doxygen
@@ -38,14 +39,12 @@ BUILDRUN_DEPENDS=	graphviz:primary:std
 			xapian-core:primary:std
 
 # lld fails to link because of flto=auto, but cmake is injecting this switch
-USES=			bfd bison cmake iconv python shebangfix cpe
-			zlib perl:build
+USES=			bfd bison cmake iconv zlib shebangfix cpe
+			perl:build python:build
 CMAKE_ARGS=		-DDOC_INSTALL_DIR:PATH=share/doc/doxygen
-			-Dbuild_search:BOOLEAN=true
-			-Dbuild_wizard:BOOLEAN=false
-
-# started building during stage (6 Nov 25)
-INSTALL_REQ_TOOLCHAIN=	yes
+			-Dbuild_search:BOOL=true
+			-Dbuild_wizard:BOOL=false
+			-DGIT_EXECUTABLE:STRING=false
 
 post-patch:
 	@${REINPLACE_CMD} -e '/PERL_PATH/ s|/usr/bin/perl|${perl_CMD}|' \

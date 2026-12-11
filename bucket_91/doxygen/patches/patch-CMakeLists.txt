@@ -1,0 +1,16 @@
+--- CMakeLists.txt.orig	2026-08-13 11:44:36 UTC
++++ CMakeLists.txt
+@@ -37,13 +37,7 @@ option(enable_coverage "Enable coverage
+ option(enable_tracing  "Enable tracing option in release builds [development]" OFF)
+ option(enable_lex_debug "Enable debugging info for lexical scanners in release builds [development]" OFF)
+ 
+-if(CMAKE_BUILD_TYPE STREQUAL "Release")
+-  if (CYGWIN OR MINGW OR NOT "${CMAKE_TOOLCHAIN_FILE}" STREQUAL "")
+     set(CMAKE_INTERPROCEDURAL_OPTIMIZATION FALSE)
+-  else()
+-    set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
+-  endif()
+-endif()
+ 
+ include(CheckCXXCompilerFlag)
+ 
