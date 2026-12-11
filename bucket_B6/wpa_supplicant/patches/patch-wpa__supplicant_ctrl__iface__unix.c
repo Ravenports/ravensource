@@ -1,4 +1,4 @@
---- wpa_supplicant/ctrl_iface_unix.c.orig	2026-08-07 13:10:53 UTC
+--- wpa_supplicant/ctrl_iface_unix.c.orig	2026-12-07 10:10:43 UTC
 +++ wpa_supplicant/ctrl_iface_unix.c
 @@ -509,6 +509,10 @@ static int wpas_ctrl_iface_open_sock(str
  	struct group *grp;

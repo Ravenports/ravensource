@@ -1,6 +1,6 @@
---- wpa_supplicant/wpa_supplicant.c.orig	2026-08-07 13:10:53 UTC
+--- wpa_supplicant/wpa_supplicant.c.orig	2026-12-07 10:10:43 UTC
 +++ wpa_supplicant/wpa_supplicant.c
-@@ -8723,13 +8723,6 @@ struct wpa_global * wpa_supplicant_init(
+@@ -8817,13 +8817,6 @@ struct wpa_global * wpa_supplicant_init(
  	if (params == NULL)
  		return NULL;
  

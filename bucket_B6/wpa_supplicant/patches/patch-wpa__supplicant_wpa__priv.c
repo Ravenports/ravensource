@@ -1,6 +1,6 @@
---- wpa_supplicant/wpa_priv.c.orig	2026-08-07 13:10:53 UTC
+--- wpa_supplicant/wpa_priv.c.orig	2026-12-07 10:10:43 UTC
 +++ wpa_supplicant/wpa_priv.c
-@@ -1210,6 +1210,7 @@ static void usage(void)
+@@ -1220,6 +1220,7 @@ static void usage(void)
  int main(int argc, char *argv[])
  {
  	int c, i;
@@ -8,7 +8,7 @@
  	int ret = -1;
  	char *pid_file = NULL;
  	int daemonize = 0;
-@@ -1252,6 +1253,7 @@ int main(int argc, char *argv[])
+@@ -1262,6 +1263,7 @@ int main(int argc, char *argv[])
  		usage();
  		goto out2;
  	}
@@ -16,7 +16,7 @@
  
  	wpa_printf(MSG_DEBUG, "wpa_priv control directory: '%s'", ctrl_dir);
  
-@@ -1285,7 +1287,8 @@ out:
+@@ -1295,7 +1297,8 @@ out:
  		wpa_priv_interface_deinit(prev);
  	}
  

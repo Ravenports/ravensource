@@ -1,6 +1,6 @@
---- src/drivers/driver_ndis.c.orig	2026-08-07 13:10:53 UTC
+--- src/drivers/driver_ndis.c.orig	2026-12-07 10:10:43 UTC
 +++ src/drivers/driver_ndis.c
-@@ -2121,7 +2121,11 @@ static int wpa_driver_ndis_get_names(str
+@@ -2124,7 +2124,11 @@ static int wpa_driver_ndis_get_names(str
  		dlen = dpos - desc;
  	else
  		dlen = os_strlen(desc);
@@ -13,7 +13,7 @@
  	os_free(b);
  	if (drv->adapter_desc == NULL)
  		return -1;
-@@ -2289,7 +2293,11 @@ static int wpa_driver_ndis_get_names(str
+@@ -2292,7 +2296,11 @@ static int wpa_driver_ndis_get_names(str
  	} else {
  		dlen = os_strlen(desc[i]);
  	}

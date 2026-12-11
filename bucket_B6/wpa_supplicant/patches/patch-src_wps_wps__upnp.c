@@ -1,6 +1,6 @@
---- src/wps/wps_upnp.c.orig	2026-08-07 13:10:53 UTC
+--- src/wps/wps_upnp.c.orig	2026-12-07 10:10:43 UTC
 +++ src/wps/wps_upnp.c
-@@ -862,7 +862,7 @@ fail:
+@@ -876,7 +876,7 @@ fail:
  }
  
  
@@ -9,7 +9,7 @@
  #include <sys/sysctl.h>
  #include <net/route.h>
  #include <net/if_dl.h>
-@@ -963,7 +963,7 @@ int get_netif_info(const char *net_if, u
+@@ -977,7 +977,7 @@ int get_netif_info(const char *net_if, u
  		goto fail;
  	}
  	os_memcpy(mac, req.ifr_addr.sa_data, 6);

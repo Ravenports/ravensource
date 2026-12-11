@@ -1,4 +1,4 @@
---- src/l2_packet/l2_packet_freebsd.c.orig	2026-08-07 13:10:53 UTC
+--- src/l2_packet/l2_packet_freebsd.c.orig	2026-12-07 10:10:43 UTC
 +++ src/l2_packet/l2_packet_freebsd.c
 @@ -8,7 +8,11 @@
   */
