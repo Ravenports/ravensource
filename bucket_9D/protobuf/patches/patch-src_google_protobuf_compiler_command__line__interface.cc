@@ -1,4 +1,4 @@
---- src/google/protobuf/compiler/command_line_interface.cc.orig	2026-09-17 08:03:37 UTC
+--- src/google/protobuf/compiler/command_line_interface.cc.orig	2026-12-09 10:37:53 UTC
 +++ src/google/protobuf/compiler/command_line_interface.cc
 @@ -45,7 +45,7 @@
  
@@ -9,7 +9,7 @@
  #include <sys/sysctl.h>
  #endif
  
-@@ -228,7 +228,7 @@ bool GetProtocAbsolutePath(std::string*
+@@ -229,7 +229,7 @@ bool GetProtocAbsolutePath(std::string*
      realpath(dirtybuffer, buffer);
      len = strlen(buffer);
    }
