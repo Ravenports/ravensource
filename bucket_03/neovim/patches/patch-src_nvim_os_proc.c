@@ -1,10 +1,10 @@
---- src/nvim/os/proc.c.orig	2026-10-09 15:05:39 UTC
+--- src/nvim/os/proc.c.orig	2026-12-09 16:41:03 UTC
 +++ src/nvim/os/proc.c
 @@ -15,13 +15,13 @@
  # include <tlhelp32.h>
  #endif
  
--#if defined(__FreeBSD__)
+-#ifdef __FreeBSD__
 +#if defined(__FreeBSD__) || defined(__DragonFly__)
  # include <string.h>
  # include <sys/types.h>
@@ -16,7 +16,7 @@
  # include <sys/param.h>
  #endif
  
-@@ -154,6 +154,9 @@ int os_proc_children(int ppid, int **pro
+@@ -157,6 +157,9 @@ int os_proc_children(int ppid, int **pro
  # elif defined(__FreeBSD__)
  #  define KP_PID(o) o.ki_pid
  #  define KP_PPID(o) o.ki_ppid

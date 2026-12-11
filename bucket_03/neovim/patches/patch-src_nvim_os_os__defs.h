@@ -1,4 +1,4 @@
---- src/nvim/os/os_defs.h.orig	2026-10-09 15:05:39 UTC
+--- src/nvim/os/os_defs.h.orig	2026-12-09 16:41:03 UTC
 +++ src/nvim/os/os_defs.h
 @@ -30,6 +30,10 @@
  # define NAME_MAX _XOPEN_NAME_MAX
