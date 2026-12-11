@@ -1,15 +1,13 @@
---- src/util/u_atomic.h.orig	2026-08-20 08:57:40 UTC
+--- src/util/u_atomic.h.orig	2026-12-09 14:19:27 UTC
 +++ src/util/u_atomic.h
-@@ -20,11 +20,7 @@
+@@ -21,9 +21,7 @@
   * locally coded assembly, compiler intrinsic or ultimately a
   * mutex-based implementation.
   */
 -#if defined(__sun)
 -#define PIPE_ATOMIC_OS_SOLARIS
--#elif defined(_MSC_VER)
--#define PIPE_ATOMIC_MSVC_INTRINSIC
--#elif defined(__GNUC__)
-+#if defined(__GNUC__)
+-#elif defined(__GNUC__) || defined(__clang__)
++#if defined(__GNUC__) || defined(__clang__)
  #define PIPE_ATOMIC_GCC_INTRINSIC
- #else
- #error "Unsupported platform"
+ #elif defined(_MSC_VER)
+ #define PIPE_ATOMIC_MSVC_INTRINSIC

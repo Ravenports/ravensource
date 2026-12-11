@@ -1,8 +1,8 @@
 - Define CLOCK_MONOTONIC_RAW if missing
 
---- src/amd/vulkan/radv_device.c.orig	2026-08-20 08:57:40 UTC
+--- src/amd/vulkan/radv_device.c.orig	2026-12-09 14:19:27 UTC
 +++ src/amd/vulkan/radv_device.c
-@@ -400,6 +400,14 @@ radv_parse_force_vrs_config_file(const c
+@@ -396,6 +396,14 @@ radv_parse_force_vrs_config_file(const c
  
  #define BUF_LEN ((10 * (sizeof(struct inotify_event) + NAME_MAX + 1)))
  

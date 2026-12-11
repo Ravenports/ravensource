@@ -1,4 +1,4 @@
---- src/gallium/auxiliary/pipe-loader/pipe_loader_drm.c.orig	2026-08-20 08:57:40 UTC
+--- src/gallium/auxiliary/pipe-loader/pipe_loader_drm.c.orig	2026-12-09 14:19:27 UTC
 +++ src/gallium/auxiliary/pipe-loader/pipe_loader_drm.c
 @@ -36,6 +36,7 @@
  #include <xf86drm.h>

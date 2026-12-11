@@ -1,4 +1,4 @@
---- src/util/libsync.h.orig	2026-08-20 08:57:40 UTC
+--- src/util/libsync.h.orig	2026-12-09 14:19:27 UTC
 +++ src/util/libsync.h
 @@ -43,6 +43,10 @@
  #include "util/detect_os.h"

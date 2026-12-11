@@ -1,6 +1,6 @@
---- src/gallium/drivers/radeonsi/si_pipe.h.orig	2026-08-20 08:57:40 UTC
+--- src/gallium/drivers/radeonsi/si_pipe.h.orig	2026-12-09 14:19:27 UTC
 +++ src/gallium/drivers/radeonsi/si_pipe.h
-@@ -25,6 +25,10 @@
+@@ -26,6 +26,10 @@
  #include "ac_spm.h"
  #include "si_perfetto.h"
  

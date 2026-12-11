@@ -1,6 +1,6 @@
---- src/amd/common/ac_gpu_info.c.orig	2026-08-20 08:57:40 UTC
+--- src/amd/common/ac_gpu_info.c.orig	2026-12-09 14:19:27 UTC
 +++ src/amd/common/ac_gpu_info.c
-@@ -83,7 +83,7 @@ static void set_custom_cu_en_mask(struct
+@@ -84,7 +84,7 @@ static void set_custom_cu_en_mask(struct
        return;
  
     int size = strlen(cu_env_var);
