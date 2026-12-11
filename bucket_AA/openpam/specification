@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	20230627
+DEF[PORTVERSION]=	20250531
 DEF[CODENAME]=		Tabebuia
 DEF[SOVERSION]=		2.0.0
 # ----------------------------------------------------------------------------
@@ -28,21 +28,17 @@ USES=			libtool pkgconfig
 MUST_CONFIGURE=		gnu
 CONFIGURE_ARGS=		--with-pam-unix
 			--with-modules-dir={{PREFIX}}/lib/openpam
+			--with-localbase={{PREFIX}}
 INSTALL_REQ_TOOLCHAIN=	yes
 INSTALL_TARGET=		install-strip
 SET_DEBUGGING_ON=	yes
 SOVERSION=		${SOVERSION}
+CFLAGS=			-DOPENPAM_MODULES_DIRECTORY="\"\\\"{{VAR1}}\\\"\""
 
-VAR_OPSYS[dragonfly]=	VAR1="/usr/lib/security",
-VAR_OPSYS[freebsd]=	VAR1="/usr/lib/security",
-VAR_OPSYS[linux]=	VAR1="/lib/{{ARCH_STANDARD}}-linux-gnu/security",
+VAR_OPSYS[dragonfly]=	VAR1=/usr/lib/security
+VAR_OPSYS[freebsd]=	VAR1=/usr/lib/security
+VAR_OPSYS[linux]=	VAR1=/lib/{{ARCH_STANDARD}}-linux-gnu/security
 
-VAR_OPSYS[sunos]=	VAR1="/usr/lib/security",
+VAR_OPSYS[sunos]=	VAR1=/usr/lib/security
 VAR_OPSYS[netbsd]=	CONFIGURE_ENV=ac_cv_lib_dl_dlopen=false
-			VAR1="/usr/lib/security",
-
-post-patch:
-	${REINPLACE_CMD} \
-		-e 's|@PREFIX@|${PREFIX}|' \
-		-e 's|@SYSTEM_MODULES@|${VAR1}|' \
-		${WRKSRC}/lib/libpam/openpam_constants.c
+			VAR1=/usr/lib/security
