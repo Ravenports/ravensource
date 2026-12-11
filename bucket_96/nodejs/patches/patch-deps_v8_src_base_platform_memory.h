@@ -1,4 +1,4 @@
---- deps/v8/src/base/platform/memory.h.orig	2026-11-11 00:20:16 UTC
+--- deps/v8/src/base/platform/memory.h.orig	2026-12-09 00:37:42 UTC
 +++ deps/v8/src/base/platform/memory.h
 @@ -21,14 +21,16 @@
  #include <malloc/malloc.h>

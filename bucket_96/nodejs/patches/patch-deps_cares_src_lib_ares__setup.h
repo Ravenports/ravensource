@@ -1,4 +1,4 @@
---- deps/cares/src/lib/ares_setup.h.orig	2026-11-11 00:20:13 UTC
+--- deps/cares/src/lib/ares_setup.h.orig	2026-12-09 00:37:39 UTC
 +++ deps/cares/src/lib/ares_setup.h
 @@ -108,9 +108,6 @@
  #  include <sys/types.h>

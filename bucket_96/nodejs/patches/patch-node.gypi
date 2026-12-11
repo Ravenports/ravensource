@@ -1,6 +1,6 @@
---- node.gypi.orig	2026-11-11 00:20:19 UTC
+--- node.gypi.orig	2026-12-09 00:37:45 UTC
 +++ node.gypi
-@@ -322,6 +322,7 @@
+@@ -327,6 +327,7 @@
      [ 'OS=="solaris"', {
        'libraries': [
          '-lkstat',

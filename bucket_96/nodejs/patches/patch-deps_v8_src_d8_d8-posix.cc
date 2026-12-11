@@ -1,4 +1,4 @@
---- deps/v8/src/d8/d8-posix.cc.orig	2026-11-11 00:20:16 UTC
+--- deps/v8/src/d8/d8-posix.cc.orig	2026-12-09 00:37:43 UTC
 +++ deps/v8/src/d8/d8-posix.cc
 @@ -345,7 +345,7 @@ static Local<Value> GetStdout(Isolate* i
  // See http://code.google.com/p/v8/issues/detail?id=401.

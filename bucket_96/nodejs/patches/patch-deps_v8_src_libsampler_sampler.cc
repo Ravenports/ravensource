@@ -1,4 +1,4 @@
---- deps/v8/src/libsampler/sampler.cc.orig	2026-11-11 00:20:16 UTC
+--- deps/v8/src/libsampler/sampler.cc.orig	2026-12-09 00:37:43 UTC
 +++ deps/v8/src/libsampler/sampler.cc
 @@ -513,7 +513,7 @@ void SignalHandler::FillRegisterState(vo
    state->fp =

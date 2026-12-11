@@ -1,6 +1,6 @@
---- tools/gyp/pylib/gyp/generator/make.py.orig	2026-11-11 00:20:20 UTC
+--- tools/gyp/pylib/gyp/generator/make.py.orig	2026-12-09 00:37:46 UTC
 +++ tools/gyp/pylib/gyp/generator/make.py
-@@ -2562,7 +2562,7 @@ def GenerateOutput(target_list, target_d
+@@ -2588,7 +2588,7 @@ def GenerateOutput(target_list, target_d
                  "flock_index": 2,
              }
          )

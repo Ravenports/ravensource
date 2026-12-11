@@ -1,4 +1,4 @@
---- deps/cares/cares.gyp.orig	2026-11-11 00:20:13 UTC
+--- deps/cares/cares.gyp.orig	2026-12-09 00:37:39 UTC
 +++ deps/cares/cares.gyp
 @@ -231,6 +231,10 @@
            'include_dirs': [ 'config/freebsd' ],

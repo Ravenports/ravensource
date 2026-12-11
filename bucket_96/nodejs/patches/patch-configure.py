@@ -1,4 +1,4 @@
---- configure.py.orig	2026-11-11 00:20:12 UTC
+--- configure.py.orig	2026-12-09 00:37:39 UTC
 +++ configure.py
 @@ -45,6 +45,7 @@ from utils import SearchFiles
  parser = argparse.ArgumentParser()

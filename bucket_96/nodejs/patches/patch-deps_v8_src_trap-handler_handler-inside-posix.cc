@@ -1,4 +1,4 @@
---- deps/v8/src/trap-handler/handler-inside-posix.cc.orig	2026-11-11 00:20:16 UTC
+--- deps/v8/src/trap-handler/handler-inside-posix.cc.orig	2026-12-09 00:37:43 UTC
 +++ deps/v8/src/trap-handler/handler-inside-posix.cc
 @@ -28,7 +28,7 @@
  

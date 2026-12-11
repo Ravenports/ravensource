@@ -1,4 +1,4 @@
---- deps/uv/common.gypi.orig	2026-11-11 00:20:15 UTC
+--- deps/uv/common.gypi.orig	2026-12-09 00:37:42 UTC
 +++ deps/uv/common.gypi
 @@ -135,7 +135,7 @@
            }]

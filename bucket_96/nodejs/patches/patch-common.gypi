@@ -1,6 +1,6 @@
---- common.gypi.orig	2026-11-11 00:20:12 UTC
+--- common.gypi.orig	2026-12-09 00:37:39 UTC
 +++ common.gypi
-@@ -588,11 +588,11 @@
+@@ -594,11 +594,11 @@
            'NOMINMAX',
          ],
        }],

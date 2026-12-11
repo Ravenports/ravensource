@@ -1,4 +1,4 @@
---- tools/gyp/pylib/gyp/xcode_emulation.py.orig	2026-11-11 00:20:20 UTC
+--- tools/gyp/pylib/gyp/xcode_emulation.py.orig	2026-12-09 00:37:46 UTC
 +++ tools/gyp/pylib/gyp/xcode_emulation.py
 @@ -605,7 +605,7 @@ class XcodeSettings:
  

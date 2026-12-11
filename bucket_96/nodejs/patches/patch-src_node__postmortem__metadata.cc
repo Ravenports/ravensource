@@ -1,4 +1,4 @@
---- src/node_postmortem_metadata.cc.orig	2026-11-11 00:20:19 UTC
+--- src/node_postmortem_metadata.cc.orig	2026-12-09 00:37:45 UTC
 +++ src/node_postmortem_metadata.cc
 @@ -13,6 +13,10 @@
  #define NODEDBG_OFFSET(Class, Member, Type) \
