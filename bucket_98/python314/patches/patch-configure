@@ -1,6 +1,6 @@
---- configure.orig	2026-10-25 17:12:00 UTC
+--- configure.orig	2026-12-08 12:24:15 UTC
 +++ configure
-@@ -7188,7 +7188,7 @@ case $ac_sys_system in #(
+@@ -7205,7 +7205,7 @@ case $ac_sys_system in #(
      MULTIARCH="" ;; #(
    iOS) :
      MULTIARCH="" ;; #(
@@ -9,7 +9,7 @@
      MULTIARCH="" ;; #(
    *) :
      MULTIARCH=$($CC --print-multiarch 2>/dev/null)
-@@ -7742,7 +7742,7 @@ printf "%s\n" "#define Py_ENABLE_SHARED
+@@ -7759,7 +7759,7 @@ printf "%s\n" "#define Py_ENABLE_SHARED
          PY3LIBRARY=libpython3.so
        fi
        ;;
@@ -18,7 +18,7 @@
        LDLIBRARY='libpython$(LDVERSION).so'
        BLDLIBRARY='-L. -lpython$(LDVERSION)'
        RUNSHARED=LD_LIBRARY_PATH=`pwd`${LD_LIBRARY_PATH:+:${LD_LIBRARY_PATH}}
-@@ -13806,7 +13806,7 @@ then
+@@ -13823,7 +13823,7 @@ then
  				   ;;
  				esac
  		fi;;
@@ -27,7 +27,7 @@
  		LDSHARED='$(CC) -shared'
  		LDCXXSHARED='$(CXX) -shared';;
  	OpenUNIX*|UnixWare*)
-@@ -13872,7 +13872,7 @@ then :
+@@ -13889,7 +13889,7 @@ then :
  			CCSHARED="-fPIC"
  
  fi;;
@@ -36,7 +36,7 @@
  	Haiku*) CCSHARED="-fPIC";;
  	OpenUNIX*|UnixWare*)
  		if test "$ac_cv_gcc_compat" = "yes"
-@@ -13935,7 +13935,7 @@ printf "%s\n" "#define THREAD_STACK_SIZE
+@@ -13952,7 +13952,7 @@ printf "%s\n" "#define THREAD_STACK_SIZE
  	OpenUNIX*|UnixWare*) LINKFORSHARED="-Wl,-Bexport";;
  	SCO_SV*) LINKFORSHARED="-Wl,-Bexport";;
  	ReliantUNIX*) LINKFORSHARED="-W1 -Blargedynsym";;
@@ -45,7 +45,7 @@
  		if [ "`$CC -dM -E - </dev/null | grep __ELF__`" != "" ]
  		then
  			LINKFORSHARED="-Wl,--export-dynamic"
-@@ -14697,15 +14697,6 @@ then :
+@@ -14714,15 +14714,6 @@ then :
  
  fi
  
@@ -61,7 +61,7 @@
  if test "x$have_uuid" = xmissing
  then :
    have_uuid=no
-@@ -17206,7 +17197,7 @@ then :
+@@ -17228,7 +17219,7 @@ then :
  fi
  
  case $ac_sys_system in #(
@@ -70,7 +70,7 @@
  
      if test -n "$PKG_CONFIG" && \
      { { printf "%s\n" "$as_me:${as_lineno-$LINENO}: \$PKG_CONFIG --exists --print-errors \"x11\""; } >&5
-@@ -31751,7 +31742,7 @@ case $ac_sys_system in #(
+@@ -31773,7 +31764,7 @@ case $ac_sys_system in #(
  
      py_cv_module__scproxy=n/a
   ;; #(

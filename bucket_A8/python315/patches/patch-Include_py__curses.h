@@ -1,4 +1,4 @@
---- Include/py_curses.h.orig	2026-10-25 16:57:51 UTC
+--- Include/py_curses.h.orig	2026-12-08 12:07:03 UTC
 +++ Include/py_curses.h
 @@ -12,6 +12,10 @@
  #endif
