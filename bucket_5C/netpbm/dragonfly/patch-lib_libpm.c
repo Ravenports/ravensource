@@ -1,4 +1,4 @@
---- lib/libpm.c.orig	2026-09-18 15:08:13 UTC
+--- lib/libpm.c.orig	2026-11-15 17:50:28 UTC
 +++ lib/libpm.c
 @@ -17,6 +17,7 @@
  #include <unistd.h>
