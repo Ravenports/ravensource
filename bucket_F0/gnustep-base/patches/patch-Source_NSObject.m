@@ -1,6 +1,6 @@
---- Source/NSObject.m.orig	2025-02-10 17:00:46 UTC
+--- Source/NSObject.m.orig	2026-11-29 10:36:10 UTC
 +++ Source/NSObject.m
-@@ -57,6 +57,10 @@
+@@ -58,6 +58,10 @@
  #include	<malloc.h>
  #endif
  
@@ -10,4 +10,4 @@
 +
  #import "GSPThread.h"
  
- #if	defined(HAVE_SYS_SIGNAL_H)
+ #if	defined(HAVE_SIGNAL_H)

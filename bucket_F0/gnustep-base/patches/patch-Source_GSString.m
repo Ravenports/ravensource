@@ -1,4 +1,4 @@
---- Source/GSString.m.orig	2025-02-10 17:00:46 UTC
+--- Source/GSString.m.orig	2026-11-29 10:36:10 UTC
 +++ Source/GSString.m
 @@ -57,6 +57,10 @@
  #include <alloca.h>
