@@ -1,4 +1,4 @@
---- plugins/gme/game-music-emu-0.6pre/gme/blargg_endian.h.orig	2026-06-10 14:37:58 UTC
+--- plugins/gme/game-music-emu-0.6pre/gme/blargg_endian.h.orig	2026-12-06 20:05:20 UTC
 +++ plugins/gme/game-music-emu-0.6pre/gme/blargg_endian.h
 @@ -23,7 +23,11 @@
  #if !defined (BLARGG_BIG_ENDIAN) && !defined (BLARGG_LITTLE_ENDIAN)

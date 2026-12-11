@@ -1,4 +1,4 @@
---- include/deadbeef/strdupa.h.orig	2026-06-10 14:37:58 UTC
+--- include/deadbeef/strdupa.h.orig	2026-12-06 20:05:20 UTC
 +++ include/deadbeef/strdupa.h
 @@ -31,7 +31,7 @@
      ({									      \
