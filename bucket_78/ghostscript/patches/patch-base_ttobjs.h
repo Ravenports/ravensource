@@ -1,6 +1,6 @@
 Avoid GS conflict on older SunOS.
 
---- base/ttobjs.h.orig	2026-09-08 08:42:15 UTC
+--- base/ttobjs.h.orig	2026-12-09 12:07:08 UTC
 +++ base/ttobjs.h
 @@ -43,6 +43,10 @@
  #include "setjmp_.h"
