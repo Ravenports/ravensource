@@ -1,6 +1,6 @@
---- common/putil.cpp.orig	2026-01-08 19:02:41 UTC
+--- common/putil.cpp.orig	2026-10-22 15:02:04 UTC
 +++ common/putil.cpp
-@@ -2032,11 +2032,6 @@ remapPlatformDependentCodepage(const cha
+@@ -2050,11 +2050,6 @@ remapPlatformDependentCodepage(const cha
           */
          name = "UTF-8";
      }
@@ -12,7 +12,7 @@
  #elif U_PLATFORM == U_PF_HPUX
      if (locale != nullptr && uprv_strcmp(locale, "zh_HK") == 0 && uprv_strcmp(name, "big5") == 0) {
          /* HP decided to extend big5 as hkbig5 even though it's not compatible :-( */
-@@ -2192,7 +2187,7 @@ int_getDefaultCodepage()
+@@ -2210,7 +2205,7 @@ int_getDefaultCodepage()
         nl_langinfo may use the same buffer as setlocale. */
      {
          const char *codeset = nl_langinfo(U_NL_LANGINFO_CODESET);

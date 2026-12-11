@@ -1,4 +1,4 @@
---- common/unicode/uconfig.h.orig	2026-01-08 19:02:41 UTC
+--- common/unicode/uconfig.h.orig	2026-10-22 15:02:04 UTC
 +++ common/unicode/uconfig.h
 @@ -89,7 +89,7 @@
   * @internal
