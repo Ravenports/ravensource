@@ -73,6 +73,7 @@ share/cmake/Modules/CMakeDetermineOBJCCompiler.cmake
 share/cmake/Modules/CMakeDetermineOBJCXXCompiler.cmake
 share/cmake/Modules/CMakeDetermineRCCompiler.cmake
 share/cmake/Modules/CMakeDetermineRustCompiler.cmake
+share/cmake/Modules/CMakeDetermineSYCLCompiler.cmake
 share/cmake/Modules/CMakeDetermineSwiftCompiler.cmake
 share/cmake/Modules/CMakeDetermineSystem.cmake
 share/cmake/Modules/CMakeDetermineVSServicePack.cmake
@@ -139,6 +140,10 @@ share/cmake/Modules/CMakeRCCompiler.cmake.in
 share/cmake/Modules/CMakeRCInformation.cmake
 share/cmake/Modules/CMakeRustCompiler.cmake.in
 share/cmake/Modules/CMakeRustInformation.cmake
+share/cmake/Modules/CMakeSYCLCompiler.cmake.in
+share/cmake/Modules/CMakeSYCLCompilerABI.sycl
+share/cmake/Modules/CMakeSYCLCompilerId.sycl.in
+share/cmake/Modules/CMakeSYCLInformation.cmake
 share/cmake/Modules/CMakeSwiftCompiler.cmake.in
 share/cmake/Modules/CMakeSwiftInformation.cmake
 share/cmake/Modules/CMakeSystem.cmake.in
@@ -164,6 +169,7 @@ share/cmake/Modules/CMakeTestOBJCCompiler.cmake
 share/cmake/Modules/CMakeTestOBJCXXCompiler.cmake
 share/cmake/Modules/CMakeTestRCCompiler.cmake
 share/cmake/Modules/CMakeTestRustCompiler.cmake
+share/cmake/Modules/CMakeTestSYCLCompiler.cmake
 share/cmake/Modules/CMakeTestSwiftCompiler.cmake
 share/cmake/Modules/CMakeUnixFindMake.cmake
 share/cmake/Modules/CMakeVerifyManifest.cmake
@@ -474,6 +480,9 @@ share/cmake/Modules/Compiler/ARMClang-CXX.cmake
 share/cmake/Modules/Compiler/ARMClang-DetermineCompiler.cmake
 share/cmake/Modules/Compiler/ARMClang.cmake
 share/cmake/Modules/Compiler/Absoft-Fortran.cmake
+share/cmake/Modules/Compiler/AdaptiveCpp-DetermineCompiler.cmake
+share/cmake/Modules/Compiler/AdaptiveCpp-FindBinUtils.cmake
+share/cmake/Modules/Compiler/AdaptiveCpp-SYCL.cmake
 share/cmake/Modules/Compiler/Apple-Swift.cmake
 share/cmake/Modules/Compiler/AppleClang-ASM.cmake
 share/cmake/Modules/Compiler/AppleClang-C-FeatureTests.cmake
@@ -502,6 +511,7 @@ share/cmake/Modules/Compiler/Clang-FindBinUtils.cmake
 share/cmake/Modules/Compiler/Clang-HIP.cmake
 share/cmake/Modules/Compiler/Clang-OBJC.cmake
 share/cmake/Modules/Compiler/Clang-OBJCXX.cmake
+share/cmake/Modules/Compiler/Clang-SYCL.cmake
 share/cmake/Modules/Compiler/Clang.cmake
 share/cmake/Modules/Compiler/Compaq-C-DetermineCompiler.cmake
 share/cmake/Modules/Compiler/Compaq-CXX-DetermineCompiler.cmake
@@ -518,6 +528,15 @@ share/cmake/Modules/Compiler/CrayPrgEnv-C.cmake
 share/cmake/Modules/Compiler/CrayPrgEnv-CXX.cmake
 share/cmake/Modules/Compiler/CrayPrgEnv-Fortran.cmake
 share/cmake/Modules/Compiler/CrayPrgEnv.cmake
+share/cmake/Modules/Compiler/DPClang-C-FeatureTests.cmake
+share/cmake/Modules/Compiler/DPClang-C.cmake
+share/cmake/Modules/Compiler/DPClang-CXX-CXXImportStd.cmake
+share/cmake/Modules/Compiler/DPClang-CXX-FeatureTests.cmake
+share/cmake/Modules/Compiler/DPClang-CXX.cmake
+share/cmake/Modules/Compiler/DPClang-DetermineCompiler.cmake
+share/cmake/Modules/Compiler/DPClang-FindBinUtils.cmake
+share/cmake/Modules/Compiler/DPClang-SYCL.cmake
+share/cmake/Modules/Compiler/DPClang.cmake
 share/cmake/Modules/Compiler/Diab-ASM.cmake
 share/cmake/Modules/Compiler/Diab-C.cmake
 share/cmake/Modules/Compiler/Diab-CXX.cmake
@@ -591,6 +610,8 @@ share/cmake/Modules/Compiler/IntelLLVM-CXX.cmake
 share/cmake/Modules/Compiler/IntelLLVM-DetermineCompiler.cmake
 share/cmake/Modules/Compiler/IntelLLVM-FindBinUtils.cmake
 share/cmake/Modules/Compiler/IntelLLVM-Fortran.cmake
+share/cmake/Modules/Compiler/IntelLLVM-SYCL-DeviceLink.cmake
+share/cmake/Modules/Compiler/IntelLLVM-SYCL.cmake
 share/cmake/Modules/Compiler/IntelLLVM.cmake
 share/cmake/Modules/Compiler/LCC-C-DetermineCompiler.cmake
 share/cmake/Modules/Compiler/LCC-C-FeatureTests.cmake
@@ -718,6 +739,7 @@ share/cmake/Modules/CompilerId/VS-10.vcxproj.in
 share/cmake/Modules/CompilerId/VS-7.vcproj.in
 share/cmake/Modules/CompilerId/VS-Intel.vfproj.in
 share/cmake/Modules/CompilerId/VS-NsightTegra.vcxproj.in
+share/cmake/Modules/CompilerId/VS-SYCL.vcxproj.in
 share/cmake/Modules/CompilerId/Xcode-3.pbxproj.in
 share/cmake/Modules/CompilerId/main.swift.in
 share/cmake/Modules/ExternalProject/PatchInfo.txt.in
@@ -807,12 +829,15 @@ share/cmake/Modules/Internal/CMakeInspectFortranLinker.cmake
 share/cmake/Modules/Internal/CMakeInspectHIPLinker.cmake
 share/cmake/Modules/Internal/CMakeInspectOBJCLinker.cmake
 share/cmake/Modules/Internal/CMakeInspectOBJCXXLinker.cmake
+share/cmake/Modules/Internal/CMakeInspectSYCLLinker.cmake
 share/cmake/Modules/Internal/CMakeInspectSwiftLinker.cmake
 share/cmake/Modules/Internal/CMakeNVCCFilterImplicitInfo.cmake
 share/cmake/Modules/Internal/CMakeNVCCParseImplicitInfo.cmake
 share/cmake/Modules/Internal/CMakeOBJCLinkerInformation.cmake
 share/cmake/Modules/Internal/CMakeOBJCXXLinkerInformation.cmake
 share/cmake/Modules/Internal/CMakeParseCompilerArchitectureId.cmake
+share/cmake/Modules/Internal/CMakeSYCLFilterImplicitLibs.cmake
+share/cmake/Modules/Internal/CMakeSYCLLinkerInformation.cmake
 share/cmake/Modules/Internal/CMakeSwiftLinkerInformation.cmake
 share/cmake/Modules/Internal/CMakeTryCompilerOrLinkerFlag.cmake
 share/cmake/Modules/Internal/CheckCommon.cmake
@@ -834,6 +859,8 @@ share/cmake/Modules/Internal/CPack/CPack.STGZ_Header.sh.in
 share/cmake/Modules/Internal/CPack/CPack.VolumeIcon.icns.in
 share/cmake/Modules/Internal/CPack/CPack.background.png.in
 share/cmake/Modules/Internal/CPack/CPack.distribution.dist.in
+share/cmake/Modules/Internal/CPack/CPackAPK.cmake
+share/cmake/Modules/Internal/CPack/CPackAPKMaven.cmake
 share/cmake/Modules/Internal/CPack/CPackDeb.cmake
 share/cmake/Modules/Internal/CPack/CPackExternal.cmake
 share/cmake/Modules/Internal/CPack/CPackFreeBSD.cmake
@@ -981,6 +1008,7 @@ share/cmake/Modules/Platform/Apple-IntelLLVM-C.cmake
 share/cmake/Modules/Platform/Apple-IntelLLVM-CXX.cmake
 share/cmake/Modules/Platform/Apple-IntelLLVM-Fortran.cmake
 share/cmake/Modules/Platform/Apple-IntelLLVM.cmake
+share/cmake/Modules/Platform/Apple-LLVMFlang-Fortran.cmake
 share/cmake/Modules/Platform/Apple-NAG-Fortran.cmake
 share/cmake/Modules/Platform/Apple-NVIDIA-CUDA.cmake
 share/cmake/Modules/Platform/Apple-PGI-C.cmake
@@ -1113,6 +1141,8 @@ share/cmake/Modules/Platform/Linux-CCur-Fortran.cmake
 share/cmake/Modules/Platform/Linux-Clang-C.cmake
 share/cmake/Modules/Platform/Linux-Clang-CUDA.cmake
 share/cmake/Modules/Platform/Linux-Clang-CXX.cmake
+share/cmake/Modules/Platform/Linux-DPClang-C.cmake
+share/cmake/Modules/Platform/Linux-DPClang-CXX.cmake
 share/cmake/Modules/Platform/Linux-Determine-CXX.cmake
 share/cmake/Modules/Platform/Linux-Fujitsu-C.cmake
 share/cmake/Modules/Platform/Linux-Fujitsu-CXX.cmake
@@ -1262,6 +1292,7 @@ share/cmake/Modules/Platform/UnixWare-Initialize.cmake
 share/cmake/Modules/Platform/UnixWare.cmake
 share/cmake/Modules/Platform/WASI-Initialize.cmake
 share/cmake/Modules/Platform/WASI.cmake
+share/cmake/Modules/Platform/Windows-AdaptiveCpp-SYCL.cmake
 share/cmake/Modules/Platform/Windows-Apple-Swift.cmake
 share/cmake/Modules/Platform/Windows-Borland-C.cmake
 share/cmake/Modules/Platform/Windows-Borland-CXX.cmake
@@ -1272,7 +1303,12 @@ share/cmake/Modules/Platform/Windows-Clang-CXX.cmake
 share/cmake/Modules/Platform/Windows-Clang-HIP.cmake
 share/cmake/Modules/Platform/Windows-Clang-OBJC.cmake
 share/cmake/Modules/Platform/Windows-Clang-OBJCXX.cmake
+share/cmake/Modules/Platform/Windows-Clang-SYCL.cmake
 share/cmake/Modules/Platform/Windows-Clang.cmake
+share/cmake/Modules/Platform/Windows-DPClang-C.cmake
+share/cmake/Modules/Platform/Windows-DPClang-CXX.cmake
+share/cmake/Modules/Platform/Windows-DPClang-SYCL.cmake
+share/cmake/Modules/Platform/Windows-DPClang.cmake
 share/cmake/Modules/Platform/Windows-Determine-CXX.cmake
 share/cmake/Modules/Platform/Windows-Embarcadero-C.cmake
 share/cmake/Modules/Platform/Windows-Embarcadero-CXX.cmake
@@ -1302,6 +1338,7 @@ share/cmake/Modules/Platform/Windows-IntelLLVM-ASM.cmake
 share/cmake/Modules/Platform/Windows-IntelLLVM-C.cmake
 share/cmake/Modules/Platform/Windows-IntelLLVM-CXX.cmake
 share/cmake/Modules/Platform/Windows-IntelLLVM-Fortran.cmake
+share/cmake/Modules/Platform/Windows-IntelLLVM-SYCL.cmake
 share/cmake/Modules/Platform/Windows-IntelLLVM.cmake
 share/cmake/Modules/Platform/Windows-LLVMFlang-Fortran.cmake
 share/cmake/Modules/Platform/Windows-MSVC-C.cmake
@@ -1597,6 +1634,15 @@ share/cmake/Modules/Platform/Linker/NetBSD-GNU-C.cmake
 share/cmake/Modules/Platform/Linker/NetBSD-GNU-CXX.cmake
 share/cmake/Modules/Platform/Linker/NetBSD-GNU-Fortran.cmake
 share/cmake/Modules/Platform/Linker/NetBSD-GNU.cmake
+share/cmake/Modules/Platform/Linker/OHOS-ASM.cmake
+share/cmake/Modules/Platform/Linker/OHOS-C.cmake
+share/cmake/Modules/Platform/Linker/OHOS-CXX.cmake
+share/cmake/Modules/Platform/Linker/OHOS-GNU-ASM.cmake
+share/cmake/Modules/Platform/Linker/OHOS-GNU-C.cmake
+share/cmake/Modules/Platform/Linker/OHOS-GNU-CXX.cmake
+share/cmake/Modules/Platform/Linker/OHOS-LLD-ASM.cmake
+share/cmake/Modules/Platform/Linker/OHOS-LLD-C.cmake
+share/cmake/Modules/Platform/Linker/OHOS-LLD-CXX.cmake
 share/cmake/Modules/Platform/Linker/OpenBSD-ASM.cmake
 share/cmake/Modules/Platform/Linker/OpenBSD-C.cmake
 share/cmake/Modules/Platform/Linker/OpenBSD-CXX.cmake
@@ -1716,6 +1762,9 @@ share/cmake/Templates/MSBuild/CustomBuildDepFile.targets
 share/cmake/Templates/MSBuild/nasm.props.in
 share/cmake/Templates/MSBuild/nasm.targets
 share/cmake/Templates/MSBuild/nasm.xml
+share/cmake/Templates/MSBuild/sycl-link.targets
+share/cmake/Templates/MSBuild/sycl.props
+share/cmake/Templates/MSBuild/sycl.targets
 share/cmake/Templates/MSBuild/FlagTables/v10_CL.json
 share/cmake/Templates/MSBuild/FlagTables/v10_CSharp.json
 share/cmake/Templates/MSBuild/FlagTables/v10_Cuda.json

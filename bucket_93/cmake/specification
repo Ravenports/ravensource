@@ -1,6 +1,4 @@
-# Avoid version 4.5.[01], bootstrap doesn't work
-# => /usr/libexec/cc is not able to compile a simple test program.
-DEF[PORTVERSION]=	4.4.5
+DEF[PORTVERSION]=	4.5.1
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		cmake
@@ -48,6 +46,7 @@ CONFIGURE_ARGS=		--prefix="{{PREFIX}}"
 			--no-system-curl
 			--no-system-nghttp2
 			--no-system-cppdap
+			--bootstrap-system-libuv
 # #			--verbose
 			--parallel={{MAKE_JOBS_NUMBER}}
 			--init="{{FILESDIR}}/InitialCache.cmake"

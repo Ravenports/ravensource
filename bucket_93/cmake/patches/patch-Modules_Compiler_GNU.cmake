@@ -1,6 +1,6 @@
---- Modules/Compiler/GNU.cmake.orig	2026-10-27 15:28:05 UTC
+--- Modules/Compiler/GNU.cmake.orig	2026-11-19 13:20:15 UTC
 +++ Modules/Compiler/GNU.cmake
-@@ -99,7 +99,9 @@ macro(__compiler_gnu lang)
+@@ -100,7 +100,9 @@ macro(__compiler_gnu lang)
        list(APPEND __lto_flags -flto)
      endif()
  

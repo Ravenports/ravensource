@@ -1,6 +1,6 @@
---- Source/Modules/CMakeBuildUtilities.cmake.orig	2026-10-27 15:28:05 UTC
+--- Source/Modules/CMakeBuildUtilities.cmake.orig	2026-11-19 13:20:15 UTC
 +++ Source/Modules/CMakeBuildUtilities.cmake
-@@ -142,11 +142,7 @@ else()
+@@ -148,11 +148,7 @@ else()
    if(CMAKE_TESTS_CDASH_SERVER)
      set(CMAKE_CURL_TEST_URL "${CMAKE_TESTS_CDASH_SERVER}/user.php")
    endif()

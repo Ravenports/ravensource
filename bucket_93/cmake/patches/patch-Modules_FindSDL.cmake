@@ -1,4 +1,4 @@
---- Modules/FindSDL.cmake.orig	2026-10-27 15:28:05 UTC
+--- Modules/FindSDL.cmake.orig	2026-11-19 13:20:15 UTC
 +++ Modules/FindSDL.cmake
 @@ -195,6 +195,11 @@ else()
    set(VC_LIB_PATH_SUFFIX lib/x86)

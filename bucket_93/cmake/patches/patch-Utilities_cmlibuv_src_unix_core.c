@@ -1,4 +1,4 @@
---- Utilities/cmlibuv/src/unix/core.c.orig	2026-10-27 15:28:05 UTC
+--- Utilities/cmlibuv/src/unix/core.c.orig	2026-11-19 13:20:15 UTC
 +++ Utilities/cmlibuv/src/unix/core.c
 @@ -85,6 +85,11 @@ extern char** environ;
  # endif
