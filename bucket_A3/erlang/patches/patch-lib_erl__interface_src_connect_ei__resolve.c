@@ -1,4 +1,4 @@
---- lib/erl_interface/src/connect/ei_resolve.c.orig	2026-11-23 20:09:04 UTC
+--- lib/erl_interface/src/connect/ei_resolve.c.orig	2026-12-09 09:32:12 UTC
 +++ lib/erl_interface/src/connect/ei_resolve.c
 @@ -432,6 +432,9 @@ struct hostent *ei_gethostbyname_r(const
        *h_errnop = err;

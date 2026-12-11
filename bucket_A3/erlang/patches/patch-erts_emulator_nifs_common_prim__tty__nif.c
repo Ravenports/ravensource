@@ -1,24 +1,23 @@
---- erts/emulator/nifs/common/prim_tty_nif.c.orig	2026-11-23 20:09:04 UTC
+--- erts/emulator/nifs/common/prim_tty_nif.c.orig	2026-12-09 09:32:12 UTC
 +++ erts/emulator/nifs/common/prim_tty_nif.c
-@@ -46,17 +46,12 @@
+@@ -46,16 +46,8 @@
  #include <locale.h>
  #if defined(HAVE_TERMCAP)
- #include <termios.h>
--#if defined(HAVE_NCURSES_CURSES_H)
- #include <ncurses/curses.h>
- #include <ncurses/term.h>
--#elif defined(HAVE_CURSES_H) && defined(HAVE_TERM_H)
--#include <curses.h>
--#include <term.h>
- #else
- /* We detected TERMCAP support, but could not find the correct headers to include */
- #undef HAVE_TERMCAP
- #endif
--#endif
- #ifndef __WIN32__
- #include <unistd.h>
- #include <sys/ioctl.h>
-@@ -892,11 +887,7 @@ static unsigned char static_tputs_buffer
+ #  include <termios.h>
+-#  if defined(HAVE_NCURSES_CURSES_H)
+ #    include <ncurses/curses.h>
+ #    include <ncurses/term.h>
+-#  elif defined(HAVE_CURSES_H) && defined(HAVE_TERM_H)
+-#    include <curses.h>
+-#    include <term.h>
+-#  else
+-/* We detected TERMCAP support, but could not find the correct headers to include */
+-#    undef HAVE_TERMCAP
+-#  endif
+ #  if !defined(NCURSES_CONST)
+ #    define NCURSES_CONST
+ #  endif
+@@ -901,11 +893,7 @@ static unsigned char static_tputs_buffer
  #endif
  static unsigned char *tputs_buffer;
  

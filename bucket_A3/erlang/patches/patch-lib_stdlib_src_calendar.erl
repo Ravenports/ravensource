@@ -1,4 +1,4 @@
---- lib/stdlib/src/calendar.erl.orig	2026-11-23 20:09:04 UTC
+--- lib/stdlib/src/calendar.erl.orig	2026-12-09 09:32:12 UTC
 +++ lib/stdlib/src/calendar.erl
 @@ -506,11 +506,19 @@ The return value is a list of 0, 1, or 2
        DateTime1 :: datetime1970(),
