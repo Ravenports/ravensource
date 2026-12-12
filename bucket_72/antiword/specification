@@ -1,18 +1,21 @@
-DEF[PORTVERSION]=	0.37
+DEF[PORTVERSION]=	0.38.1
+DEF[TAG]=		v${PORTVERSION}
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		antiword
 VERSION=		${PORTVERSION}
-REVISION=		2
 KEYWORDS=		converters
 VARIANTS=		std
 SDESC[std]=		MS Word reader/converter (to text or postscript)
-HOMEPAGE=		https://web.archive.org/web/20221207132720/http://www.winfield.demon.nl/
+# HOMEPAGE=		https://web.archive.org/web/20221207132720/http://www.winfield.demon.nl/
+HOMEPAGE=		https://github.com/grobian/antiword
 CONTACT=		Michael_Reim[kraileth@elderlinux.org]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		ORPHANED/
-DISTFILE[1]=		antiword-${PORTVERSION}.tar.gz:main
+# SITES[main]=		ORPHANED/
+# DISTFILE[1]=		antiword-${PORTVERSION}.tar.gz:main
+SITES[main]=		GITHUB/grobian:antiword:${TAG}
+DISTFILE[1]=		generated:main
 
 SPKGS[std]=		set primary man docs
 
@@ -32,21 +35,19 @@ BUILDRUN_DEPENDS=	gsfonts:single:std
 
 USES=			cpe
 CPE_VENDOR=		antiword_project
-INSTALL_TARGET=		"global_install"
+INSTALL_TARGET=		global_install
+MAKE_ARGS=		PREFIX={{PREFIX}}
+CPPFLAGS=		-DGLOBAL_ANTIWORD_DIR='\"{{PREFIX}}/share/antiword\"'
+# patch removed, fixed in v0.38+ (wordole.c)
 CVE_FIXED=		CVE-2014-8123
 
-post-patch:
-	${REINPLACE_CMD} -e 's|__PREFIX__|${PREFIX}|g' \
-		${WRKSRC}/Makefile ${WRKSRC}/antiword.h
-
 post-install:
-	# Useless KDE 1 script
+	# Remove useless KDE3 script
 	${RM} ${STAGEDIR}${PREFIX}/bin/kantiword
+
+	${MKDIR} ${STAGEDIR}${STD_DOCDIR}
 	${INSTALL_MAN} ${WRKSRC}/Docs/antiword.1 \
 		${STAGEDIR}${PREFIX}/share/man/man1/antiword.1
-	${MKDIR} -p ${STAGEDIR}${PREFIX}/share/doc/antiword
-	${INSTALL_DATA} ${WRKSRC}/Docs/ReadMe \
-		${STAGEDIR}${PREFIX}/share/doc/antiword/ReadMe
-	${INSTALL_DATA} ${WRKSRC}/Docs/FAQ \
-		${STAGEDIR}${PREFIX}/share/doc/antiword/FAQ
+	${INSTALL_DATA} ${WRKSRC}/Docs/ReadMe ${STAGEDIR}${STD_DOCDIR}/ReadMe
+	${INSTALL_DATA} ${WRKSRC}/Docs/FAQ ${STAGEDIR}${STD_DOCDIR}/FAQ
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/antiword
