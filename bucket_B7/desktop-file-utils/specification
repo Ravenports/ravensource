@@ -1,7 +1,4 @@
-# don't upgrade yet.
-# drops /raven/share/applications/intent.cache with use.
-# requires framework to deal with that.
-DEF[PORTVERSION]=	0.28
+DEF[PORTVERSION]=	0.29
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		desktop-file-utils
@@ -20,6 +17,13 @@ SPKGS[std]=		set primary man
 
 OPTIONS_AVAILABLE=	none
 OPTIONS_STANDARD=	none
+
+LICENSE=		GPLv2+:primary
+LICENSE_FILE=		GPLv2+:{{WRKSRC}}/COPYING
+LICENSE_TERMS=		primary:{{WRKDIR}}/TERMS
+LICENSE_SOURCE=		TERMS:{{WRKSRC}}/src/mimeutils.h
+LICENSE_AWK=		TERMS:"__DFU_MIMEUTILS_H__"
+LICENSE_SCHEME=		solo
 
 FPC_EQUIVALENT=		devel/desktop-file-utils
 

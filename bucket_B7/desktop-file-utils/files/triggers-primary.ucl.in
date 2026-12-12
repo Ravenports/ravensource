@@ -5,9 +5,12 @@ mimeinfo-cache: {
 local mimedir = "%%PREFIX%%/%%MIMEDIRS%%/"
 local mdparent = "%%PREFIX%%/%%MDPARENT%%"
 local cache = mimedir .. "mimeinfo.cache"
-local st = pkg.stat(cache)
-if st then
+local intcache = mimedir .. "intent.cache"
+if pkg.stat(cache) then
 	os.remove(cache)
+end
+if pkg.stat(intcache) then
+	os.remove(intcache)
 end
 local res = pkg.readdir(mimedir)
 if #res == 0 then
