@@ -1,0 +1,29 @@
+DEF[PORTVERSION]=	1.1.3
+DEF[HASH]=		ca19b6358d7cc491bc3e4de76f04c6700876a8fa
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		venus-protocol
+VERSION=		${PORTVERSION}
+KEYWORDS=		graphics
+VARIANTS=		std
+SDESC[std]=		Venus Vulkan protocol headers for VirtIO GPU
+HOMEPAGE=		https://docs.mesa3d.org/drivers/venus.html
+CONTACT=		Michael_Reim[kraileth@elderlinux.org]
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		https://gitlab.freedesktop.org/virgl/venus-protocol/-/archive/v${PORTVERSION}/
+DISTFILE[1]=		venus-protocol-${PORTVERSION}.tar.bz2:main
+
+SPKGS[std]=		single
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+# SPDX-License-Identifier Apache-2.0 OR MIT, but no license files present in
+# the distribution tarball
+
+BUILD_DEPENDS=		python-Mako:single:python_used
+
+USES=			meson python:build
+
+DISTNAME=		venus-protocol-v${PORTVERSION}-${HASH}
