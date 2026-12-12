@@ -1,9 +1,9 @@
 # careful updating this port.  It frequently breaks libreoffice and inkscape
-DEF[PORTVERSION]=	26.04.0
-DEF[SOVERSION]=		159.0.0
-DEF[CPP_SOVERSION]=	3.0.0
+DEF[PORTVERSION]=	26.12.0
+DEF[SOVERSION]=		167.0.0
+DEF[CPP_SOVERSION]=	3.1.0
 DEF[GLIB_SOVERSION]=	8.31.0
-DEF[QT6_SOVERSION]=	3.12.0
+DEF[QT6_SOVERSION]=	3.15.0
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		poppler
@@ -43,9 +43,11 @@ BUILD_DEPENDS=		cairo:dev:std
 			lcms2:dev:std
 			openjpeg:dev:std
 			openjpeg:tools:std
+			brotli:dev:std
 BUILDRUN_DEPENDS=	lcms2:primary:std
 			openjpeg:primary:std
 			poppler-data:primary:std
+			brotli:primary:std
 
 # new failure error while loading shared libraries:
 # libplds4.so: cannot open shared object file: No such file or directory
@@ -70,9 +72,11 @@ EXRUN[dev]=		lcms2:dev:std
 			png:dev:std
 			freetype:dev:std
 			fontconfig:dev:std
+			harfbuzz:dev:std
 EXRUN[glibdev]=		glib:dev:std
 			cairo:dev:std
 			freetype:dev:std
+			brotli:dev:std
 
 C_USES[sunos]=		iconv
 
