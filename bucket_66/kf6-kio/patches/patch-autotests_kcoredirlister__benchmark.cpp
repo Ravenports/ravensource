@@ -1,4 +1,4 @@
---- autotests/kcoredirlister_benchmark.cpp.orig	2026-10-02 13:20:17 UTC
+--- autotests/kcoredirlister_benchmark.cpp.orig	2026-12-04 12:56:29 UTC
 +++ autotests/kcoredirlister_benchmark.cpp
 @@ -40,15 +40,15 @@ public:
      {
@@ -60,8 +60,8 @@
      QTest::addColumn<int>("numberOfFiles");
      for (int i = 0; i < maxPowerOfTen; ++i) {
          // it shows numberOfFiles: 10, 100 or 1000 but the data is the power of ten
--        QTest::newRow(QStringLiteral("%1").arg(pow(10, i + 1)).toLatin1()) << i;
-+        QTest::newRow(QStringLiteral("%1").arg(pow(10.0, i + 1)).toLatin1()) << i;
+-        QTest::newRow(QStringLiteral("%1").arg(pow(10, i + 1)).toLatin1().constData()) << i;
++        QTest::newRow(QStringLiteral("%1").arg(pow(10.0, i + 1)).toLatin1().constData()) << i;
      }
  }
  
