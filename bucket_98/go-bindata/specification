@@ -1,0 +1,32 @@
+DEF[PORTVERSION]=	4.0.3
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		go-bindata
+VERSION=		${PORTVERSION}
+KEYWORDS=		devel
+VARIANTS=		std
+SDESC[std]=		Small utility that generates Go code from any file
+HOMEPAGE=		https://github.com/kevinburke/go-bindata/
+CONTACT=		Michael_Reim[kraileth@elderlinux.org]
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		GITHUB/kevinburke:go-bindata:v${PORTVERSION}
+DISTFILE[1]=		generated:main
+
+SPKGS[std]=		single
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+# Most of the code is CC0_10, but two files are BSD2CLAUSE. It's all stated
+# in the LICENSE file, but it's not packager-friendly.
+
+FPC_EQUIVALENT=		devel/go-bindata
+
+BUILD_DEPENDS=		golang:single:std
+
+do-build:
+	(cd ${WRKSRC} && go build -o prog ./go-bindata)
+
+do-install:
+	${INSTALL_PROGRAM} ${WRKSRC}/prog ${STAGEDIR}${PREFIX}/bin/go-bindata
