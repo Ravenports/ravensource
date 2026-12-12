@@ -44,6 +44,12 @@ INSTALL_REQ_TOOLCHAIN=	yes
 pre-configure:
 	${REINPLACE_CMD} -e 's/@SOVERSION@/${SOVERSION}/' ${WRKSRC}/gnat/gnatformat.gpr
 
+do-build:
+	# This target is recreated because -j cannot be set, but
+	# MAKE_JOBS_SAFE=yes is needed for PROCESSORS value
+	(cd ${WRKSRC} && \
+		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${BUILD_TARGET})
+
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/gnatformat
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libgnatformat.so
