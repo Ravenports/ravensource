@@ -1,4 +1,4 @@
---- src/Application.cpp.orig	2026-11-07 00:41:11 UTC
+--- src/Application.cpp.orig	2026-11-30 08:23:30 UTC
 +++ src/Application.cpp
 @@ -116,8 +116,8 @@ Application::Application(int& argc, char
  

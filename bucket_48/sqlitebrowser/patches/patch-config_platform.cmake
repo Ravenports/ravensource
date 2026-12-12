@@ -1,4 +1,4 @@
---- config/platform.cmake.orig	2026-11-07 00:41:11 UTC
+--- config/platform.cmake.orig	2026-11-30 08:23:30 UTC
 +++ config/platform.cmake
 @@ -10,12 +10,11 @@ if(NOT WIN32)
      list(APPEND PLATFORM_LIBS pthread)
