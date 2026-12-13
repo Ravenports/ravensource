@@ -4,6 +4,7 @@ DEF[SOVERSION]=		0.0.78
 
 NAMEBASE=		libedit
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		devel
 VARIANTS=		std
 SDESC[std]=		Command line editor library
@@ -23,12 +24,14 @@ LICENSE=		BSD3CLAUSE:primary
 LICENSE_FILE=		BSD3CLAUSE:{{WRKSRC}}/COPYING
 LICENSE_SCHEME=		solo
 
-# FreeBSD uses a different version scheme
-# FPC_EQUIVALENT=		devel/libedit
+FPC_EQUIVALENT=		devel/libedit
+
+BUILD_DEPENDS=		groff:primary:std
 
 USES=			libtool ncurses
 MUST_CONFIGURE=		gnu
 CONFIGURE_ARGS=		--enable-widec
+CONFIGURE_ENV=		ac_cv_path_NROFF={{LOCALBASE}}/bin/nroff
 INSTALL_TARGET=		install-strip
 CPPFLAGS=		-I{{NCURSESINC}}
 LDFLAGS=		-L{{NCURSESLIB}}
