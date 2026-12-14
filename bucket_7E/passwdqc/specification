@@ -14,22 +14,27 @@ DOWNLOAD_GROUPS=	main
 SITES[main]=		https://www.openwall.com/passwdqc/
 DISTFILE[1]=		passwdqc-${PORTVERSION}.tar.gz:main
 
-SPKGS[std]=		set primary dev tools docs man examples
+SPKGS[std]=		set primary dev tools pam docs man examples
 
 OPTIONS_AVAILABLE=	none
 OPTIONS_STANDARD=	none
-
-EXRUN[tools]=		primary
 
 LICENSE=		CUSTOM1:primary
 LICENSE_NAME=		CUSTOM1:"Passwdcq shortened BSD license"
 LICENSE_FILE=		CUSTOM1:{{WRKSRC}}/LICENSE
 LICENSE_SCHEME=		solo
 
+BUILD_DEPENDS=		openpam:dev:std
+			openpam:primary:std
+
+EXRUN[tools]=		primary
+EXRUN[pam]=		openpam:primary:std
+
 USES=			gmake
-BUILD_TARGET=		utils passwdqc.pc
+BUILD_TARGET=		utils passwdqc.pc pam
 INSTALL_TARGET=		install_lib
 			install_utils
+			install_pam
 SOVERSION=		${SOVERSION}
 MAKE_ARGS=		CC="{{CC}}"
 			CFLAGS="{{CFLAGS}}"
@@ -52,3 +57,4 @@ post-install:
 	# strip products
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/pwq*
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libpasswdqc.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/security/pam_passwdqc.so
