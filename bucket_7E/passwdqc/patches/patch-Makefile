@@ -1,5 +1,23 @@
 --- Makefile.orig	2026-03-02 17:02:24 UTC
 +++ Makefile
+@@ -69,7 +69,7 @@ CFLAGS_lib = $(CFLAGS) -fPIC
+ CFLAGS_bin = $(CFLAGS) -fomit-frame-pointer
+ CPPFLAGS =
+ CPPFLAGS_bin = $(CPPFLAGS)
+-CPPFLAGS_lib = $(CPPFLAGS) -DPACKAGE=\\\"$(PACKAGE)\\\"
++CPPFLAGS_lib = $(CPPFLAGS) -DPACKAGE=\"$(PACKAGE)\"
+ MSGFMT = msgfmt
+ XGETTEXT = xgettext
+ XGETTEXT_OPTS = --keyword=_ --keyword=P2_:1,1 --keyword=P3_:1,2 --language=C --add-comments
+@@ -137,7 +137,7 @@ CFLAGS_HARDENING_LINUX = -fPIE -pie -Wno
+ LDFLAGS_HARDENING_LINUX = -Wl,-z,defs -Wl,-z,relro -Wl,-z,now
+ 
+ all locales pam utils install install_lib install_locales install_pam install_utils uninstall remove remove_lib remove_locales remove_pam remove_utils:
+-	case "`uname -s`" in \
++	@case "`uname -s`" in \
+ 	Linux)	$(MAKE) CPPFLAGS_lib="$(CPPFLAGS_lib) -DHAVE_SHADOW" \
+ 			CFLAGS_bin="$(CFLAGS_HARDENING_LINUX) $(CFLAGS_bin)" \
+ 			CFLAGS_lib="$(CFLAGS_HARDENING_LINUX) $(CFLAGS_lib)" \
 @@ -175,7 +175,8 @@ all locales pam utils install install_li
  			BINS="$(BINS_CYGWIN)" \
  			CYGWIN=true \
