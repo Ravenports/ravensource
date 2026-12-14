@@ -1,0 +1,12 @@
+--- Makefile.orig	2026-03-02 17:02:24 UTC
++++ Makefile
+@@ -175,7 +175,8 @@ all locales pam utils install install_li
+ 			BINS="$(BINS_CYGWIN)" \
+ 			CYGWIN=true \
+ 			$@_wrapped;; \
+-	*)	$(MAKE) $@_wrapped;; \
++	*)	$(MAKE) LDFLAGS_lib="$(LDFLAGS_lib_LINUX)" \
++			$@_wrapped;; \
+ 	esac
+ 
+ all_wrapped: pam_wrapped utils_wrapped $(PKGCONFIG)

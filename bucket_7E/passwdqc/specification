@@ -1,0 +1,54 @@
+DEF[PORTVERSION]=	2.1.0
+DEF[SOVERSION]=		1.0.0
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		passwdqc
+VERSION=		${PORTVERSION}
+KEYWORDS=		security sysutils
+VARIANTS=		std
+SDESC[std]=		Password strength checking library (PAM module)
+HOMEPAGE=		https://www.openwall.com/passwdqc/
+CONTACT=		nobody
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		https://www.openwall.com/passwdqc/
+DISTFILE[1]=		passwdqc-${PORTVERSION}.tar.gz:main
+
+SPKGS[std]=		set primary dev tools docs man examples
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+EXRUN[tools]=		primary
+
+LICENSE=		CUSTOM1:primary
+LICENSE_NAME=		CUSTOM1:"Passwdcq shortened BSD license"
+LICENSE_FILE=		CUSTOM1:{{WRKSRC}}/LICENSE
+LICENSE_SCHEME=		solo
+
+USES=			gmake
+BUILD_TARGET=		utils passwdqc.pc
+INSTALL_TARGET=		install_lib
+			install_utils
+SOVERSION=		${SOVERSION}
+MAKE_ARGS=		CC="{{CC}}"
+			CFLAGS="{{CFLAGS}}"
+			BINDIR="{{PREFIX}}/bin"
+			CONFDIR="{{PREFIX}}/etc"
+			SHARED_LIBDIR="{{PREFIX}}/lib"
+			DEVEL_LIBDIR="{{PREFIX}}/lib"
+			SECUREDIR="{{PREFIX}}/lib/security"
+			INCLUDEDIR="{{PREFIX}}/include"
+			PKGCONFIGDIR="{{PREFIX}}/lib/pkgconfig"
+			MANDIR="{{PREFIX}}/share/man"
+
+post-install:
+	${MKDIR} ${STAGEDIR}${STD_DOCDIR} ${STAGEDIR}${STD_EXAMPLESDIR}
+	${INSTALL_DATA} ${WRKSRC}/README ${STAGEDIR}${STD_DOCDIR}/
+	${INSTALL_DATA} ${WRKSRC}/pwqcheck.php ${STAGEDIR}${STD_EXAMPLESDIR}/
+	# convert conf file into a sample
+	${MV} ${STAGEDIR}${PREFIX}/etc/passwdqc.conf \
+		${STAGEDIR}${PREFIX}/etc/passwdqc.conf.sample
+	# strip products
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/pwq*
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libpasswdqc.so
