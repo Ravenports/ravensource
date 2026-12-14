@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	2.12.2
 
 NAMEBASE=		wpa_supplicant
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		security net
 VARIANTS=		std
 SDESC[std]=		Supplicant (client) for WPA/802.1x protocols
@@ -16,41 +17,43 @@ DISTFILE[1]=		wpa_supplicant-${PORTVERSION}.tar.gz:main
 # DISTFILE[2]=		rebased-v2.6-0001-hostapd-Avoid-key.patch:patchsite
 # DISTFILE[3]=		rebased-v2.6-0002-Prevent-reinstallati.patch:patchsite
 
-SPKGS[std]=		single
+SPKGS[std]=		set primary dev plugins
 
 OPTIONS_AVAILABLE=	BSD WIRED NDIS TEST
-			TLS PEAP TTLS MSCHAPV2 GTC LEAP OTP PSK FAST
-			SIM PWD PAX AKA AKA_PRIME SAKE GPSK TNC IKEV2 EKE
-			WPS PKCS SMARTCARD SYSLOG INTERWORKING HOTSPOT
-			IEEE80211AC IEEE80211N IEEE80211R IEEE80211W
+			FAST SIM PWD PAX AKA_PRIME SAKE GPSK TNC IKEV2 EKE WEP
+			WPS SMARTCARD INTERWORKING HOTSPOT
+			IEEE80211AC IEEE80211N WNM MBO MATCH
 			DELAYED_MIC P2P TDLS NO_ROAMING
 			HT_OVERRIDES VHT_OVERRIDES
-			WPS_ER WPS_NOREG WPS_NFC
+			WPS_ER WPS_NOREG WPS_NFC WPS_UPNP
+			LIBWPA PASN RSN_PREAUTH
 OPTIONS_STANDARD=	BSD WIRED NDIS TEST
-			TLS PEAP TTLS MSCHAPV2 GTC LEAP OTP PSK FAST
-			SIM PWD PAX AKA AKA_PRIME SAKE GPSK TNC IKEV2 EKE
-			WPS PKCS SMARTCARD SYSLOG INTERWORKING HOTSPOT
-			IEEE80211AC IEEE80211N IEEE80211R IEEE80211W
+			FAST SIM PWD PAX AKA_PRIME SAKE GPSK TNC IKEV2 EKE WEP
+			WPS SMARTCARD INTERWORKING HOTSPOT
+			IEEE80211AC IEEE80211N WNM MBO MATCH
 			DELAYED_MIC P2P TDLS NO_ROAMING
 			HT_OVERRIDES VHT_OVERRIDES
-			WPS_ER WPS_NOREG WPS_NFC
-OPTGROUP_RESTRICTED=	DRIVERS EXTAP
+			WPS_ER WPS_NOREG WPS_NFC WPS_UPNP
+			LIBWPA PASN RSN_PREAUTH
+OPTGROUP_RESTRICTED=	DRIVERS
+OPTGROUP_UNLIMITED=	EXTAP
 OPTDESCR[DRIVERS]=	Supported Drivers
 OPTGROUP[DRIVERS]=	BSD WIRED NDIS TEST
-OPTDESCR[EXTAP]=	Extensible Authentication Protocols
-OPTGROUP[EXTAP]=	TLS PEAP TTLS MSCHAPV2 GTC LEAP OTP PSK FAST
-			SIM PWD PAX AKA AKA_PRIME SAKE GPSK TNC IKEV2 EKE
-OPT_ON[all]=		WIRED
-			TLS PEAP TTLS MSCHAPV2 GTC LEAP OTP PSK
-			WPS PKCS SMARTCARD IEEE80211R SYSLOG INTERWORKING
-			HOTSPOT
+OPTDESCR[EXTAP]=	Additional Extensible Authentication Protocols
+OPTGROUP[EXTAP]=	FAST SIM PWD PAX AKA_PRIME SAKE GPSK TNC IKEV2 EKE WEP
+OPT_ON[all]=		FAST WIRED WNM MBO MATCH
+			WPS SMARTCARD INTERWORKING
+			HOTSPOT LIBWPA PASN
 OPT_ON[midnightbsd]=	BSD NDIS
 OPT_ON[dragonfly]=	BSD NDIS
 OPT_ON[freebsd]=	BSD NDIS
 OPT_ON[netbsd]=		BSD NDIS
 OPT_ON[sunos]=		NDIS
 
-LICENSE=		BSD3CLAUSE:single
+# Not supported, deprecated: MD5
+# Ravenadm has a 52 option limit, so hardcode the defaults
+
+LICENSE=		BSD3CLAUSE:primary
 LICENSE_FILE=		BSD3CLAUSE:{{WRKSRC}}/README
 LICENSE_SCHEME=		solo
 
@@ -64,10 +67,13 @@ BUILDRUN_DEPENDS=	libpcap:primary:std
 
 USES=			cpe gmake readline ssl
 BUILD_WRKSRC=		{{WRKSRC}}/wpa_supplicant
-INSTALL_WRKSRC=		{{WRKSRC}}/src
+INSTALL_WRKSRC=		{{WRKSRC}}/wpa_supplicant
 
 CFLAGS=			-I{{OPENSSLINC}}
 LDFLAGS=		-L{{OPENSSLLIB}}
+MAKE_ARGS=		BINDIR={{PREFIX}}/sbin
+			LIBDIR={{PREFIX}}/lib
+			INCDIR={{PREFIX}}/include
 MAKE_ENV=		V=1
 
 VAR_OPSYS[freebsd]=	LDFLAGS=-lutil
@@ -75,23 +81,14 @@ VAR_OPSYS[dragonfly]=	LDFLAGS=-lutil
 VAR_OPSYS[netbsd]=	LDFLAGS=-lutil
 
 [BSD].DESCRIPTION=			BSD net80211 interface
-[BSD].SUB_FILES_ON=			messages-single.ucl
+[BSD].SUB_FILES_ON=			messages-primary.ucl
 
 [NDIS].DESCRIPTION=			Windows NDIS interface
 [WIRED].DESCRIPTION=			Wired ethernet interface
 [TEST].DESCRIPTION=			Development testing interface
 
-[TLS].DESCRIPTION=			Transport Layer Security
-[PEAP].DESCRIPTION=			Protected Extensible Authentication Protocol
-[TTLS].DESCRIPTION=			Tunneled Transport Layer Security
-[MSCHAPV2].DESCRIPTION=			Microsoft CHAP version 2 (RFC 2759)
-[GTC].DESCRIPTION=			Generic Token Card
-[LEAP].DESCRIPTION=			Lightweight Extensible Authentication Protocol
-[OTP].DESCRIPTION=			One-Time Password
-[PSK].DESCRIPTION=			Pre-Shared key
 [FAST].DESCRIPTION=			Flexible Authentication via Secure Tunneling
-[AKA].DESCRIPTION=			Authentication and Key Agreement (UMTS)
-[AKA_PRIME].DESCRIPTION=		AKA Prime variant (RFC 5448)
+[AKA_PRIME].DESCRIPTION=		Auth Key Agreement + Prime variant (RFC 5448)
 [EKE].DESCRIPTION=			Encrypted Key Exchange
 [SIM].DESCRIPTION=			Subscriber Identity Module
 [IKEV2].DESCRIPTION=			Internet Key Exchange version 2
@@ -105,13 +102,9 @@ VAR_OPSYS[netbsd]=	LDFLAGS=-lutil
 [WPS_ER].DESCRIPTION=			Enable WPS External Registrar
 [WPS_NOREG].DESCRIPTION=		Disable open network credentials when registrar
 [WPS_NFC].DESCRIPTION=			Near Field Communication (NFC) configuration
-[PKCS].DESCRIPTION=			PKCS#12 (PFS) support
 [SMARTCARD].DESCRIPTION=		Private key on smartcard support
 [IEEE80211AC].DESCRIPTION=		Very High Throughput, AP mode (IEEE 802.11ac)
 [IEEE80211N].DESCRIPTION=		High Throughput, AP mode (IEEE 802.11n)
-[IEEE80211R].DESCRIPTION=		Fast BSS Transition (IEEE 802.11r-2008)
-[IEEE80211W].DESCRIPTION=		Management Frame Protection (IEEE 802.11w)
-[SYSLOG].DESCRIPTION=			Send debug messages to syslog instead of stdout
 [INTERWORKING].DESCRIPTION=		Improve ext. network interworking (IEEE 802.11u)
 [HOTSPOT].DESCRIPTION=			Hotspot 2.0
 [DELAYED_MIC].DESCRIPTION=		Mitigate TKIP attack, random delay on MIC errors
@@ -120,32 +113,76 @@ VAR_OPSYS[netbsd]=	LDFLAGS=-lutil
 [NO_ROAMING].DESCRIPTION=		Disable roaming
 [HT_OVERRIDES].DESCRIPTION=		Disable HT/HT40, mask MCS rates, etc
 [VHT_OVERRIDES].DESCRIPTION=		Disable VHT, mask MCS rates, etc
+[LIBWPA].DESCRIPTION=			LibWPA client shared library
+[PASN].DESCRIPTION=			Pre-Association Security Negotiation
+[WNM].DESCRIPTION=			Wireless Network Monitoring
+[MBO].DESCRIPTION=			Multi Band Operation (Enables WNM)
+[MATCH].DESCRIPTION=			Interface match mode
+[WEP].DESCRIPTION=			Wired Equivalent Privacy (WEP) support
+[WPS_UPNP].DESCRIPTION=			Universal Plug and Play support
+[RSN_PREAUTH].DESCRIPTION=		Robust Security Network pre-authorization
 
 [SIM].BUILD_DEPENDS_ON=			pcsc-lite:dev:std
 [SIM].BUILDRUN_DEPENDS_ON=		pcsc-lite:primary:std
-
-[AKA].BUILD_DEPENDS_ON=			pcsc-lite:dev:std
-[AKA].BUILDRUN_DEPENDS_ON=		pcsc-lite:primary:std
 
 [AKA_PRIME].BUILD_DEPENDS_ON=		pcsc-lite:dev:std
 [AKA_PRIME].BUILDRUN_DEPENDS_ON=	pcsc-lite:primary:std
 
 [SIM].CFLAGS_ON=			-I{{LOCALBASE}}/include/PCSC
-[AKA].CFLAGS_ON=			-I{{LOCALBASE}}/include/PCSC
 [AKA_PRIME].CFLAGS_ON=			-I{{LOCALBASE}}/include/PCSC
 
-[IEEE80211AC].PREVENTS_ON=		IEEE80211N
-[IEEE80211N].PREVENTS_ON=		IEEE80211AC
+[IEEE80211AC].IMPLIES_ON=		IEEE80211N
+[MBO].IMPLIES_ON=			WNM
 
-do-install:
-	(cd ${BUILD_WRKSRC} && \
-		${INSTALL_PROGRAM} wpa_supplicant wpa_cli \
-		wpa_passphrase ${STAGEDIR}${PREFIX}/sbin)
+[P2P].BROKEN_ON=			error: undefined symbol: sae_get_password
+
+post-install:
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/sbin/wpa*
 	${INSTALL_DATA} ${BUILD_WRKSRC}/wpa_supplicant.conf \
 		${STAGEDIR}${PREFIX}/etc/wpa_supplicant.conf.sample
 
+post-install-PASN-ON:
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libpasn.so
+
+post-install-LIBWPA-ON:
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libwpa_client.so
+
 post-patch:
-.if ${PLIST_SUB:MSIM_ON=} || ${PLIST_SUB:MAKA_ON=} || ${PLIST_SUB:MAKA_PRIME_ON=}
+	# These were default:ON Extensible Authentication Protocols
+	# [TLS].DESCRIPTION=		Transport Layer Security
+	# [PEAP].DESCRIPTION=		Protected Extensible Authentication Protocol
+	# [TTLS].DESCRIPTION=		Tunneled Transport Layer Security
+	# [MSCHAPV2].DESCRIPTION=	Microsoft CHAP version 2 (RFC 2759)
+	# [GTC].DESCRIPTION=		Generic Token Card
+	# [LEAP].DESCRIPTION=		Lightweight Extensible Authentication Protocol
+	# [OTP].DESCRIPTION=		One-Time Password
+	# [PSK].DESCRIPTION=		Pre-Shared key
+
+	${ECHO_CMD} CONFIG_EAP_TLS=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_EAP_PEAP=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_EAP_TTLS=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_EAP_MSCHAPv2=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_EAP_GTC=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_EAP_LEAP=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_EAP_OTP=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_EAP_PSK=y >> ${BUILD_WRKSRC}/.config
+
+	# These were default:ON general options
+	# [PKCS].DESCRIPTION=		PKCS#12 (PFS) support
+	# [SYSLOG].DESCRIPTION=		Send debug messages to syslog instead of stdout
+	# [DEBUG_FILE].DESCRIPTION=	Support for writing debug log to a file
+	# [IEEE80211R].DESCRIPTION=	Fast BSS Transition (IEEE 802.11r-2008)
+	# [IEEE80211W].DESCRIPTION=	Management Frame Protection (IEEE 802.11w)
+	# [IEEE8021X_EAPOL].DESC	EAP over LAN support
+
+	${ECHO_CMD} CONFIG_PKCS12=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_DEBUG_SYSLOG=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_DEBUG_FILE=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_IEEE80211R=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_IEEE80211W=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_IEEE8021X_EAPOL=y >> ${BUILD_WRKSRC}/.config
+
+.if ${PLIST_SUB:MSIM_ON=} || ${PLIST_SUB:MAKA_PRIME_ON=}
 	${ECHO_CMD} CONFIG_PCSC=y >> ${BUILD_WRKSRC}/.config
 .endif
 .if ${PLIST_SUB:MIEEE80211AC_ON=} || ${PLIST_SUB:MIEEE80211N_ON=}
@@ -155,26 +192,21 @@ post-patch:
 	${ECHO_CMD} CONFIG_CTRL_IFACE=unix >> ${BUILD_WRKSRC}/.config
 	${ECHO_CMD} CONFIG_BACKEND=file >> ${BUILD_WRKSRC}/.config
 	${ECHO_CMD} CONFIG_TLS=openssl >> ${BUILD_WRKSRC}/.config
+	# SAE and ENC_ASSOC are always required.
+	@${ECHO_CMD} CONFIG_SAE=y >> ${BUILD_WRKSRC}/.config
+	@${ECHO_CMD} CONFIG_ENC_ASSOC=y >> ${BUILD_WRKSRC}/.config
 
 post-patch-freebsd:
 	${ECHO_CMD} CONFIG_L2_PACKET=freebsd >> ${BUILD_WRKSRC}/.config
-	${CP} ${FILESDIR}/Packet32.[ch] ${FILESDIR}/ntddndis.h \
-		${WRKSRC}/src/utils
 
 post-patch-netbsd:
 	${ECHO_CMD} CONFIG_L2_PACKET=freebsd >> ${BUILD_WRKSRC}/.config
-	${CP} ${FILESDIR}/Packet32.[ch] ${FILESDIR}/ntddndis.h \
-		${WRKSRC}/src/utils
 
 post-patch-dragonfly:
 	${ECHO_CMD} CONFIG_L2_PACKET=freebsd >> ${BUILD_WRKSRC}/.config
-	${CP} ${FILESDIR}/Packet32.[ch] ${FILESDIR}/ntddndis.h \
-		${WRKSRC}/src/utils
 
 post-patch-midnightbsd:
 	${ECHO_CMD} CONFIG_L2_PACKET=freebsd >> ${BUILD_WRKSRC}/.config
-	${CP} ${FILESDIR}/Packet32.[ch] ${FILESDIR}/ntddndis.h \
-		${WRKSRC}/src/utils
 
 post-patch-linux:
 	${ECHO_CMD} CONFIG_L2_PACKET=linux >> ${BUILD_WRKSRC}/.config
@@ -187,6 +219,8 @@ post-patch-BSD-ON:
 
 post-patch-NDIS-ON:
 	${ECHO_CMD} CONFIG_DRIVER_NDIS=y >> ${BUILD_WRKSRC}/.config
+	${CP} ${FILESDIR}/Packet32.[ch] ${FILESDIR}/ntddndis.h \
+		${WRKSRC}/src/utils
 
 post-patch-WIRED-ON:
 	${ECHO_CMD} CONFIG_DRIVER_WIRED=y >> ${BUILD_WRKSRC}/.config
@@ -194,35 +228,12 @@ post-patch-WIRED-ON:
 post-patch-TEST-ON:
 	${ECHO_CMD} CONFIG_DRIVER_TEST=y >> ${BUILD_WRKSRC}/.config
 
-post-patch-TLS-ON:
-	${ECHO_CMD} CONFIG_EAP_TLS=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-PEAP-ON:
-	${ECHO_CMD} CONFIG_EAP_PEAP=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-TTLS-ON:
-	${ECHO_CMD} CONFIG_EAP_TTLS=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-MSCHAPV2-ON:
-	${ECHO_CMD} CONFIG_EAP_MSCHAPv2=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-GTC-ON:
-	${ECHO_CMD} CONFIG_EAP_GTC=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-LEAP-ON:
-	${ECHO_CMD} CONFIG_EAP_LEAP=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-OTP-ON:
-	${ECHO_CMD} CONFIG_EAP_OTP=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-PSK-ON:
-	${ECHO_CMD} CONFIG_EAP_PSK=y >> ${BUILD_WRKSRC}/.config
-
 post-patch-FAST-ON:
 	${ECHO_CMD} CONFIG_EAP_FAST=y >> ${BUILD_WRKSRC}/.config
 
-post-patch-AKA-ON:
+post-patch-AKA_PRIME-ON:
 	${ECHO_CMD} CONFIG_EAP_AKA=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_EAP_AKA_PRIME=y >> ${BUILD_WRKSRC}/.config
 
 post-patch-EKE-ON:
 	${ECHO_CMD} CONFIG_EAP_EKE=y >> ${BUILD_WRKSRC}/.config
@@ -248,11 +259,11 @@ post-patch-GPSK-ON:
 post-patch-TNC-ON:
 	${ECHO_CMD} CONFIG_EAP_TNC=y >> ${BUILD_WRKSRC}/.config
 
+post-patch-WEP-ON:
+	${ECHO_CMD} CONFIG_EAP_WEB=y >> ${BUILD_WRKSRC}/.config
+
 post-patch-WPS-ON:
 	${ECHO_CMD} CONFIG_WPS=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-PKCS-ON:
-	${ECHO_CMD} CONFIG_PKCS12=y >> ${BUILD_WRKSRC}/.config
 
 post-patch-SMARTCARD-ON:
 	${ECHO_CMD} CONFIG_SMARTCARD=y >> ${BUILD_WRKSRC}/.config
@@ -262,15 +273,6 @@ post-patch-IEEE80211AC-ON:
 
 post-patch-IEEE80211N-ON:
 	${ECHO_CMD} CONFIG_IEEE80211N=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-IEEE80211R-ON:
-	${ECHO_CMD} CONFIG_IEEE80211R=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-IEEE80211W-ON:
-	${ECHO_CMD} CONFIG_IEEE80211W=y >> ${BUILD_WRKSRC}/.config
-
-post-patch-SYSLOG-ON:
-	${ECHO_CMD} CONFIG_DEBUG_SYSLOG=y >> ${BUILD_WRKSRC}/.config
 
 post-patch-INTERWORKING-ON:
 	${ECHO_CMD} CONFIG_INTERWORKING=y >> ${BUILD_WRKSRC}/.config
@@ -304,3 +306,25 @@ post-patch-WPS_NFC-ON:
 
 post-patch-WPS_NOREG-ON:
 	${ECHO_CMD} CONFIG_WPS_REG_DISABLE_OPEN=y >> ${BUILD_WRKSRC}/.config
+
+post-patch-LIBWPA-ON:
+	${ECHO_CMD} CONFIG_BUILD_WPA_CLIENT_SO=y >> ${BUILD_WRKSRC}/.config
+
+post-patch-PASN-ON:
+	${ECHO_CMD} CONFIG_PASN=y >> ${BUILD_WRKSRC}/.config
+	${ECHO_CMD} CONFIG_BUILD_PASN_SO=y >> ${BUILD_WRKSRC}/.config
+
+post-patch-WNM-ON:
+	${ECHO_CMD} CONFIG_WNM=y >> ${BUILD_WRKSRC}/.config
+
+post-patch-MBO-ON:
+	${ECHO_CMD} CONFIG_MNO=y >> ${BUILD_WRKSRC}/.config
+
+post-patch-MATCH-ON:
+	${ECHO_CMD} CONFIG_MATCH_IFACE=y >> ${BUILD_WRKSRC}/.config
+
+post-patch-WPS_UPNP-ON:
+	${ECHO_CMD} CONFIG_WPS_UPNP=y >> ${BUILD_WRKSRC}/.config
+
+post-patch-RSN_PREAUTH-ON:
+	${ECHO_CMD} CONFIG_RSN_PREAUTH=y >> ${BUILD_WRKSRC}/.config

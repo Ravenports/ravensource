@@ -1,21 +1,16 @@
 --- wpa_supplicant/Makefile.orig	2026-12-07 10:10:43 UTC
 +++ wpa_supplicant/Makefile
-@@ -140,6 +140,14 @@ OBJS += ../src/utils/os_$(CONFIG_OS).o
- OBJS_p += ../src/utils/os_$(CONFIG_OS).o
- OBJS_c += ../src/utils/os_$(CONFIG_OS).o
+@@ -89,7 +89,8 @@ ifdef CONFIG_BUILD_PASN_SO
+ endif
  
-+ifdef CONFIG_DRIVER_NDIS
-+OBJS += ../src/utils/Packet32.o
-+ifdef CONFIG_PRIVSEP
-+OBJS += ../src/drivers/driver_ndis.o
-+endif
-+OBJS_priv += ../src/utils/Packet32.o
-+endif
-+
- ifdef CONFIG_WPA_TRACE
- CFLAGS += -DWPA_TRACE
- OBJS += ../src/utils/trace.o
-@@ -2105,7 +2113,7 @@ libwpa_client.a: $(LIBCTRL)
+ ifdef CONFIG_BUILD_WPA_CLIENT_SO
+-	install -m 0644 -D libwpa_client.so $(DESTDIR)/$(LIBDIR)/libwpa_client.so
++	install -m 0644 -D libwpa_client.so $(DESTDIR)/$(LIBDIR)/libwpa_client.so.2
++	ln -s libwpa_client.so.2 $(DESTDIR)/$(LIBDIR)/libwpa_client.so
+ 	install -m 0644 -D ../src/common/wpa_ctrl.h $(DESTDIR)/$(INCDIR)/wpa_ctrl.h
+ endif
+ 	if ls eap_*.so >/dev/null 2>&1; then \
+@@ -2105,7 +2106,7 @@ libwpa_client.a: $(LIBCTRL)
  
  libwpa_client.so: $(LIBCTRLSO)
  	@$(E) "  CC  $@ ($^)"
