@@ -1,0 +1,30 @@
+DEF[RELEASE_DATE]=	20260721
+DEF[PORTVERSION]=	1.3-${RELEASE_DATE}
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		dialog
+VERSION=		${PORTVERSION}
+KEYWORDS=		misc
+VARIANTS=		std
+SDESC[std]=		Tool to display dialog boxes from shell scripts
+HOMEPAGE=		https://invisible-island.net/dialog/
+CONTACT=		nobody
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		https://invisible-mirror.net/archives/dialog/
+DISTFILE[1]=		dialog-${PORTVERSION}.tgz:main
+
+SPKGS[std]=		set primary dev nls man
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+USES=			gettext ncurses
+MUST_CONFIGURE=		gnu
+CONFIGURE_ARGS=		--enable-nls
+MAKEFILE=		makefile
+INSTALL_TARGET=		install install-man install-lib
+
+post-install:
+	${INSTALL_MAN} ${WRKSRC}/dialog.1 ${STAGEDIR}${PREFIX}/share/man/man1/
+

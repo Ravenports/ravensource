@@ -1,0 +1,13 @@
+Configure fails to identify both libncurses and libtinfo are needed
+
+--- dialog-config.in.orig	2025-01-16 21:29:50 UTC
++++ dialog-config.in
+@@ -72,7 +72,7 @@ while [ $# -gt 0 ]; do
+ 
+ 	eval LDFLAGS='"@LDFLAGS@"'
+ 	eval LIBS='"@LIBS@"'
+-	LIBS="-l${THIS} $LIBS"
++	LIBS="-l${THIS} $LIBS -ltinfo"
+ 
+ 	# If the directory given by --libdir is not in the LDFLAGS+LIBS set,
+ 	# prepend it to LDFLAGS to help link this application's library.
