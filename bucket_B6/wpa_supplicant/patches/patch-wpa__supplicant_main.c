@@ -12,7 +12,20 @@
  	       "  -e = entropy file\n"
  #ifdef CONFIG_DEBUG_FILE
  	       "  -f = log output to debug file instead of stdout\n"
-@@ -214,6 +218,12 @@ int main(int argc, char *argv[])
+@@ -117,8 +121,12 @@ static void usage(void)
+ 		);
+ 
+ 	printf("example:\n"
++#if defined(__FreeBSD__) || defined(__DragonFly__) || defined(__NetBSD__)
++               "  wpa_supplicant -Dbsd -iwlan0 -c/etc/wpa_supplicant.conf\n");
++#else
+ 	       "  wpa_supplicant -D%s -iwlan0 -c/etc/wpa_supplicant.conf\n",
+ 	       wpa_drivers[0] ? wpa_drivers[0]->name : "nl80211");
++#endif
+ 	printf("\nIf run without specifying a network interface or control interface, a\n"
+ 	       "configuration file is parsed without starting any operation.\n"
+ 		"This can be used to check whether a configuration file has valid contents.\n");
+@@ -214,6 +222,12 @@ int main(int argc, char *argv[])
  
  	wpa_supplicant_fd_workaround(1);
  
