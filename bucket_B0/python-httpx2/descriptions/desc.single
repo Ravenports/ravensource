@@ -1,0 +1,100 @@
+<h1 align="center">HTTPX2</h1>
+
+<p align="center"><em>A next-generation HTTP client for Python.</em></p>
+
+<p align="center">
+[image]
+[image]
+[image]
+</p>
+
+HTTPX2 is a fully featured HTTP client library for Python. It includes **an
+integrated command line client**, has support for both **HTTP/1.1 and
+HTTP/2**, supports **WebSockets**, and provides both **sync and async
+APIs**.
+
+> [!NOTE]
+> HTTPX2 is a continuation of the wonderful work started by
+[@lovelydinosaur] and the broader HTTPX community. We're enormously
+grateful for everything that has gone into HTTPX over the years - it has
+been a foundational piece of the modern Python ecosystem, and this project
+would not exist without it.
+>
+> With HTTPX itself seeing limited activity recently, Pydantic is picking
+up stewardship under the HTTPX2 name so that users have a reliably
+maintained path forward - including timely security updates for a library
+that sits in the critical path of so many production systems. Our aim is to
+honour the original project's design, keep it stable for everyone relying
+on it, and continue evolving it carefully. Thank you to [@lovelydinosaur]
+and every past contributor for laying such a strong foundation. 💙
+
+---
+
+Install HTTPX2 using pip:
+
+`shell
+pip install httpx2
+`
+
+Now, let's get started:
+
+```pycon
+>>> import httpx2
+>>> r = httpx2.get('https://www.example.org/')
+>>> r
+<Response [200 OK]>
+>>> r.status_code
+200
+>>> r.headers['content-type']
+'text/html; charset=UTF-8'
+>>> r.text
+'<!doctype html>\n<html>\n<head>\n<title>Example Domain</title>...'
+```
+
+Or, using the command-line client.
+
+```shell
+pip install 'httpx2[cli]'  # The command line client is an optional
+dependency.
+```
+
+Which now allows us to use HTTPX2 directly from the command-line:
+
+```shell
+httpx2 --help
+```
+
+## Features
+
+HTTPX2 builds on the well-established usability of `requests`, and gives
+you:
+
+* A broadly [requests-compatible API].
+* An integrated command-line client.
+* HTTP/1.1 [and HTTP/2 support].
+* Standard synchronous interface, but with [async support if you need it].
+* [WebSocket support].
+* Ability to make requests directly to [WSGI applications] or [ASGI
+applications].
+* Strict timeouts everywhere.
+* Fully type annotated.
+* 100% test coverage.
+
+Plus all the standard features of `requests`...
+
+* International Domains and URLs
+* Keep-Alive & Connection Pooling
+* Sessions with Cookie Persistence
+* Browser-style SSL Verification
+* Basic/Digest Authentication
+* Elegant Key/Value Cookies
+* Automatic Decompression
+* Automatic Content Decoding
+* Unicode Response Bodies
+* Multipart File Uploads
+* HTTP(S) Proxy Support
+* Connection Timeouts
+* Streaming Downloads
+* .netrc Support
+* Chunked Requests
+

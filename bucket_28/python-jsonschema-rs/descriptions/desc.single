@@ -1,0 +1,100 @@
+# jsonschema-rs
+
+[Build]
+[Version]
+[Python versions]
+[License]
+[[image]]
+
+A high-performance JSON Schema validator for Python.
+
+```python
+import jsonschema_rs
+
+schema = {"maxLength": 5}
+instance = "foo"
+
+# One-off validation
+try:
+    jsonschema_rs.validate(schema, "incorrect")
+except jsonschema_rs.ValidationError as exc:
+    assert str(exc) == '''"incorrect" is longer than 5 characters
+
+Failed validating "maxLength" in schema
+
+On instance:
+    "incorrect"'''
+
+# Build & reuse (faster)
+validator = jsonschema_rs.validator_for(schema)
+
+# Iterate over errors
+for error in validator.iter_errors(instance):
+    print(f"Error: {error}")
+    print(f"Location: {error.instance_path}")
+
+# Boolean result
+assert validator.is_valid(instance)
+
+# Structured output (JSON Schema Output v1)
+evaluation = validator.evaluate(instance)
+for error in evaluation.errors():
+    print(f"Error at {error['instanceLocation']}: {error['error']}")
+```
+
+> ⚠️ **Upgrading from older versions?** See the [Migration Guide] for
+breaking changes.
+
+> **Migrating from `jsonschema`?** See the [jsonschema migration guide].
+
+## Highlights
+
+- 📚 Drafts 4, 6, 7, 2019-09 and 2020-12
+- 🔧 Custom keywords and format validators
+- ⚡ Compile-time validators for your own extension modules, via the Rust
+crate
+- 🌐 `$ref` resolution over HTTP and from files
+- 📦 Schema bundling into Compound Schema Documents, and `$ref`
+dereferencing
+- 🎨 Structured Output v1 reports (flag/list/hierarchical)
+- ✨ Meta-schema validation for schema documents, including custom
+metaschemas
+- 🧮 Experimental schema canonicalization
+
+### Supported drafts
+
+- [![Draft
+2020-12]](https://bowtie.report/#/implementations/rust-jsonschema)
+- [![Draft
+2019-09]](https://bowtie.report/#/implementations/rust-jsonschema)
+- [Draft 7]
+- [Draft 6]
+- [Draft 4]
+
+Per-draft compliance results are on the [Bowtie Report].
+
+## Playground
+
+Try schemas in the browser with the WebAssembly [playground].
+
+## Installation
+
+```bash
+pip install jsonschema-rs
+```
+
+## Usage
+
+Pass a schema as a JSON string to skip parsing it in Python:
+
+```python
+import jsonschema_rs
+
+validator = jsonschema_rs.validator_for('{"minimum": 42}')
+...
+```
+
+`validator_for` detects the draft from `$schema`. To pick one yourself, use
+a draft-specific class:
+
+```python
