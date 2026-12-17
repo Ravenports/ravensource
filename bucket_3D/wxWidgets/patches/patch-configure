@@ -1,0 +1,55 @@
+--- configure.orig	2026-12-17 13:30:01.381018000 +0100
++++ configure	2026-12-17 13:34:50.675915000 +0100
+@@ -3933,7 +3933,7 @@
+ 
+     DEFAULT_DEFAULT_wxUSE_GTK=1
+   ;;
+-  *-*-freebsd*)
++  *-*-dragonfly*|*-*-freebsd*|*-*-midnight*)
+     USE_BSD=1
+     USE_FREEBSD=1
+     $as_echo "#define __FREEBSD__ 1" >>confdefs.h
+@@ -24799,6 +24799,7 @@
+ 
+ 
+ SEARCH_INCLUDE="\
++    $X11BASE/include          \
+     /usr/local/include        \
+     /usr/local/X11/include    \
+     /usr/local/include/X11    \
+@@ -34936,9 +34937,6 @@
+                 if test "x$GCC" = "xyes"; then
+                                         THREAD_OPTS="-pthreads $THREAD_OPTS"
+                 fi
+-                ;;
+-          *-*-freebsd*)
+-                                                THREAD_OPTS="-kthread lthread $THREAD_OPTS c_r"
+                 ;;
+           *-*-darwin* | *-*-cygwin* )
+                                                 THREAD_OPTS=""
+@@ -43295,6 +43293,7 @@
+       ;;
+ 
+       powerpc-apple-macos* | \
++      *-*-dragonfly* | *-*-midnight* | \
+       *-*-freebsd* | *-*-openbsd* | *-*-haiku* | *-*-netbsd* | *-*-gnu* | *-*-k*bsd*-gnu | \
+       *-*-mirbsd* | \
+       *-*-sunos4* | \
+@@ -43336,6 +43335,7 @@
+ 
+     case "${BAKEFILE_HOST}" in
+       *-*-linux* | *-*-freebsd* | *-*-openbsd* | *-*-haiku* | *-*-netbsd* | \
++      *-*-dragonfly* | *-*-midnight* | *-*-solaris2* | \
+       *-*-k*bsd*-gnu | *-*-mirbsd* | *-*-gnu* )
+         if test "x$SUNCXX" = "xyes"; then
+             SONAME_FLAG="-h "
+@@ -44674,7 +44674,9 @@
+     if test "$BAKEFILE_BAKEFILE_M4_VERSION" != "$BAKEFILE_AUTOCONF_INC_M4_VERSION" ; then
+         as_fn_error $? "Versions of Bakefile used to generate makefiles ($BAKEFILE_AUTOCONF_INC_M4_VERSION) and configure ($BAKEFILE_BAKEFILE_M4_VERSION) do not match." "$LINENO" 5
+     fi
++
+ 
++OPTIMISE_CFLAGS=
+ 
+ if test "x$wxUSE_REPRODUCIBLE_BUILD" = "xyes"; then
+     $as_echo "#define wxUSE_REPRODUCIBLE_BUILD 1" >>confdefs.h
