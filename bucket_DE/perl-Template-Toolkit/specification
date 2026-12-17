@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	3.106
+DEF[PORTVERSION]=	3.107
 # ------------------------------------------------------------------------
 
 NAMEBASE=		perl-Template-Toolkit
@@ -7,11 +7,11 @@ KEYWORDS=		perl
 VARIANTS=		542 544
 SDESC[542]=		Comprehensive template processing system (5.42)
 SDESC[544]=		Comprehensive template processing system (5.44)
-HOMEPAGE=		https://github.com/abw/Template2
+HOMEPAGE=		https://github.com/abw/Template2.git
 CONTACT=		Perl_Automaton[perl@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		CPAN/ID:T/TO/TODDR
+SITES[main]=		CPAN/ID:A/AT/ATOOMIC
 DISTFILE[1]=		Template-Toolkit-${PORTVERSION}.tar.gz:main
 
 SPKGS[542]=		single
@@ -23,25 +23,27 @@ VOPTS[542]=		PERL_542=ON PERL_544=OFF
 VOPTS[544]=		PERL_542=OFF PERL_544=ON
 
 # License listed in CPAN directory:
-# perl_5
+# perl
 
 GENERATED=		yes
 SINGLE_JOB=		yes
 DISTNAME=		Template-Toolkit-${PORTVERSION}
 
-# ----------------------------------------------
-# |   Prerequisites extracted from META.json
-# ----------------------------------------------
-# |      runtime : AppConfig
-# |      runtime : File::Spec (perl 5.42 core) (perl 5.44 core)
-# |      runtime : File::Temp (perl 5.42 core) (perl 5.44 core)
-# |      runtime : Scalar::Util (perl 5.42 core) (perl 5.44 core)
-# |        build : ExtUtils::MakeMaker (perl 5.42 core) (perl 5.44 core)
-# |    configure : ExtUtils::MakeMaker (perl 5.42 core) (perl 5.44 core)
-# |         test : Test::LeakTrace
+# ---------------------------------------------
+# |   Prerequisites extracted from META.yml
+# ---------------------------------------------
+# | configure_requires : ExtUtils::MakeMaker (perl 5.42.3 core) (perl 5.44.0 core)
+# |     build_requires : ExtUtils::MakeMaker (perl 5.42.3 core) (perl 5.44.0 core)
+# |     build_requires : Test::LeakTrace
+# |           requires : AppConfig
+# |           requires : File::Spec (perl 5.42.3 core) (perl 5.44.0 core)
+# |           requires : File::Temp (perl 5.42.3 core) (perl 5.44.0 core)
+# |           requires : Scalar::Util (perl 5.42.3 core) (perl 5.44.0 core)
 
 [PERL_542].USES_ON=			perl:542,configure
 [PERL_542].BUILDRUN_DEPENDS_ON=		perl-AppConfig:single:542
+[PERL_542].BUILD_DEPENDS_ON=		perl-Test-LeakTrace:single:542
 [PERL_544].USES_ON=			perl:544,configure
 [PERL_544].BUILDRUN_DEPENDS_ON=		perl-AppConfig:single:544
+[PERL_544].BUILD_DEPENDS_ON=		perl-Test-LeakTrace:single:544
 
