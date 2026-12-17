@@ -1,6 +1,6 @@
---- cmake/modules/FindLua.cmake.orig	2026-11-18 20:20:26 UTC
+--- cmake/modules/FindLua.cmake.orig	2026-12-02 18:07:49 UTC
 +++ cmake/modules/FindLua.cmake
-@@ -315,7 +315,7 @@ if (Lua_VERSION)
+@@ -320,7 +320,7 @@ if (Lua_VERSION)
  endif ()
  
  find_library(LUA_LIBRARY

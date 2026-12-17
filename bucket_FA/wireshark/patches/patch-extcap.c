@@ -1,8 +1,8 @@
---- extcap.c.orig	2026-11-18 20:20:26 UTC
+--- extcap.c.orig	2026-12-02 18:07:49 UTC
 +++ extcap.c
-@@ -22,6 +22,7 @@
- #include <process.h>
+@@ -23,6 +23,7 @@
  #include <time.h>
+ #include <wsutil/win32-utils.h>
  #else
 +#include <sys/wait.h>
  /* Include for unlink */
