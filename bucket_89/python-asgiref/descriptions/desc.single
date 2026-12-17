@@ -50,6 +50,31 @@ does
 not rely on anything bound to threads (like database connections) when you
 do.
 
+Task identity across wrappers
+-----------------------------
+
+``asgiref.sync.get_current_task()`` returns the current asyncio task.
+Inside
+synchronous code called through sync_to_async, it returns the task that
+called that wrapper. This allows synchronous code to check ownership of
+resources associated with an async task.
+
+Child tasks have their own identity even when they inherit their parent's
+context. An async_to_sync call also runs in a new task; synchronous calls
+made from that task see its identity. When a nested bridge returns or
+raises,
+the enclosing synchronous call sees its original caller again.
+
+Outside a sync_to_async call, synchronous code receives None. Event
+loop callbacks outside a task also receive None, as with
+``asyncio.current_task()``. Both thread-sensitive and non-thread-sensitive
+wrappers support this function, including wrappers with an explicit
+context.
+
+Use the returned task for identity comparisons. Task methods are not
+thread-safe; use the task's event loop to schedule operations on it from
+another thread.
+
 Thread-sensitive contexts
 -------------------------
 
@@ -73,28 +98,3 @@ context. Nested calls are a no-op and reuse it.
 Nested contexts can be created by passing the explicit executor keyword
 argument.
 
-* The executor must run one call at a time on one thread, such as
-  ``ThreadPoolExecutor(max_workers=1)``. Recall, it is used for
-  ``sync_to_async(…, thread_sensitive=True)`` calls.
-
-* The calling code is responsible for the executor lifetime:
-  the context does not shut it down. You may use it again for a later
-block,
-  for example in a pool.
-
-* Do not use one executor for two blocks at the same time.
-
-By providing an executor, nested work can be run on a separate thread from
-the
-parent context's, including when the block is reached through
-async_to_sync::
-
-    from concurrent.futures import ThreadPoolExecutor
-
-    from asgiref.sync import ThreadSensitiveContext, sync_to_async
-
-    worker = ThreadPoolExecutor(max_workers=1)
-
-    async with ThreadSensitiveContext():
-        await sync_to_async(parent_work)()
-        async with ThreadSensitiveContext(executor=worker):

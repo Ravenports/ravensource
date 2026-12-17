@@ -30,9 +30,9 @@ version you tested.
 ----------------------------------------------------------------------------------------------------------------------------
 |
 | `nab_resolver.resolver`    | `Resolver`, `ResolverProvider`,
-`BaseProvider`, `ResolverObserver`, `Solution`, `DEFAULT_MAX_ITERATIONS`   
-                 |
-| `nab_resolver.root`        | `ROOT`                                      
+`BaseProvider`, `ResolverObserver`, `ResolverStats`, `Solution`,
+`DEFAULT_MAX_ITERATIONS`    |
+| `nab_resolver.root`        | `ROOT`, `RootPackage`                       
                                                                            
     |
 | `nab_resolver.priority`    | `compute_tier`                              
@@ -42,8 +42,14 @@ version you tested.
                                                                            
     |
 | `nab_resolver.types`       | `RootRequirement`, `Term`,
-`Incompatibility`, `IncompatibilityCause`, `RangeProtocol`                 
-                      |
+`Incompatibility`, `IncompatibilityCause`, `RangeFactory`, `RangeProtocol`,
+`DecisionPriority`    |
+| `nab_resolver.proofs`      | `DependencyCause`, `dependency_terms`,
+`external_clauses`, `select_dependency_causes`                             
+          |
+| `nab_resolver.result`      | `IncompleteSelectionError`, `walk_selected` 
+                                                                           
+    |
 | `nab_resolver.errors`      | `ResolutionError`,
 `ResolutionTerminatedError`, `ResolutionLimitError`,
 `ResolutionInvariantError`, `ResolutionStalledError` |
@@ -56,7 +62,8 @@ version you tested.
 
 Import the names you need from their modules. Importing `nab_resolver`
 alone loads no submodules.
-Other module paths are internal and may change in any release.
+`nab_resolver._search` contains the internal search phases and can change
+in any release.
 
 ## Checking preferred versions
 

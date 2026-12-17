@@ -28,9 +28,9 @@ A simple example::
     >>>
     >>> iter = croniter('2 4 * * mon,fri', base)  # 04:02 on every Monday
 and Friday
-    >>> print(iter.get_next(datetime))   # 2010-01-26 04:02:00
-    >>> print(iter.get_next(datetime))   # 2010-01-30 04:02:00
-    >>> print(iter.get_next(datetime))   # 2010-02-02 04:02:00
+    >>> print(iter.get_next(datetime))   # 2010-01-29 04:02:00
+    >>> print(iter.get_next(datetime))   # 2010-02-01 04:02:00
+    >>> print(iter.get_next(datetime))   # 2010-02-05 04:02:00
     >>>
     >>> iter = croniter('2 4 1 * wed', base)  # 04:02 on every Wednesday OR
 on 1st day of month
@@ -69,7 +69,10 @@ connected
 using **AND**. This behaves like fcron and enables you to e.g. define a job
 that
 executes each 2nd Friday of a month by setting the days of month and the
-weekday.
+weekday. The W (nearest weekday) and ``#`` (nth day of week) day forms are
+exempt: they always **intersect** with the other restricted day field,
+whatever
+day_or is.
 ::
 
     >>> def get_next(self, ret_type=float)
@@ -95,6 +98,3 @@ Strict validation
 -----------------
 
 By default, is_valid and expand only check that each field is within its
-own range
-(e.g. day 1-31, month 1-12). They do not cross-validate fields, so
-expressions like

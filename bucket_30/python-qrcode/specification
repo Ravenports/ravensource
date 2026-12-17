@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	8.2
+DEF[PORTVERSION]=	8.3.1
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-qrcode
@@ -11,7 +11,7 @@ HOMEPAGE=		https://github.com/lincolnloop/python-qrcode
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/dd/b8/d2d6d731733f51684bbf76bf34dab3b70a9148e8f2cef2bb544fccec681a
+SITES[main]=		PYPIWHL/cb/3b/1d8a6af6db744ba52478a23957c081691a16276bd81543abf99635b64ad1
 DISTFILE[1]=		qrcode-${PORTVERSION}-py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -24,15 +24,17 @@ VOPTS[v14]=		PY314=ON PY315=OFF
 VOPTS[v15]=		PY314=OFF PY315=ON
 
 # License listed at PyPI
-# BSD
+# BSD-3-Clause
 
 GENERATED=		yes
 DISTNAME=		qrcode-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
 # colorama ; sys_platform == "win32"
-# pillow (>=9.1.0) ; extra == "pil" or extra == "all"
-# pypng ; extra == "png" or extra == "all"
+# pillow (>=9.1.0) ; extra == "all"
+# pillow (>=9.1.0) ; extra == "pil"
+# pypng ; extra == "all"
+# pypng ; extra == "png"
 
 [PY314].USES_ON=			python:v14,wheel
 [PY315].USES_ON=			python:v15,wheel

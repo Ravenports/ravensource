@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	0.0.32
+DEF[PORTVERSION]=	0.0.34
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-nab-provider
@@ -11,7 +11,7 @@ HOMEPAGE=		https://github.com/notatallshaw/nab
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/86/a9/d2a508e02be93b2992d3d5709d2d717d0ca7ad6111086f9ffdba232c7cc8
+SITES[main]=		PYPIWHL/48/d5/3465f1e9d8e265611aae186d9bf5d2902379e2b4428dab269ddb186b1e0c
 DISTFILE[1]=		nab_provider-${PORTVERSION}-py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -30,19 +30,22 @@ GENERATED=		yes
 DISTNAME=		nab_provider-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
-# nab-markersets==0.0.32
-# nab-resolver==0.0.32
+# nab-candidates==0.0.34
+# nab-index==0.0.34
+# nab-markersets==0.0.34
+# nab-resolver==0.0.34
 # packaging>=26.4
-# typing-extensions>=4.6
 
 [PY314].USES_ON=			python:v14,wheel
-[PY314].RUN_DEPENDS_ON=			python-nab-markersets:single:v14
+[PY314].RUN_DEPENDS_ON=			python-nab-candidates:single:v14
+					python-nab-index:single:v14
+					python-nab-markersets:single:v14
 					python-nab-resolver:single:v14
 					python-packaging:single:v14
-					python-typing-extensions:single:v14
 [PY315].USES_ON=			python:v15,wheel
-[PY315].RUN_DEPENDS_ON=			python-nab-markersets:single:v15
+[PY315].RUN_DEPENDS_ON=			python-nab-candidates:single:v15
+					python-nab-index:single:v15
+					python-nab-markersets:single:v15
 					python-nab-resolver:single:v15
 					python-packaging:single:v15
-					python-typing-extensions:single:v15
 

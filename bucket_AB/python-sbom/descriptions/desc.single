@@ -1,84 +1,100 @@
 # sbom
 
-Tree shaking for the minimal viable software bill of materials (SBOM).
+<!-- [[[fill readme()]]] -->
+Bills of materials, kept in step:
+Checking, fixing, and vendoring CycloneDX and SPDX bills of materials
+through an API and a CLI.
 
-[License: MIT]
+Requires Python 3.11 or later.
+<!-- [[[end]]] (sum: Q+Gi4CBySL) -->
 
-Third party dependencies are documented in the folder [third-party].
+The bill of materials tooling of the fleet: the two documents of a package
+(CycloneDX 1.6 and SPDX 3.0.1) judged
+against each other and against the project, and brought in step; and the
+runtime half every member ships.
+Each document on its own is judged by its lint package, [cyclonedx-lint]
+and [spdx-lint]; sbom judges the rest, through a neutral model of both.
 
-[version]
-[downloads]
-[wheel]
-[![supported-versions]](https://pypi.python.org/pypi/sbom/)
-[![supported-implementations]](https://pypi.python.org/pypi/sbom/)
-[![maintenance-status]](https://git.sr.ht/~sthagen/sbom/log)
+## Install
 
-## Documentation
+```
+pip install sbom
+pip install 'sbom[fast-schema]'   # the schema checks by jsonschema-rs
+```
 
-User and developer [documentation of sbom].
+## Quickstart
 
-## Bug Tracker
+In a project with `docs/sbom/{cyclonedx,spdx}.json`, `pyproject.toml` and
+the pins in `requirements.txt`:
 
-Any feature requests or bug reports shall go to the [todos of sbom].
+```
+$ sbom check
++ ok: 0 finding(s), 4 unpinned component(s) not checked, 0 component(s)
+whose edges this environment cannot verify
+$ sbom fix                     # after a pin, version or dependency changed
+$ sbom vendor --check          # the vendored runtime modules and tests as
+sbom holds them
+```
 
-## Primary Source repository
+`sbom check` exits 0 when the SBOM is in step, 1 when it is not; `sbom fix`
+brings it in step and then checks.
 
-The main source of `sbom` is on a mountain in central Switzerland.
-We use distributed version control (git).
-There is no central hub.
-Every clone can become a new source for the benefit of all.
-The preferred public clones of `sbom` are:
+## What is judged
 
-* [on codeberg] - a democratic community-driven, non-profit software
-development platform operated by Codeberg e.V.
-* [at sourcehut] - a collection of tools useful for software development.
+Each document on its own, by its lint: its version, its schema, its
+canonical form, versions a record repeats, its own graph.
+A document with a spec or schema finding stops the check: mend it first.
 
-## Contributions
+Between the documents and the project:
 
-Please do not submit "pull requests" (I found no way to disable that
-"feature" on GitHub).
-If you like to share small changes under the repositories license please
-kindly do so by sending a patchset.
-You can either send such a patchset per email using [git send-email] or 
-if you are a sourcehut user by selecting "Prepare a patchset" on the
-summary page of your fork at [sourcehut].
+- **own**: The package's version in both documents, the SPDX namespace, the
+README sentence, the description.
+- **data**: Bundled data at the version its file states
+(`[tool.sbom.data]`).
+- **pinned**, **diverged**, **missing**: A component at its pin, in both
+documents alike, and every runtime dependency present.
+- **graph**, **edges**: Both documents draw the same graph, and it is what
+the installed metadata declares.
+- **dates**: Both documents carry the same creation date.
+- **readme**: The derived blocks of `docs/sbom/README.md` (components,
+tree) and every version it mentions.
+- **released**: With `[tool.sbom] extra-property`, the release declaration:
+lifecycle build, the extras of every optional component.
+- **copies**: With `[tool.sbom] copies`, the copies the wheel ships equal
+the documents byte for byte.
 
-## Status
+Unpinned components and edges this environment cannot verify are listed,
+never judged.
 
-Experimental.
+## Configuration
 
-## Terminology
+`[tool.sbom]` in `pyproject.toml`:
 
-* **baseline** - mandatory elements
-* **consume** - an SBOM
-* **crypto** - hashing, signing, and signature validation
-* **extension** - sets of elements mandatory in addition to baseline
-* **fuzz** - generate surrogate and poisoned SBOMs
-* **merge** - an SBOM with other SBOMs or additional information
-* **mock** - provide optimal testability
-* **policy** - to apply
-* **produce** - an SBOM
-* **report** - anything from produce, transform, and consume
-* **rule** - executing policies
-* **transform** - one SBOM into another SBOM
+```toml
+[tool.sbom]
+extra-property = 'dilettant:python:extra'   # the property (annotation)
+naming the extras of a component
+copies = ['pkg/bom']                         # directories shipping a copy
+of the two documents
+vendor = ['_sbom.py', '_requirement.py', '_inventory.py',
+'test_sbom_views.py', 'test_requirement.py']
+runtime-extras = ['yaml']                    # the extras the SBOM covers
+(default: all but the development ones)
 
-## Safety, Security, and Data Protection Considerations
+[tool.sbom.data]
+"MITRE CWE Catalog" = {file = "pkg/cwe/catalog.json", key =
+"latest_version"}
+```
 
-The current implementation **SHALL** only digest trustworthy data.  
+## The runtime half
 
-Schema validation of JSON and XML formats requires specific measures to  
-minimize vulnerabilities.
+`sbom vendor` writes the modules every member of the fleet ships without
+dependencies (`_sbom.py`, `_requirement.py`,
+`_inventory.py`: `<pkg>.sbom(view, form)` and `info
+sbom|env|licenses|version`) and their shared tests, as sbom holds them;
+`--check` compares, `--stdout NAME` prints one file for a redirect or a
+diff.
+sbom takes them from itself: `sbom info sbom --as installed --spdx` is the
+SPDX document of this installation.
 
-For example: The python xml parser implementation (etree) in  
-use is presumably vulnerable against some attacks like *billion laughs*
-and *quadratic blowup*.
-
-Plans are to move towards a safer implementation like `defusedxml`
-or any other hardened implementation.
-
-The situation is similar for the JSON formats.
-
-In summary and repeating the obvious:
-> The current implementation **SHALL** only digest trustworthy data.
-
-**Note**: The default branch is `default`.
+## Shell completion

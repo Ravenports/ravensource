@@ -78,6 +78,15 @@ You'll need to use a `project` table and `tool.scikit-build`; `setup.py`,
 native backend is recommended unless you specifically need a setuptools or
 hatchling plugin, e.g. to combine with other plugins.
 
+## Scikit-build 1.0.1
+
+### Bug fixes
+
+- The shipped CMake modules are now only added to `CMAKE_MODULE_PATH` for
+`skbuild.setup()` builds. Before, they shadowed the modules (such as
+`UseCython.cmake`) of any scikit-build-core project built in an environment
+with scikit-build installed. [#1245]
+
 ## Scikit-build 1.0.0
 
 The classic scikit-build backend has been replaced by [scikit-build-core]'s
@@ -89,12 +98,3 @@ setuptools plugin. `skbuild.setup()` is now a thin wrapper around
 use scikit-build-core directly.
 
 What still works:
-
-- `from skbuild import setup` with `cmake_args`, `cmake_source_dir`,
-`cmake_install_dir`, `cmake_install_target`, and
-`cmake_process_manifest_hook`.
-- The shipped CMake modules (`find_package(PythonExtensions)`, `Cython`,
-`F2PY`, `NumPy`, ...), now provided via scikit-build-core's `cmake.module`
-entry point.
-- The `SKBUILD` CMake variable is still set (now `"2"` instead of `TRUE`;
-both are truthy).

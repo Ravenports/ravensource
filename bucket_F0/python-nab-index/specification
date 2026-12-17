@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	0.0.32
+DEF[PORTVERSION]=	0.0.34
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-nab-index
@@ -11,7 +11,7 @@ HOMEPAGE=		https://github.com/notatallshaw/nab
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/d7/df/a07a038be989c4fe7cdec21dd011273ff8a1715c3a5e5af6e8863f04663a
+SITES[main]=		PYPIWHL/94/b5/1d5dcc6bf4be9bcda3ed9d21d37de152e5087f8caaec41998a36578d7d8b
 DISTFILE[1]=		nab_index-${PORTVERSION}-py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -30,27 +30,16 @@ GENERATED=		yes
 DISTNAME=		nab_index-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
-# nab-provider==0.0.32
-# nab-resolver==0.0.32
 # packaging>=26.4
-# truststore>=0.10
-# typing-extensions>=4.6
-# urllib3>=2.0
 # httpx[http2]>=0.28; extra == 'httpx'
+# truststore>=0.10; extra == 'httpx'
 # httpx2[http2]>=2.0; extra == 'httpx2'
+# truststore>=0.10; extra == 'httpx2'
+# truststore>=0.10; extra == 'urllib3'
+# urllib3>=2.0; extra == 'urllib3'
 
 [PY314].USES_ON=			python:v14,wheel
-[PY314].RUN_DEPENDS_ON=			python-nab-provider:single:v14
-					python-nab-resolver:single:v14
-					python-packaging:single:v14
-					python-truststore:single:v14
-					python-typing-extensions:single:v14
-					python-urllib3:single:v14
+[PY314].RUN_DEPENDS_ON=			python-packaging:single:v14
 [PY315].USES_ON=			python:v15,wheel
-[PY315].RUN_DEPENDS_ON=			python-nab-provider:single:v15
-					python-nab-resolver:single:v15
-					python-packaging:single:v15
-					python-truststore:single:v15
-					python-typing-extensions:single:v15
-					python-urllib3:single:v15
+[PY315].RUN_DEPENDS_ON=			python-packaging:single:v15
 

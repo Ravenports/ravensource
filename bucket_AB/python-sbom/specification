@@ -1,17 +1,17 @@
-DEF[PORTVERSION]=	2023.10.7
+DEF[PORTVERSION]=	2026.12.15
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-sbom
 VERSION=		${PORTVERSION}
 KEYWORDS=		python
 VARIANTS=		v14 v15
-SDESC[v14]=		Tree shaking for the minimal viable SBOM (3.14)
-SDESC[v15]=		Tree shaking for the minimal viable SBOM (3.15)
-HOMEPAGE=		https://git.sr.ht/~sthagen/sbom
+SDESC[v14]=		Bills of materials, kept in step (3.14)
+SDESC[v15]=		Bills of materials, kept in step (3.15)
+HOMEPAGE=		https://codes.dilettant.life/docs/sbom
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/f4/5a/5b74c4a1bc5e73e9156fd3f3cb1e1dfb669483f40fa04fc7494811e3450d
+SITES[main]=		PYPIWHL/97/00/b22e4a418f4a53f3f4936cf4031b6a454f15538aa2af1f6444923e530396
 DISTFILE[1]=		sbom-${PORTVERSION}-py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -30,36 +30,21 @@ GENERATED=		yes
 DISTNAME=		sbom-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
-# attrs >=23.1.0
-# cyclonedx-bom >=3.11.2
-# jsonschema >=4.19.1
-# referencing >=0.30.2
-# spdx-tools >=0.8.1
-# typer >=0.9.0
-# xmlschema >=2.5.0
-# black ; extra == 'dev'
-# coverage ; extra == 'dev'
-# hypothesis ; extra == 'dev'
-# mypy ; extra == 'dev'
-# pytest ; extra == 'dev'
-# pytest-cov ; extra == 'dev'
-# pytest-flake8 ; extra == 'dev'
-# ruff ; extra == 'dev'
+# cyclonedx-lint>=2026.12.14
+# packaging>=26.4
+# spdx-lint>=2026.12.15
+# jsonschema-rs>=0.66.1; extra == "fast-schema"
+# sbom[fast-schema]; extra == "jsonschema-rs"
+# sbom[fast-schema]; extra == "all"
+# pytest>=9.2.0; extra == "dev"
+# hypothesis>=6.173.3; extra == "dev"
 
 [PY314].USES_ON=			python:v14,wheel
-[PY314].RUN_DEPENDS_ON=			python-attrs:single:v14
-					python-cyclonedx-bom:single:v14
-					python-jsonschema:single:v14
-					python-referencing:single:v14
-					python-spdx-tools:single:v14
-					python-typer:single:v14
-					python-xmlschema:single:v14
+[PY314].RUN_DEPENDS_ON=			python-cyclonedx-lint:single:v14
+					python-packaging:single:v14
+					python-spdx-lint:single:v14
 [PY315].USES_ON=			python:v15,wheel
-[PY315].RUN_DEPENDS_ON=			python-attrs:single:v15
-					python-cyclonedx-bom:single:v15
-					python-jsonschema:single:v15
-					python-referencing:single:v15
-					python-spdx-tools:single:v15
-					python-typer:single:v15
-					python-xmlschema:single:v15
+[PY315].RUN_DEPENDS_ON=			python-cyclonedx-lint:single:v15
+					python-packaging:single:v15
+					python-spdx-lint:single:v15
 
