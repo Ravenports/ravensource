@@ -1,0 +1,35 @@
+DEF[PORTVERSION]=	0.4.0
+# ------------------------------------------------------------------------
+
+NAMEBASE=		R-carrier
+VERSION=		${PORTVERSION}
+KEYWORDS=		cran
+VARIANTS=		std
+SDESC[std]=		Isolate Functions for Remote Execution
+HOMEPAGE=		https://github.com/r-lib/carrier
+CONTACT=		CRAN_Automaton[cran@ravenports.com]
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		CRAN/src/contrib
+			https://loki.dragonflybsd.org/cranfiles/
+DISTFILE[1]=		carrier_0.4.0.tar.gz:main
+DIST_SUBDIR=		CRAN
+DF_INDEX=		1
+
+SPKGS[std]=		single
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+# License listed on https://cran.r-project.org/
+# => MIT + file LICENSE
+
+USES=			cran gmake
+DISTNAME=		carrier
+GENERATED=		yes
+INSTALL_REQ_TOOLCHAIN=	yes
+
+BUILDRUN_DEPENDS=	R-lobstr:single:std
+			R-rlang:single:std
+
+

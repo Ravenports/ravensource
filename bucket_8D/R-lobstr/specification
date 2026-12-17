@@ -1,0 +1,37 @@
+DEF[PORTVERSION]=	1.2.2
+# ------------------------------------------------------------------------
+
+NAMEBASE=		R-lobstr
+VERSION=		${PORTVERSION}
+KEYWORDS=		cran
+VARIANTS=		std
+SDESC[std]=		Visualize R Data Structures with Trees
+HOMEPAGE=		https://lobstr.r-lib.org/
+CONTACT=		CRAN_Automaton[cran@ravenports.com]
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		CRAN/src/contrib
+			https://loki.dragonflybsd.org/cranfiles/
+DISTFILE[1]=		lobstr_1.2.2.tar.gz:main
+DIST_SUBDIR=		CRAN
+DF_INDEX=		1
+
+SPKGS[std]=		single
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+# License listed on https://cran.r-project.org/
+# => MIT + file LICENSE
+
+USES=			cran gmake
+DISTNAME=		lobstr
+GENERATED=		yes
+INSTALL_REQ_TOOLCHAIN=	yes
+
+BUILDRUN_DEPENDS=	R-crayon:single:std
+			R-prettyunits:single:std
+			R-rlang:single:std
+			R-cpp11:single:std
+
+
