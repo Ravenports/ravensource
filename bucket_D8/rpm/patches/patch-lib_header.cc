@@ -1,4 +1,4 @@
---- lib/header.cc.orig	2026-07-16 13:34:05 UTC
+--- lib/header.cc.orig	2026-08-20 08:38:01 UTC
 +++ lib/header.cc
 @@ -15,6 +15,9 @@
  #include <atomic>
