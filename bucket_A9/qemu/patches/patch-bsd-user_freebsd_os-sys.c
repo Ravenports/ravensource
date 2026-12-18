@@ -1,4 +1,4 @@
---- bsd-user/freebsd/os-sys.c.orig	2026-10-28 19:57:39 UTC
+--- bsd-user/freebsd/os-sys.c.orig	2026-11-30 18:05:44 UTC
 +++ bsd-user/freebsd/os-sys.c
 @@ -426,7 +426,9 @@ static abi_long do_freebsd_sysctl_oid(CP
              switch (snamep[1]) {
