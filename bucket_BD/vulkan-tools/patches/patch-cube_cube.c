@@ -1,6 +1,6 @@
---- cube/cube.c.orig	2026-11-20 05:55:59 UTC
+--- cube/cube.c.orig	2026-12-11 00:46:44 UTC
 +++ cube/cube.c
-@@ -5115,7 +5115,7 @@ void android_main(struct android_app *ap
+@@ -5113,7 +5113,7 @@ void android_main(struct android_app *ap
          }
      }
  }
