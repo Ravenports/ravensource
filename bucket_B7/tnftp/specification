@@ -1,0 +1,36 @@
+DEF[PORTVERSION]=	20260211
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		tnftp
+VERSION=		${PORTVERSION}
+KEYWORDS=		ftp
+VARIANTS=		std
+SDESC[std]=		Enhanced FTP client from NetBSD
+HOMEPAGE=		https://man.netbsd.org/ftp.1
+CONTACT=		nobody
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		https://ftp.netbsd.org/pub/NetBSD/misc/tnftp/
+DISTFILE[1]=		tnftp-${PORTVERSION}.tar.gz:main
+
+SPKGS[std]=		set primary man
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+LICENSE=		BSD2CLAUSE:primary
+LICENSE_FILE=		BSD2CLAUSE:{{WRKSRC}}/COPYING
+LICENSE_SCHEME=		solo
+
+FPC_EQUIVALENT=		ftp/tnftp
+
+BUILD_DEPENDS=		libedit:dev:std
+BUILDRUN_DEPENDS=	libedit:primary:std
+
+USES=			ncurses ssl
+MUST_CONFIGURE=		gnu
+CONFIGURE_ARGS=		--enable-editcomplete
+			--enable-ipv6
+			--enable-ssl
+			--with-openssl={{OPENSSLBASE}}
+			--with-socks=no
