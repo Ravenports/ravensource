@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	8.3
 
 NAMEBASE=		avrdude
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		devel
 VARIANTS=		std
 SDESC[std]=		AVR Downloader Updater
@@ -13,16 +14,23 @@ DOWNLOAD_GROUPS=	main
 SITES[main]=		GITHUB/avrdudes:avrdude:v${PORTVERSION}
 DISTFILE[1]=		generated:main
 
-SPKGS[std]=		set
-			primary
-			man
-			dev
+SPKGS[std]=		set primary man dev
 
 OPTIONS_AVAILABLE=	none
 OPTIONS_STANDARD=	none
+
+LICENSE=		GPLv2+:primary
+LICENSE_FILE=		GPLv2+:{{WRKSRC}}/COPYING
+LICENSE_TERMS=		primary:{{WRKDIR}}/TERMS
+LICENSE_SOURCE=		TERMS:{{WRKSRC}}/src/avrdude.h
+LICENSE_AWK=		TERMS:"avrdude_h"
+LICENSE_SCHEME=		solo
 
 FPC_EQUIVALENT=		devel/avrdude
 
 USES=			cmake readline libtool ncurses
 
 VAR_OPSYS[sunos]=	LDFLAGS=-lsocket
+
+post-install:
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/avrdude
