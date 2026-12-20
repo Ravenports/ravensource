@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	5.3
 
 NAMEBASE=		nnn
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		deskutils
 VARIANTS=		std
 SDESC[std]=		The unorthodox terminal file manager
@@ -29,3 +30,6 @@ RUN_DEPENDS=		sed:primary:std
 USES=			compiler:primary gmake ncurses pkgconfig readline
 
 MAKE_ARGS=		MANPREFIX={{MANPREFIX}}/man
+
+post-install:
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/nnn
