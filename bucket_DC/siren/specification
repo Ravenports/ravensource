@@ -3,7 +3,7 @@ DEF[PORTVERSION]=	0.11
 
 NAMEBASE=		siren
 VERSION=		${PORTVERSION}
-REVISION=		1
+REVISION=		2
 KEYWORDS=		audio
 VARIANTS=		std
 SDESC[std]=		Text-based audio player
@@ -63,4 +63,9 @@ CONFIGURE_ARGS=		aac=no
 			sun=no
 
 post-extract:
-	${REINPLACE_CMD} -e 's|-lcurses|-lncurses -ltinfo|' ${WRKSRC}/configure
+	${REINPLACE_CMD} -e 's|-lcurses|-lncurses|' ${WRKSRC}/configure
+
+post-install:
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/siren
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/siren/ip/*.so
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/siren/op/*.so
