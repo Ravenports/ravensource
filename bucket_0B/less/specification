@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	710
 
 NAMEBASE=		less
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		sysutils
 VARIANTS=		std
 SDESC[std]=		Popular open-source file pager
@@ -39,5 +40,4 @@ post-extract:
 	${RM} ${LOCALBASE}/lib/lib*.so
 
 pre-configure:
-	${REINPLACE_CMD} -e 's|-lcurses|-lncurses -ltinfo|' ${WRKSRC}/configure
 	${HEAD} -n 18 ${WRKSRC}/README > ${WRKDIR}/TERMS
