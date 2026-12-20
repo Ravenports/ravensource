@@ -3,7 +3,7 @@ DEF[PORTVERSION]=	1.0.4
 
 NAMEBASE=		hexcompare
 VERSION=		${PORTVERSION}
-REVISION=		1
+REVISION=		2
 KEYWORDS=		misc
 VARIANTS=		std
 SDESC[std]=		Tool for visual comparison of binary files
@@ -35,7 +35,6 @@ post-patch:
 	${REINPLACE_CMD} \
 		-e 's|gcc|${CC}|g' \
 		-e 's|CFLAGS =|CFLAGS +=|' \
-		-e 's|-lncurses|$$(LDFLAGS) -lncurses -ltinfo|' \
 		${WRKSRC}/Makefile
 
 do-install:
