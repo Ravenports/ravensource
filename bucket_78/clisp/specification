@@ -7,7 +7,7 @@ DEF[INTERNAL_VERSION]=	${POSTED_VERSION}-2018-02-18
 
 NAMEBASE=		clisp
 VERSION=		${PORTVERSION}
-REVISION=		3
+REVISION=		4
 EPOCH=			1
 KEYWORDS=		lang
 VARIANTS=		std
@@ -32,11 +32,12 @@ LICENSE_SCHEME=		solo
 # FreeBSD has incorrect version 2.49.95+ which appears newer
 FPC_EQUIVALENT=		lang/clisp
 
-USES=			readline ncurses:build
+USES=			readline
 MUST_CONFIGURE=		yes
 CONFIGURE_ENV=		FORCE_UNSAFE_CONFIGURE=1
 CONFIGURE_ARGS=		--prefix="{{PREFIX}}"
 			--docdir="{{PREFIX}}/share/doc/clisp"
+			--with-readline
 			--fsstnd=bsd
 			--disable-nls
 # build segfaults with gcc15 unless optimization level 0 is set (as debug does)
