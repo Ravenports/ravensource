@@ -1,5 +1,5 @@
-_USES_build+= 555:assemble_pic
-_USES_stage+= 555:install_pic
+_USES_build+= 555:assemble_pic 556:assemble_tinfo
+_USES_stage+= 555:install_pic 556:install_tinfo 557:install_curses_aliases
 
 FILES_DOCS=\
 	ANNOUNCE \
@@ -193,6 +193,44 @@ assemble_pic:
 	 ${AR} -cq libncurses_pic.a ${NCURSES_OBJS} &&\
 	 ranlib libncurses_pic.a)
 
+assemble_tinfo:
+	(cd ${WRKSRC} && \
+	 rm -f lib/libtinfo.a && \
+	 ${AR} rcs lib/libtinfo.a ${TINFO_OBJS:S,^obj_s/,objects/,} && \
+	 ${CC} ${CFLAGS} ${LDFLAGS} -shared -Wl,-z,defs \
+	    -Wl,-soname,libtinfo.so.${VERSION:R} \
+	    -o lib/libtinfo.so.${VERSION} ${TINFO_OBJS})
+
 install_pic:
 	${INSTALL_DATA} ${WRKSRC}/libtinfo_pic.a ${WRKSRC}/libncurses_pic.a \
 		${STAGEDIR}${PREFIX}/lib/
+
+install_tinfo:
+	${INSTALL_DATA} ${WRKSRC}/lib/libtinfo.a \
+		${WRKSRC}/lib/libtinfo.so.${VERSION} ${STAGEDIR}${PREFIX}/lib/
+	(cd ${STAGEDIR}${PREFIX}/lib && \
+	 ln -sf libtinfo.so.${VERSION} libtinfo.so.${VERSION:R} && \
+	 ln -sf libtinfo.so.${VERSION:R} libtinfo.so)
+	printf '%s\n' \
+		'prefix=${PREFIX}' \
+		'libdir=$${prefix}/lib' \
+		'includedir=$${prefix}/include/ncurses' \
+		'' \
+		'Name: tinfo' \
+		'Description: ncurses terminal information library' \
+		'Version: ${VERSION}' \
+		'Libs: -L$${libdir} -ltinfo' \
+		'Cflags: -I$${includedir}' \
+		> ${STAGEDIR}${PREFIX}/lib/pkgconfig/tinfo.pc
+
+install_curses_aliases:
+	cd "${STAGEDIR}${PREFIX}/lib" && \
+		for lib in ncurses form menu panel; do \
+			ln -sf "lib$${lib}.so" "lib$${lib}w.so" || exit 1; \
+			printf '%s\n' \
+				"Name: $${lib}w" \
+				"Description: Wide-character alias for $${lib}" \
+				'Version: ${VERSION}' \
+				"Requires: $${lib}" \
+				> "pkgconfig/$${lib}w.pc" || exit 1; \
+		done
