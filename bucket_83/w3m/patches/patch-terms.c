@@ -1,6 +1,6 @@
---- terms.c.orig	2025-08-20 09:32:27 UTC
+--- terms.c.orig	2026-01-23 06:10:55 UTC
 +++ terms.c
-@@ -29,7 +29,7 @@
+@@ -30,7 +30,7 @@
  #ifdef USE_SYSMOUSE
  static int is_xterm = 0;
  #include <osreldate.h>

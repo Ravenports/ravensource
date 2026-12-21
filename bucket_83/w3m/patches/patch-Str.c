@@ -1,4 +1,4 @@
---- Str.c.orig	2025-08-20 09:32:27 UTC
+--- Str.c.orig	2026-01-23 06:10:55 UTC
 +++ Str.c
 @@ -18,9 +18,7 @@
  #include <gc/gc.h>
