@@ -1,6 +1,6 @@
---- mesonbuild/scripts/depfixer.py.orig	2026-10-25 23:27:56 UTC
+--- mesonbuild/scripts/depfixer.py.orig	2026-12-21 19:24:51 UTC
 +++ mesonbuild/scripts/depfixer.py
-@@ -824,8 +824,7 @@ def fix_rpath(fname: str, rpath_dirs_to_
+@@ -850,8 +850,7 @@ def fix_rpath(fname: str, rpath_dirs_to_
              return
          if system == 'aix':
              fix_aix(fname, rpath_dirs_to_remove, new_rpath, verbose)

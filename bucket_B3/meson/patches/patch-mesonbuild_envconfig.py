@@ -1,6 +1,6 @@
---- mesonbuild/envconfig.py.orig	2026-10-25 23:27:56 UTC
+--- mesonbuild/envconfig.py.orig	2026-12-21 19:33:56 UTC
 +++ mesonbuild/envconfig.py
-@@ -378,7 +378,7 @@ class MachineInfo(HoldableObject):
+@@ -408,7 +408,7 @@ class MachineInfo(HoldableObject):
  
      def is_freebsd(self) -> bool:
          """Machine is FreeBSD?"""
@@ -9,7 +9,7 @@
  
      def is_sunos(self) -> bool:
          """Machine is illumos or Solaris?"""
-@@ -601,6 +601,8 @@ def detect_cpu_family(compilers: Compile
+@@ -653,6 +653,8 @@ def detect_cpu_family(compilers: Compile
          trial = detect_windows_arch(compilers)
      elif mesonlib.is_freebsd() or mesonlib.is_netbsd() or mesonlib.is_openbsd() or mesonlib.is_qnx() or mesonlib.is_aix():
          trial = platform.processor().lower()
@@ -18,7 +18,7 @@
      else:
          trial = platform.machine().lower()
      if trial.startswith('i') and trial.endswith('86'):
-@@ -667,6 +669,8 @@ def detect_cpu(compilers: CompilerDict)
+@@ -719,6 +721,8 @@ def detect_cpu(compilers: CompilerDict)
          trial = detect_windows_arch(compilers)
      elif mesonlib.is_freebsd() or mesonlib.is_netbsd() or mesonlib.is_openbsd() or mesonlib.is_aix():
          trial = platform.processor().lower()

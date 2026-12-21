@@ -1,6 +1,6 @@
---- mesonbuild/compilers/mixins/clike.py.orig	2026-10-25 23:27:56 UTC
+--- mesonbuild/compilers/mixins/clike.py.orig	2026-12-21 19:24:51 UTC
 +++ mesonbuild/compilers/mixins/clike.py
-@@ -83,7 +83,7 @@ class CLikeCompilerArgs(arglist.Compiler
+@@ -81,7 +81,7 @@ class CLikeCompilerArgs(arglist.Compiler
          # This covers all ld.bfd, ld.gold, ld.gold, and xild on Linux, which
          # all act like (or are) gnu ld
          # TODO: this could probably be added to the DynamicLinker instead

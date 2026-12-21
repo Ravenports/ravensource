@@ -1,6 +1,6 @@
---- mesonbuild/modules/pkgconfig.py.orig	2026-10-25 23:27:56 UTC
+--- mesonbuild/modules/pkgconfig.py.orig	2026-12-21 19:24:51 UTC
 +++ mesonbuild/modules/pkgconfig.py
-@@ -780,7 +780,7 @@ class PkgConfigModule(NewExtensionModule
+@@ -807,7 +807,7 @@ class PkgConfigModule(NewExtensionModule
              pkgroot_name = pkgroot.optname
          if pkgroot is None:
              m = state.environment.machines.host

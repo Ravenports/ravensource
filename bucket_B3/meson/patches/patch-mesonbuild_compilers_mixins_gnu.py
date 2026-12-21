@@ -1,7 +1,7 @@
---- mesonbuild/compilers/mixins/gnu.py.orig	2026-10-25 23:27:56 UTC
+--- mesonbuild/compilers/mixins/gnu.py.orig	2026-12-21 19:24:51 UTC
 +++ mesonbuild/compilers/mixins/gnu.py
-@@ -365,7 +365,7 @@ class GnuLikeCompiler(Compiler, metaclas
-                                    'b_ndebug', 'b_staticpic', 'b_pie']}
+@@ -367,7 +367,7 @@ class GnuLikeCompiler(Compiler, metaclas
+             self.base_options.add(OptionKey('b_freestanding'))
          if not (self.info.is_windows() or self.info.is_cygwin() or self.info.is_openbsd()):
              self.base_options.add(OptionKey('b_lundef'))
 -        if not self.info.is_windows() or self.info.is_cygwin():

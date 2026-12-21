@@ -1,6 +1,6 @@
---- mesonbuild/linkers/linkers.py.orig	2026-10-25 23:27:56 UTC
+--- mesonbuild/linkers/linkers.py.orig	2026-12-21 19:24:51 UTC
 +++ mesonbuild/linkers/linkers.py
-@@ -731,7 +731,7 @@ class GnuLikeDynamicLinkerMixin(DynamicL
+@@ -744,7 +744,7 @@ class GnuLikeDynamicLinkerMixin(DynamicL
          return ['-pthread']
  
      def no_undefined_args(self) -> T.List[str]:
@@ -9,7 +9,7 @@
  
      def fatal_warnings(self) -> T.List[str]:
          return self._apply_prefix('--fatal-warnings')
-@@ -1604,7 +1604,13 @@ class SolarisDynamicLinker(PosixDynamicL
+@@ -1677,7 +1677,13 @@ class SolarisDynamicLinker(PosixDynamicL
      def get_link_whole_for(self, args: T.List[str]) -> T.List[str]:
          if not args:
              return args
