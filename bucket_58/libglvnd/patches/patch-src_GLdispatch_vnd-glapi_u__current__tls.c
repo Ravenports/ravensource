@@ -1,4 +1,4 @@
---- src/GLdispatch/vnd-glapi/u_current_tls.c.orig	2023-09-12 14:02:00 UTC
+--- src/GLdispatch/vnd-glapi/u_current_tls.c.orig	2026-12-11 18:17:29 UTC
 +++ src/GLdispatch/vnd-glapi/u_current_tls.c
 @@ -30,7 +30,7 @@
  #include "stub.h"
