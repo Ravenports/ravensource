@@ -1,4 +1,4 @@
---- glib/tests/include.c.orig	2026-11-25 14:25:19 UTC
+--- glib/tests/include.c.orig	2026-12-18 14:56:50 UTC
 +++ glib/tests/include.c
 @@ -1,8 +1,11 @@
  /* Test case for bug 659866 */

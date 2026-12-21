@@ -1,4 +1,4 @@
---- glib/libcharset/localcharset.c.orig	2026-11-25 14:25:19 UTC
+--- glib/libcharset/localcharset.c.orig	2026-12-18 14:56:50 UTC
 +++ glib/libcharset/localcharset.c
 @@ -287,6 +287,12 @@ _g_locale_charset_raw (void)
  

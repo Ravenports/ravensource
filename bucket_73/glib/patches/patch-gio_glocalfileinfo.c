@@ -1,4 +1,4 @@
---- gio/glocalfileinfo.c.orig	2026-11-25 14:25:19 UTC
+--- gio/glocalfileinfo.c.orig	2026-12-18 14:56:50 UTC
 +++ gio/glocalfileinfo.c
 @@ -24,6 +24,10 @@
  

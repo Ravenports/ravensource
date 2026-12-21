@@ -1,4 +1,4 @@
---- gmodule/gmodule-dl.c.orig	2026-11-25 14:25:19 UTC
+--- gmodule/gmodule-dl.c.orig	2026-12-18 14:56:50 UTC
 +++ gmodule/gmodule-dl.c
 @@ -166,6 +166,7 @@ _g_module_open (const gchar *file_name,
  static gpointer

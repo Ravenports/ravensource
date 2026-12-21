@@ -1,4 +1,4 @@
---- gio/gunixmounts.c.orig	2026-11-25 14:25:19 UTC
+--- gio/gunixmounts.c.orig	2026-12-18 14:56:50 UTC
 +++ gio/gunixmounts.c
 @@ -75,6 +75,10 @@ extern char* hasmntopt(const struct mnte
  #define O_BINARY 0

@@ -1,4 +1,4 @@
---- gio/gsocket.c.orig	2026-11-25 14:25:19 UTC
+--- gio/gsocket.c.orig	2026-12-18 14:56:50 UTC
 +++ gio/gsocket.c
 @@ -58,6 +58,10 @@
  #include <sys/uio.h>

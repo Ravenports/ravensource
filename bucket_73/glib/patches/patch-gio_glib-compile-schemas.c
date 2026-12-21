@@ -1,4 +1,4 @@
---- gio/glib-compile-schemas.c.orig	2026-11-25 14:25:19 UTC
+--- gio/glib-compile-schemas.c.orig	2026-12-18 14:56:50 UTC
 +++ gio/glib-compile-schemas.c
 @@ -1232,6 +1232,7 @@ parse_state_start_schema (ParseState  *s
        return;

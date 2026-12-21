@@ -1,4 +1,4 @@
---- glib/gcharset.c.orig	2026-11-25 14:25:19 UTC
+--- glib/gcharset.c.orig	2026-12-18 14:56:50 UTC
 +++ glib/gcharset.c
 @@ -290,6 +290,11 @@ _g_get_ctype_charset (const char **chars
  

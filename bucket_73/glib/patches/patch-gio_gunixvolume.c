@@ -1,4 +1,4 @@
---- gio/gunixvolume.c.orig	2026-11-25 14:25:19 UTC
+--- gio/gunixvolume.c.orig	2026-12-18 14:56:50 UTC
 +++ gio/gunixvolume.c
 @@ -374,9 +374,14 @@ g_unix_volume_eject (GVolume
                       gpointer             user_data)
