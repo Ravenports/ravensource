@@ -1,4 +1,4 @@
---- src/google/protobuf/compiler/command_line_interface.cc.orig	2026-12-09 10:37:53 UTC
+--- src/google/protobuf/compiler/command_line_interface.cc.orig	2026-12-18 09:02:54 UTC
 +++ src/google/protobuf/compiler/command_line_interface.cc
 @@ -45,7 +45,7 @@
  
