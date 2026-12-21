@@ -1,4 +1,4 @@
---- src/libserver/symcache/symcache_impl.cxx.orig	2026-12-05 14:08:21 UTC
+--- src/libserver/symcache/symcache_impl.cxx.orig	2026-12-19 09:29:42 UTC
 +++ src/libserver/symcache/symcache_impl.cxx
 @@ -1348,7 +1348,7 @@ auto symcache::counters() const -> ucl_o
  {

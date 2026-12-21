@@ -1,6 +1,6 @@
---- src/rspamd.c.orig	2026-12-05 14:08:21 UTC
+--- src/rspamd.c.orig	2026-12-19 09:29:42 UTC
 +++ src/rspamd.c
-@@ -486,7 +486,7 @@ systemd_get_socket(struct rspamd_main *r
+@@ -488,7 +488,7 @@ systemd_get_socket(struct rspamd_main *r
  	union {
  		struct sockaddr_storage ss;
  		struct sockaddr sa;

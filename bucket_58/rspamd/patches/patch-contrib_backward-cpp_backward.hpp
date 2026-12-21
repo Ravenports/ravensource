@@ -1,4 +1,4 @@
---- contrib/backward-cpp/backward.hpp.orig	2026-12-05 14:08:21 UTC
+--- contrib/backward-cpp/backward.hpp.orig	2026-12-19 09:29:42 UTC
 +++ contrib/backward-cpp/backward.hpp
 @@ -415,6 +415,7 @@ extern "C" uintptr_t _Unwind_GetIPInfo(_
  #ifdef BACKWARD_ATLEAST_CXX11

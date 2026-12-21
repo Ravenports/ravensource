@@ -1,4 +1,4 @@
---- src/libutil/fpconv_format.c.orig	2026-12-05 14:08:21 UTC
+--- src/libutil/fpconv_format.c.orig	2026-12-19 09:29:42 UTC
 +++ src/libutil/fpconv_format.c
 @@ -6,6 +6,14 @@
  #include "fpconv_format.h"

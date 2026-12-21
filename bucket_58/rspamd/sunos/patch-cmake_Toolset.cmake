@@ -1,4 +1,4 @@
---- cmake/Toolset.cmake.orig	2026-01-08 13:17:41 UTC
+--- cmake/Toolset.cmake.orig	2026-12-19 09:29:42 UTC
 +++ cmake/Toolset.cmake
 @@ -85,9 +85,6 @@ endif ()
  
