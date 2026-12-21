@@ -1,4 +1,4 @@
---- upnp/src/genlib/net/uri/uri.c.orig	2026-12-09 21:15:04 UTC
+--- upnp/src/genlib/net/uri/uri.c.orig	2026-12-12 03:03:51 UTC
 +++ upnp/src/genlib/net/uri/uri.c
 @@ -55,10 +55,12 @@
  #include <string.h>
