@@ -1,4 +1,4 @@
---- Source/Modules/CMakeBuildUtilities.cmake.orig	2026-11-19 13:20:15 UTC
+--- Source/Modules/CMakeBuildUtilities.cmake.orig	2026-12-18 16:44:16 UTC
 +++ Source/Modules/CMakeBuildUtilities.cmake
 @@ -148,11 +148,7 @@ else()
    if(CMAKE_TESTS_CDASH_SERVER)
