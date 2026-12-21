@@ -1,6 +1,6 @@
 Avoid visibility define that masks usage that is apparently beyond XOPEN or C99.
 
---- port/cpl_conv.cpp.orig	2026-08-18 09:14:00 UTC
+--- port/cpl_conv.cpp.orig	2026-12-11 14:39:57 UTC
 +++ port/cpl_conv.cpp
 @@ -34,11 +34,6 @@
  #endif

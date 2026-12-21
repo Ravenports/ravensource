@@ -1,4 +1,4 @@
---- gdal.cmake.orig	2026-08-18 09:14:00 UTC
+--- gdal.cmake.orig	2026-12-11 14:39:57 UTC
 +++ gdal.cmake
 @@ -143,7 +143,7 @@ endif ()
  if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID STREQUAL "GNU")

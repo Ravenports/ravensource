@@ -1,4 +1,4 @@
---- port/cpl_multiproc.cpp.orig	2026-08-18 09:14:00 UTC
+--- port/cpl_multiproc.cpp.orig	2026-12-11 14:39:57 UTC
 +++ port/cpl_multiproc.cpp
 @@ -1365,7 +1365,11 @@ int CPLGetNumCPUs()
      nCPUs = 1;
