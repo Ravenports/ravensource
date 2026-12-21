@@ -1,6 +1,6 @@
---- src/flb_network.c.orig	2026-11-24 16:22:45 UTC
+--- src/flb_network.c.orig	2026-12-14 21:02:08 UTC
 +++ src/flb_network.c
-@@ -2150,7 +2150,7 @@ static int net_address_unix_socket_peer_
+@@ -2151,7 +2151,7 @@ static int net_address_unix_socket_peer_
                                                  int output_buffer_size,
                                                  size_t *output_data_size)
  {
@@ -9,7 +9,7 @@
      unsigned int peer_credentials_size;
      struct ucred peer_credentials;
  #endif
-@@ -2168,7 +2168,7 @@ static int net_address_unix_socket_peer_
+@@ -2169,7 +2169,7 @@ static int net_address_unix_socket_peer_
          return -1;
      }
  

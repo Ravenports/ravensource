@@ -1,17 +1,17 @@
---- plugins/out_plot/plot.c.orig	2026-11-24 16:22:45 UTC
+--- plugins/out_plot/plot.c.orig	2026-12-14 21:02:08 UTC
 +++ plugins/out_plot/plot.c
-@@ -27,6 +27,8 @@
- #include <sys/types.h>
+@@ -28,6 +28,8 @@
  #include <sys/stat.h>
  #include <fcntl.h>
+ #include <string.h>
 +#include <stdarg.h>
 +#include <unistd.h>
  
  struct flb_plot {
      const char *out_file;
-@@ -34,6 +36,33 @@ struct flb_plot {
-     struct flb_output_instance *ins;
- };
+@@ -78,6 +80,33 @@ static void plot_tag_to_file_name(const
+     out[len] = '\0';
+ }
  
 +#if defined(__sun__)
 +static int dprintf(int fd, const char *format, ...) {
