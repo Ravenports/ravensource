@@ -1,7 +1,7 @@
 Avoid name classes with bswap functions
 This fixes build on NetBSD at least.
 
---- common/faac_endian.h.orig	2026-11-26 14:16:31 UTC
+--- common/faac_endian.h.orig	2026-12-17 18:11:02 UTC
 +++ common/faac_endian.h
 @@ -33,24 +33,24 @@ extern "C" {
  #endif
