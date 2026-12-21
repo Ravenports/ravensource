@@ -1,6 +1,6 @@
---- build.zig.orig	2026-10-01 22:02:33 UTC
+--- build.zig.orig	2026-11-02 21:41:32 UTC
 +++ build.zig
-@@ -1001,6 +1001,7 @@ fn addCmakeCfgOptionsToExe(
+@@ -1006,6 +1006,7 @@ fn addCmakeCfgOptionsToExe(
                      else => |e| return e,
                  };
                  mod.linkSystemLibrary("unwind", .{});
@@ -8,7 +8,7 @@
              },
              .driverkit, .ios, .maccatalyst, .macos, .tvos, .visionos, .watchos => {
                  mod.link_libcpp = true;
-@@ -1008,20 +1009,10 @@ fn addCmakeCfgOptionsToExe(
+@@ -1013,20 +1014,10 @@ fn addCmakeCfgOptionsToExe(
              .windows => {
                  if (target.abi != .msvc) mod.link_libcpp = true;
              },

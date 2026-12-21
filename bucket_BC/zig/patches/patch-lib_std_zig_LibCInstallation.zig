@@ -1,4 +1,4 @@
---- lib/std/zig/LibCInstallation.zig.orig	2026-10-01 22:02:33 UTC
+--- lib/std/zig/LibCInstallation.zig.orig	2026-11-02 21:41:32 UTC
 +++ lib/std/zig/LibCInstallation.zig
 @@ -1012,23 +1012,29 @@ pub fn resolveCrtPaths(
  
