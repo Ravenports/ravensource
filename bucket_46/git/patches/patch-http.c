@@ -1,6 +1,6 @@
---- http.c.orig	2026-11-10 04:17:36 UTC
+--- http.c.orig	2026-12-21 14:49:04 UTC
 +++ http.c
-@@ -2491,7 +2491,11 @@ static int http_request_recoverable(cons
+@@ -2593,7 +2593,11 @@ static int http_request_recoverable(cons
  				return HTTP_START_FAILED;
  			}
  			rewind(f);
