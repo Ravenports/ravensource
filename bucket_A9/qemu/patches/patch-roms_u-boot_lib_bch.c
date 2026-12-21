@@ -1,4 +1,4 @@
---- roms/u-boot/lib/bch.c.orig	2026-11-30 18:06:49 UTC
+--- roms/u-boot/lib/bch.c.orig	2026-12-18 03:11:55 UTC
 +++ roms/u-boot/lib/bch.c
 @@ -63,7 +63,7 @@
  #include <linux/bitops.h>

@@ -5,6 +5,7 @@ DEF[UNDERSCORE]=	EXTRACT_INFO(SPHINX_UNDERSCORE)
 
 NAMEBASE=		qemu
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		emulators
 VARIANTS=		std
 SDESC[std]=		Fast CPU emulator and virtualizer for x86 platform
@@ -39,8 +40,6 @@ BUILD_DEPENDS=		cyrus-sasl:dev:std
 			meson:single:python_used
 			nettle3:dev:std
 			python-wheel:single:python_used
-# #			python-Sphinx:single:python_used
-# #			python-sphinx-rtd-theme:single:python_used
 			snappy:dev:std
 			texi2html:primary:std
 			vde2:dev:std
@@ -119,15 +118,8 @@ post-install:
 		${STAGEDIR}${PREFIX}/etc
 	${INSTALL_SCRIPT} ${FILESDIR}/qemu-ifdown.sample \
 		${STAGEDIR}${PREFIX}/etc
+	# don't strip .img files or anything in share/qemu
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/qemu-*
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/share/qemu/palcode-clipper
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/share/qemu/hppa-firmware.img
 
 	# remove whatever is in /var
 	${RM} -r ${STAGEDIR}/var
-
-	# (cd ${WRKSRC} && ${COPYTREE_SHARE} docs ${STAGEDIR}${STD_DOCDIR}/)
-	# remove sphinx leftovers
-	# ${RM} -r ${STAGEDIR}${STD_DOCDIR}/docs/sphinx
-	# remove empty directories
-	# ${RMDIR} ${STAGEDIR}${STD_DOCDIR}/_sources

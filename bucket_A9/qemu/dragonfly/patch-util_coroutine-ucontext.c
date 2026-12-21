@@ -1,4 +1,4 @@
---- util/coroutine-ucontext.c.orig	2026-08-27 12:23:32 UTC
+--- util/coroutine-ucontext.c.orig	2026-12-18 03:11:03 UTC
 +++ util/coroutine-ucontext.c
 @@ -160,7 +160,15 @@ static void coroutine_trampoline(int i0,
      co = &self->base;

@@ -1,4 +1,4 @@
---- net/tap-bsd.c.orig	2026-11-30 18:05:45 UTC
+--- net/tap-bsd.c.orig	2026-12-18 03:11:03 UTC
 +++ net/tap-bsd.c
 @@ -30,9 +30,16 @@
  
