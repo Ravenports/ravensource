@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	2.8.0
 
 NAMEBASE=		keepassxc
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		security
 VARIANTS=		std
 SDESC[std]=		Community fork of the KeePassX password manager
@@ -74,7 +75,7 @@ BR_DEPS[sunos]=		libusb:primary:std
 BR_DEPS[netbsd]=	libusb:primary:std
 
 USES=			cmake pkgconfig qt6 zlib desktop-utils:primary
-			mime-info:primary cpe ncurses readline
+			mime-info:primary cpe readline
 XORG_COMPONENTS=	x11 xi xtst
 CMAKE_ARGS=		-DKEEPASSXC_BUILD_TYPE:STRING=Release
 			-DCMAKE_PREFIX_PATH:PATH={{PREFIX}}/lib/qt6/cmake
