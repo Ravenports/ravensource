@@ -1,4 +1,4 @@
---- src/external/rawspeed/cmake/Modules/CheckZLIB.cmake.orig	2026-07-28 15:14:13 UTC
+--- src/external/rawspeed/cmake/Modules/CheckZLIB.cmake.orig	2026-12-17 18:06:16 UTC
 +++ src/external/rawspeed/cmake/Modules/CheckZLIB.cmake
 @@ -47,7 +47,7 @@ endif()
  CHECK_PROTOTYPE_DEFINITION(zError

@@ -1,4 +1,4 @@
---- src/common/extra_optimizations.h.orig	2026-10-04 11:50:40 UTC
+--- src/common/extra_optimizations.h.orig	2026-12-20 16:38:05 UTC
 +++ src/common/extra_optimizations.h
 @@ -17,19 +17,3 @@
  */

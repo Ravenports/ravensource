@@ -1,4 +1,4 @@
---- src/external/rawspeed/cmake/Modules/cpu-page-size.cpp.orig	2026-07-28 15:14:13 UTC
+--- src/external/rawspeed/cmake/Modules/cpu-page-size.cpp.orig	2026-12-17 18:06:16 UTC
 +++ src/external/rawspeed/cmake/Modules/cpu-page-size.cpp
 @@ -4,7 +4,7 @@
  #include <unistd.h>

@@ -1,4 +1,4 @@
---- src/common/system_signal_handling.c.orig	2026-10-04 11:50:40 UTC
+--- src/common/system_signal_handling.c.orig	2026-12-20 16:38:05 UTC
 +++ src/common/system_signal_handling.c
 @@ -76,7 +76,9 @@ static void _dt_sigsegv_handler(int para
    if((fout = g_file_open_tmp("darktable_bt_XXXXXX.txt", &name_used, NULL)) == -1)

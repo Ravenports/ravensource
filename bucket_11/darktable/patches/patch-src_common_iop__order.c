@@ -1,4 +1,4 @@
---- src/common/iop_order.c.orig	2026-10-04 11:50:40 UTC
+--- src/common/iop_order.c.orig	2026-12-20 16:38:05 UTC
 +++ src/common/iop_order.c
 @@ -34,23 +34,6 @@
  
