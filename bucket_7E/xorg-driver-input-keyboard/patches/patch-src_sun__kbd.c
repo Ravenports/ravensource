@@ -1,4 +1,4 @@
---- src/sun_kbd.c.orig	2024-11-14 20:26:00 UTC
+--- src/sun_kbd.c.orig	2026-12-13 02:43:26 UTC
 +++ src/sun_kbd.c
 @@ -61,7 +61,6 @@
  #include <sys/kbd.h>
