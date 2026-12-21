@@ -1,4 +1,4 @@
---- main.c.orig	2026-04-13 18:22:41 UTC
+--- main.c.orig	2026-09-21 04:17:46 UTC
 +++ main.c
 @@ -1434,6 +1434,12 @@ main_Init(int argc, char **argv)
  		Global_Set_ReadOnly(".MAKE.UID", buf);
