@@ -1,4 +1,4 @@
---- erts/emulator/nifs/common/prim_tty_nif.c.orig	2026-12-09 09:32:12 UTC
+--- erts/emulator/nifs/common/prim_tty_nif.c.orig	2026-12-18 14:51:05 UTC
 +++ erts/emulator/nifs/common/prim_tty_nif.c
 @@ -46,16 +46,8 @@
  #include <locale.h>

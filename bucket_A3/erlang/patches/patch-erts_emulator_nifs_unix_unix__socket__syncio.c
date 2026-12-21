@@ -1,4 +1,4 @@
---- erts/emulator/nifs/unix/unix_socket_syncio.c.orig	2026-12-09 09:32:12 UTC
+--- erts/emulator/nifs/unix/unix_socket_syncio.c.orig	2026-12-18 14:51:05 UTC
 +++ erts/emulator/nifs/unix/unix_socket_syncio.c
 @@ -36,14 +36,17 @@
  

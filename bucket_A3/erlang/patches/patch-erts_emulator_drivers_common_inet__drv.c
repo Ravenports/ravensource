@@ -1,4 +1,4 @@
---- erts/emulator/drivers/common/inet_drv.c.orig	2026-12-09 09:32:12 UTC
+--- erts/emulator/drivers/common/inet_drv.c.orig	2026-12-18 14:51:05 UTC
 +++ erts/emulator/drivers/common/inet_drv.c
 @@ -24,6 +24,10 @@
  #include "config.h"

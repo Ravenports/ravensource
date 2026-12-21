@@ -1,4 +1,4 @@
---- erts/emulator/nifs/common/prim_socket_nif.c.orig	2026-12-09 09:32:12 UTC
+--- erts/emulator/nifs/common/prim_socket_nif.c.orig	2026-12-18 14:51:05 UTC
 +++ erts/emulator/nifs/common/prim_socket_nif.c
 @@ -67,14 +67,17 @@ ERL_NIF_INIT(prim_socket, esock_funcs, o
  
