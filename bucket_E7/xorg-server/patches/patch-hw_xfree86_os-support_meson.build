@@ -1,6 +1,6 @@
---- hw/xfree86/os-support/meson.build.orig	2026-11-10 14:44:45 UTC
+--- hw/xfree86/os-support/meson.build.orig	2026-12-16 17:12:44 UTC
 +++ hw/xfree86/os-support/meson.build
-@@ -91,11 +91,12 @@ elif host_machine.system() == 'sunos'
+@@ -95,11 +95,12 @@ elif host_machine.system() == 'sunos'
          error('Unknown CPU family for Solaris build')
      endif
  
@@ -10,19 +10,11 @@
          'bsd/bsd_VTsw.c',
          'bsd/bsd_bell.c',
          'bsd/bsd_init.c',
-+	'misc/SlowBcopy.c',
++        'misc/SlowBcopy.c',
+         'shared/drm_platform.c',
  	'shared/pm_noop.c'
      ]
- 
-@@ -120,14 +121,14 @@ elif host_machine.system().endswith('bsd
-         srcs_xorg_os_support += 'shared/ioperm_noop.c'
-     elif host_machine.cpu_family() == 'alpha'
-         srcs_xorg_os_support += 'bsd/alpha_video.c'
--        if host_machine.system() == 'freebsd'
-+        if host_machine.system() == 'freebsd' or host_machine.system() == 'midnightbsd'
-             os_dep += cc.find_library('io')
-         elif host_machine.system() == 'netbsd'
-             os_c_args += '-DUSE_ALPHA_PIO'
+@@ -132,7 +133,7 @@ elif host_machine.system().endswith('bsd
          endif
      endif
  

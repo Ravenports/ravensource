@@ -1,6 +1,6 @@
---- hw/xfree86/os-support/xf86_OSlib.h.orig	2026-11-10 14:44:45 UTC
+--- hw/xfree86/os-support/xf86_OSlib.h.orig	2026-12-16 17:12:44 UTC
 +++ hw/xfree86/os-support/xf86_OSlib.h
-@@ -241,7 +241,7 @@ extern _X_HIDDEN char xf86SolarisFbDev[P
+@@ -169,7 +169,7 @@ extern _X_HIDDEN char xf86SolarisFbDev[P
  #ifdef SYSCONS_SUPPORT
  #define COMPAT_SYSCONS
  #if defined(__FreeBSD__) || defined(__FreeBSD_kernel__) || defined(__DragonFly__)

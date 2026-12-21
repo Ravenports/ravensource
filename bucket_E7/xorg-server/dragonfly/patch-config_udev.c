@@ -1,4 +1,4 @@
---- config/udev.c.orig	2026-11-10 14:44:45 UTC
+--- config/udev.c.orig	2026-12-16 17:12:44 UTC
 +++ config/udev.c
 @@ -29,6 +29,7 @@
  

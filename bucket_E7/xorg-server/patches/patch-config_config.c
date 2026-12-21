@@ -1,4 +1,4 @@
---- config/config.c.orig	2026-11-10 14:44:45 UTC
+--- config/config.c.orig	2026-12-16 17:12:44 UTC
 +++ config/config.c
 @@ -55,6 +55,9 @@ config_init(void)
  #elif defined(CONFIG_WSCONS)

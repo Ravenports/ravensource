@@ -1,10 +1,10 @@
---- os/backtrace.c.orig	2026-11-10 14:44:45 UTC
+--- os/backtrace.c.orig	2026-12-16 17:12:44 UTC
 +++ os/backtrace.c
-@@ -29,6 +29,7 @@
- #include "misc.h"
+@@ -30,6 +30,7 @@
+ 
  #include <errno.h>
  #include <string.h>
 +#include <unistd.h>
  
- #ifdef HAVE_LIBUNWIND
- 
+ #ifndef WIN32
+ #include <sys/wait.h>
