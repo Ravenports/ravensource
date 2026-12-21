@@ -1,4 +1,4 @@
---- lib/krb5/os/localaddr.c.orig	2026-11-06 23:01:49 UTC
+--- lib/krb5/os/localaddr.c.orig	2026-12-18 17:14:26 UTC
 +++ lib/krb5/os/localaddr.c
 @@ -176,6 +176,7 @@ printaddr(struct sockaddr *sa)
  }

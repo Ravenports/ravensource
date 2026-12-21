@@ -1,4 +1,4 @@
---- include/gssrpc/rpc.h.orig	2026-11-06 23:01:49 UTC
+--- include/gssrpc/rpc.h.orig	2026-12-18 17:14:26 UTC
 +++ include/gssrpc/rpc.h
 @@ -39,6 +39,7 @@
  #ifndef GSSRPC_RPC_H

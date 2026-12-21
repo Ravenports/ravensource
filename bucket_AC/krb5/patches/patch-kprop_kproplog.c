@@ -1,4 +1,4 @@
---- kprop/kproplog.c.orig	2026-11-06 23:01:49 UTC
+--- kprop/kproplog.c.orig	2026-12-18 17:14:26 UTC
 +++ kprop/kproplog.c
 @@ -415,7 +415,7 @@ map_ulog(const char *filename, int *fd_o
          close(fd);
