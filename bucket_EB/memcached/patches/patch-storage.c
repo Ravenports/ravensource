@@ -1,4 +1,4 @@
---- storage.c.orig	2026-11-24 00:25:25 UTC
+--- storage.c.orig	2026-12-08 19:11:16 UTC
 +++ storage.c
 @@ -311,7 +311,11 @@ int storage_get_item(LIBEVENT_THREAD *t,
          }
