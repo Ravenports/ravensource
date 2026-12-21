@@ -1,4 +1,4 @@
---- include/linux/input.h.orig	2026-09-17 04:22:22 UTC
+--- include/linux/input.h.orig	2026-12-17 00:16:33 UTC
 +++ include/linux/input.h
 @@ -1,5 +1,5 @@
  #ifdef __linux__
