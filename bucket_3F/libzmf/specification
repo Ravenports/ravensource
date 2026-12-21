@@ -1,4 +1,5 @@
-DEF[PORTVERSION]=	0.0.2
+DEF[PORTVERSION]=	0.0.3
+DEF[SOVERSION]=		0.0.3
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		libzmf
@@ -13,12 +14,12 @@ DOWNLOAD_GROUPS=	main
 SITES[main]=		https://dev-www.libreoffice.org/src/libzmf/
 DISTFILE[1]=		libzmf-${PORTVERSION}.tar.xz:main
 
-SPKGS[std]=		single
+SPKGS[std]=		set primary dev tools
 
 OPTIONS_AVAILABLE=	none
 OPTIONS_STANDARD=	none
 
-LICENSE=		MPL:single
+LICENSE=		MPL:primary
 LICENSE_FILE=		MPL:{{WRKSRC}}/COPYING
 LICENSE_SCHEME=		solo
 
@@ -30,10 +31,12 @@ BUILD_DEPENDS=		boost-libraries:dev:std
 BUILDRUN_DEPENDS=	icu:primary:std
 			librevenge:primary:std
 
+EXRUN[tools]=		primary
+
 USES=			png libtool pkgconfig zlib:build mbsdfix
 MUST_CONFIGURE=		gnu
 CONFIGURE_ARGS=		--disable-tests
 			--disable-werror
 			--without-docs
 INSTALL_TARGET=		install-strip
-SOVERSION=		${PORTVERSION}
+SOVERSION=		${SOVERSION}
