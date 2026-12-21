@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	0.9.3
 
 NAMEBASE=		stterm
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		x11
 VARIANTS=		std
 SDESC[std]=		Simple terminal emulator for X which sucks less
@@ -22,9 +23,10 @@ LICENSE=		MIT:primary
 LICENSE_FILE=		MIT:{{WRKSRC}}/LICENSE
 LICENSE_SCHEME=		solo
 
+BUILD_DEPENDS=		ncurses:tools:std
 BUILDRUN_DEPENDS=	xorg-truetype-fonts:single:std
 
-USES=			ncurses fontconfig zlib:build
+USES=			fontconfig zlib:build
 XORG_COMPONENTS=	xext xft xrender
 
 DISTNAME=		st-${PORTVERSION}
