@@ -1,5 +1,5 @@
-DEF[PORTVERSION]=	1.2.6
-DEF[FOLDER]=		rel_1_2_6
+DEF[PORTVERSION]=	1.3.0
+DEF[FOLDER]=		rel_1_3_0
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		cdrdao
@@ -11,7 +11,7 @@ HOMEPAGE=		https://cdrdao.sourceforge.net
 CONTACT=		Michael_Reim[kraileth@elderlinux.org]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		SF/cdrdao/${FOLDER}
+SITES[main]=		https://github.com/cdrdao/cdrdao/releases/download/${FOLDER}/
 DISTFILE[1]=		cdrdao-${PORTVERSION}.tar.bz2:main
 
 SPKGS[std]=		set primary man
@@ -38,7 +38,7 @@ MUST_CONFIGURE=		gnu
 CONFIGURE_ARGS=		--with-gcdmaster=no
 			--with-pcctsbin={{PREFIX}}/bin
 			--with-pcctsinc={{PREFIX}}/include/pccts
-			--with-posix-threads=no
+			--with-posix-threads
 CONFIGURE_ENV=		AO_LIBS=-lao
 			MAD_LIBS=-lmad
 			VORBISFILE_LIBS=-lvorbisfile
