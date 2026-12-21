@@ -1,4 +1,4 @@
---- libsoup/auth/soup-auth-negotiate.c.orig	2026-10-25 17:11:27 UTC
+--- libsoup/auth/soup-auth-negotiate.c.orig	2026-12-13 18:17:02 UTC
 +++ libsoup/auth/soup-auth-negotiate.c
 @@ -13,7 +13,11 @@
  #include <string.h>
