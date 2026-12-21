@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	1.26.11
+DEF[PORTVERSION]=	1.26.12
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		ART
@@ -13,7 +13,7 @@ DOWNLOAD_GROUPS=	main
 SITES[main]=		GITHUB/artpixls:ART:${PORTVERSION}
 DISTFILE[1]=		generated:main
 
-SPKGS[std]=		set primary docs man
+SPKGS[std]=		set primary dev docs man
 
 OPTIONS_AVAILABLE=	none
 OPTIONS_STANDARD=	none
@@ -52,3 +52,5 @@ post-install:
 	${RMDIR} ${STAGEDIR}${PREFIX}/share/ART/ctlscripts
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/ART
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/ART-cli
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/ART-dialogs
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libART.so

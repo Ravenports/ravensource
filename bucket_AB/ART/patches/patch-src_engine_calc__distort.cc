@@ -1,4 +1,4 @@
---- src/engine/calc_distort.cc.orig	2026-11-10 09:54:54 UTC
+--- src/engine/calc_distort.cc.orig	2026-12-12 08:23:50 UTC
 +++ src/engine/calc_distort.cc
 @@ -63,7 +63,7 @@ int calcDistortion(unsigned char *img1,
      fl = KLTCreateFeatureList(N_FEATURES * nfactor);

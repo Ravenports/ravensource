@@ -1,4 +1,4 @@
---- src/gui/thresholdselector.cc.orig	2026-11-10 09:54:54 UTC
+--- src/gui/thresholdselector.cc.orig	2026-12-12 08:23:50 UTC
 +++ src/gui/thresholdselector.cc
 @@ -1040,8 +1040,8 @@ double ThresholdSelector::shapePositionV
          (cursorId == TS_BOTTOMLEFT || cursorId == TS_BOTTOMRIGHT)

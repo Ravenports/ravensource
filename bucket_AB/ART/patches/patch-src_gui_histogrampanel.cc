@@ -1,4 +1,4 @@
---- src/gui/histogrampanel.cc.orig	2026-11-10 09:54:54 UTC
+--- src/gui/histogrampanel.cc.orig	2026-12-12 08:23:50 UTC
 +++ src/gui/histogrampanel.cc
 @@ -1420,7 +1420,7 @@ void HistogramArea::updateNonRaw(Cairo::
  

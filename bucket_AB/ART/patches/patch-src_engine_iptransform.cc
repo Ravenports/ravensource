@@ -1,4 +1,4 @@
---- src/engine/iptransform.cc.orig	2026-11-10 09:54:54 UTC
+--- src/engine/iptransform.cc.orig	2026-12-12 08:23:50 UTC
 +++ src/engine/iptransform.cc
 @@ -720,7 +720,7 @@ void calcVignettingParams(int oW, int oH
      maxRadius = sqrt((double)(oW * oW + oH * oH)) / 2.;

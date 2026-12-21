@@ -1,4 +1,4 @@
---- src/gui/thresholdadjuster.cc.orig	2026-11-10 09:54:54 UTC
+--- src/gui/thresholdadjuster.cc.orig	2026-12-12 08:23:50 UTC
 +++ src/gui/thresholdadjuster.cc
 @@ -208,7 +208,7 @@ double ThresholdAdjuster::shapeValue(dou
  {

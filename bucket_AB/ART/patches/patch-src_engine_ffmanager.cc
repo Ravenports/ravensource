@@ -1,6 +1,6 @@
---- src/engine/ffmanager.cc.orig	2026-11-10 09:54:54 UTC
+--- src/engine/ffmanager.cc.orig	2026-12-12 08:23:50 UTC
 +++ src/engine/ffmanager.cc
-@@ -104,10 +104,10 @@ double ffInfo::distance(const std::strin
+@@ -105,10 +105,10 @@ double ffInfo::distance(const std::strin
      }
  
      double dAperture = 2 * (log(this->aperture) - log(aperture)) /

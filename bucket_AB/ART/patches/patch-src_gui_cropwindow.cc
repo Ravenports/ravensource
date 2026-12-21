@@ -1,4 +1,4 @@
---- src/gui/cropwindow.cc.orig	2026-11-10 09:54:54 UTC
+--- src/gui/cropwindow.cc.orig	2026-12-12 08:23:50 UTC
 +++ src/gui/cropwindow.cc
 @@ -2469,10 +2469,10 @@ void CropWindow::zoomIn(bool toCursor, i
                  int y1 =

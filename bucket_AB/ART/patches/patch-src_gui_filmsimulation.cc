@@ -1,6 +1,6 @@
---- src/gui/filmsimulation.cc.orig	2026-11-10 09:54:54 UTC
+--- src/gui/filmsimulation.cc.orig	2026-12-12 08:23:50 UTC
 +++ src/gui/filmsimulation.cc
-@@ -23,6 +23,7 @@
+@@ -24,6 +24,7 @@
  #include <map>
  #include <set>
  #include <vector>
