@@ -1,4 +1,4 @@
---- Source/ThirdParty/aes-gladman/brg_endian.h.orig	2026-10-11 21:31:25 UTC
+--- Source/ThirdParty/aes-gladman/brg_endian.h.orig	2026-12-21 18:53:53 UTC
 +++ Source/ThirdParty/aes-gladman/brg_endian.h
 @@ -33,7 +33,7 @@ Issue Date: 10/09/2018
  /* Include files where endian defines and byteswap functions may reside */
