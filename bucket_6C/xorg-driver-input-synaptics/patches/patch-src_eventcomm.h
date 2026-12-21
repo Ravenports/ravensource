@@ -1,4 +1,4 @@
---- src/eventcomm.h.orig	2025-01-05 18:49:45 UTC
+--- src/eventcomm.h.orig	2026-12-13 03:05:26 UTC
 +++ src/eventcomm.h
 @@ -30,7 +30,15 @@
  #include <xorg-server.h>
