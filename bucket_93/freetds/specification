@@ -5,6 +5,7 @@ DEF[TDS_VER]=		7.4
 
 NAMEBASE=		freetds
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		databases
 VARIANTS=		std
 SDESC[std]=		Sybase/Microsoft TDS protocol library
@@ -39,7 +40,7 @@ BUILDRUN_DEPENDS=	libgcrypt:primary:std
 EXRUN[tools]=		primary
 
 USES=			cpe cmake gettext:build gmake iconv
-			pkgconfig readline ssl:openssl30
+			pkgconfig ncurses readline ssl:openssl30
 CMAKE_ARGS=		-DENABLE_MSDBLIB:BOOL=ON
 			-DENABLE_ODBC_WIDE:BOOL=ON
 			-DENABLE_ODBC_MARS:BOOL=ON
