@@ -1,4 +1,4 @@
---- hw/ppc/mac_newworld.c.orig	2026-08-27 12:23:32 UTC
+--- hw/ppc/mac_newworld.c.orig	2026-12-18 03:11:03 UTC
 +++ hw/ppc/mac_newworld.c
 @@ -76,6 +76,11 @@
  #include "hw/core/sysbus.h"

@@ -10,7 +10,7 @@ DEF[ERL_RELEASE]=	${MAJOR_RELEASE}.2
 DEF[DOC_RELEASE]=	${MAJOR_RELEASE}.2
 DEF[POINT_RELEASE]=	.0
 DEF[PORTVERSION]=	${ERL_RELEASE}${POINT_RELEASE:S/.0//}
-DEF[REVISION]=		1
+DEF[REVISION]=		2
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		erlang
@@ -68,7 +68,8 @@ SUB_LIST=		TOOLS_VSN={{TOOLS_VSN}}
 			GRP={{GROUPS}}
 RC_SUBR=		epmd:primary
 
-USES=			cpe gmake ncurses perl:build ssl zlib
+USES=			cpe gmake perl:build ssl zlib
+			ncurses:tinfo
 			smf:primary
 XORG_COMPONENTS=	x11
 SMF_NAME=		epmd

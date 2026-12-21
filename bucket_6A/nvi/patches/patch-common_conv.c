@@ -1,4 +1,4 @@
---- common/conv.c.orig	2025-07-04 16:57:38 UTC
+--- common/conv.c.orig	2007-11-18 16:41:42 UTC
 +++ common/conv.c
 @@ -61,29 +61,6 @@ raw2int(SCR *sp, const char * str, ssize
  }

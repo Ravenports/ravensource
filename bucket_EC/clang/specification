@@ -2,7 +2,7 @@ DEF[NAMEBASE]=		clang
 DEF[LLVMBASE]=		llvm
 DEF[LLDBASE]=		lld
 DEF[LLVM_VERSION]=	EXTRACT_INFO(LLVM23_VERSION)
-DEF[PORTREVISION]=	0
+DEF[PORTREVISION]=	1
 DEF[MAJORMIN]=		${LLVM_VERSION:R}
 DEF[MAJOR]=		${LLVM_VERSION:R:R}
 DEF[GCC_VERSION]=	EXTRACT_INFO(GCCBASE_VERSION)
@@ -49,7 +49,7 @@ EXRUN[extra]=		dynlibs
 EXRUN[compiler]=	dynlibs
 EXRUN[dynlibs]=		${LLVMBASE}:primary:std
 
-USES=			cmake ninja ncurses zlib execinfo
+USES=			cmake ninja zlib execinfo
 			cpe shebangfix python:build
 			c++:compiler,extra
 GNOME_COMPONENTS=	libxml2
@@ -73,6 +73,7 @@ SHEBANG_FILES=		utils/hmaptool/hmaptool
 			tools/extra/clang-tidy/tool/run-clang-tidy.py
 CFLAGS=			-O2 -pipe -DNDEBUG
 CXXFLAGS=		-O2 -pipe -DNDEBUG
+LDFLAGS=		-lpthread
 CMAKE_ARGS=		-DLLVM_BUILD_LLVM_DYLIB=ON
 			-DLLVM_LINK_LLVM_DYLIB=ON
 			-DLLVM_PARALLEL_LINK_JOBS=1

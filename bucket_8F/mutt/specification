@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	2.4.3
 
 NAMEBASE=		mutt
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		mail
 VARIANTS=		std
 SDESC[std]=		Powerful terminal mail client
@@ -72,6 +73,9 @@ CONFIGURE_ARGS=		--disable-debug
 			--without-included-gettext
 			--without-qdbm
 INFO=			info:mutt
+
+# Don't pick up tgetent in libtinfo, force it to use libncurses symbol
+CONFIGURE_ENV=		ac_cv_lib_tinfo_tgetent=no
 
 # CVE addressed 18 DEC 2012
 # https://gitlab.com/muttmua/mutt/-/commit/fe72fc46d53fcb45b33fefe958cb61a9b0914a1b

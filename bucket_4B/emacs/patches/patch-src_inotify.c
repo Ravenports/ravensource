@@ -1,4 +1,4 @@
---- src/inotify.c.orig	2025-01-04 11:05:30 UTC
+--- src/inotify.c.orig	2026-07-07 12:37:38 UTC
 +++ src/inotify.c
 @@ -30,6 +30,9 @@ along with GNU Emacs.  If not, see <http
  

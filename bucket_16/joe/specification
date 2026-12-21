@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	4.8
 
 NAMEBASE=		joe
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		editors
 VARIANTS=		std
 SDESC[std]=		Joe's Own Editor
@@ -25,10 +26,11 @@ LICENSE_SCHEME=		solo
 
 FPC_EQUIVALENT=		editors/joe
 
-USES=			gmake iconv desktop-utils:primary ncurses
+USES=			gmake iconv ncurses desktop-utils:primary
 MUST_CONFIGURE=		gnu
 CONFIGURE_ARGS=		--disable-termcap
 BUILD_TARGET=		joe
+CFLAGS=			-I{{NCURSESINC}}
 INSTALL_REQ_TOOLCHAIN=	yes
 
 post-extract:

@@ -9,30 +9,9 @@
  else
  	LRscript='s/^\(.*\)/-L\1 /'
  fi
-@@ -23510,7 +23510,7 @@ fi
- 	CPPFLAGS="$CURSCPPFLAGS $CPPFLAGS"
- 
- 	if test "$vi_cv_widechar" = "yes"; then
--	    for vi_cv_curses in ncurses ncursesw curses; do
-+	    for vi_cv_curses in "ncurses -ltinfo" curses; do
- 		as_ac_Lib=`echo "ac_cv_lib_$vi_cv_curses''_waddnwstr" | $as_tr_sh`
- { echo "$as_me:$LINENO: checking for waddnwstr in -l$vi_cv_curses" >&5
- echo $ECHO_N "checking for waddnwstr in -l$vi_cv_curses... $ECHO_C" >&6; }
-@@ -23581,7 +23581,7 @@ fi
- 		vi_cv_curses=unknown
- 	    done
- 	else
--	    for vi_cv_curses in ncurses ncursesw curses; do
-+	    for vi_cv_curses in "ncurses -ltinfo" curses; do
- 		as_ac_Lib=`echo "ac_cv_lib_$vi_cv_curses''_initscr" | $as_tr_sh`
- { echo "$as_me:$LINENO: checking for initscr in -l$vi_cv_curses" >&5
- echo $ECHO_N "checking for initscr in -l$vi_cv_curses... $ECHO_C" >&6; }
-@@ -23655,9 +23655,9 @@ fi
- 
- 	if test "$vi_cv_curses" != "unknown"; then
+@@ -23657,7 +23657,7 @@ fi
  	    CURSHEADER=curses.h
--	    if test "$vi_cv_curses" = "ncurses"; then
-+	    if test "$vi_cv_curses" = "ncurses -ltinfo"; then
+ 	    if test "$vi_cv_curses" = "ncurses"; then
  
 -for ac_header in ncurses.h
 +for ac_header in ncurses.h ncurses/ncurses.h

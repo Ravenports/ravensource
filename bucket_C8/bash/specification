@@ -7,6 +7,7 @@ DEF[STANDARD_PATH]=	/sbin:/bin:/usr/sbin:/usr/bin
 
 NAMEBASE=		bash
 VERSION=		${VERSION}
+REVISION=		1
 KEYWORDS=		shells
 VARIANTS=		std static
 SDESC[std]=		GNU Bourne Again SHell
@@ -90,7 +91,7 @@ CPPFLAGS=		-DDEFAULT_PATH_VALUE='\"{{STANDARD_PATH}}:{{LOCALBASE}}/sbin:{{LOCALB
 [NLS].CONFIGURE_ENABLE_BOTH=		nls
 [NLS].CONFIGURE_ARGS_ON=		--with-libiconv-prefix={{ICONV_PREFIX}}
 
-[STATIC].BUILDRUN_DEPENDS_OFF=		ncurses:primary:std
+[STATIC].BUILDRUN_DEPENDS_OFF=		ncurses:tinfo:std
 [STATIC].RUN_DEPENDS_OFF=		ncurses:terminfo:std
 [STATIC].USES_OFF=			makeinfo
 [STATIC].INFO_OFF=			info:bash
