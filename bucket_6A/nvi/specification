@@ -1,4 +1,5 @@
 DEF[PORTVERSION]=	1.81.6
+DEF[TAG]=		${PORTVERSION}p1
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		nvi
@@ -12,8 +13,9 @@ CONTACT=		nobody
 
 DOWNLOAD_GROUPS=	main
 # SITES[main]=		ftp://ftp.stack.nl/pub/users/johans/nvi/
-SITES[main]=		http://ravenports.elderlinux.org/distcache/
-DISTFILE[1]=		nvi-${PORTVERSION}.tar.bz2:main
+# SITES[main]=		http://ravenports.elderlinux.org/distcache/
+SITES[main]=		GITHUB/jrmarino:nvi-sqlite:${TAG}
+DISTFILE[1]=		generated:main
 
 SPKGS[std]=		set primary dev man
 
@@ -28,6 +30,7 @@ OPT_ON[linux]=		BYTECHAR
 BUILD_DEPENDS=		db4:dev:std
 
 USES=			libtool ncurses:build pkgconfig
+DISTNAME=		nvi-sqlite-${TAG}/nvi-src
 MUST_CONFIGURE=		gnu
 CONFIGURE_OUTSOURCE=	yes
 CONFIGURE_WRKSRC=	{{WRKSRC}}/build_unix
