@@ -54,6 +54,16 @@ RUN_DEPENDS=		xorg-xkeyboard-config:primary:std
 BUILDRUN_DEPENDS=	xorg-xkbcomp:primary:std
 			libdrm:primary:std
 
+B_DEPS[freebsd]=	libepoll-shim:dev:std
+B_DEPS[netbsd]=		libepoll-shim:dev:std
+B_DEPS[midnightbsd]=	libepoll-shim:dev:std
+B_DEPS[dragonfly]=	libepoll-shim:dev:std
+
+BR_DEPS[freebsd]=	libepoll-shim:primary:std
+BR_DEPS[netbsd]=	libepoll-shim:primary:std
+BR_DEPS[midnightbsd]=	libepoll-shim:primary:std
+BR_DEPS[dragonfly]=	libepoll-shim:primary:std
+
 EXRUN[dev]=		xorg-pixman:dev:std
 			xorg-pciaccess:dev:std
 
@@ -99,11 +109,9 @@ VAR_OPSYS[sunos]=	CFLAGS=-D__EXTENSIONS__
 					mesa:dev:std
 					libepoxy:dev:std
 					xorg-xcvt:dev:std
-					libepoll-shim:dev:std
 [XORG].BUILDRUN_DEPENDS_ON=		libepoxy:primary:std
 					mesa:drivers:std
 					xorg-xcvt:primary:std
-					libepoll-shim:primary:std
 
 [XEPHYR].BUILD_DEPENDS_ON=		mesa:drivers:std
 					mesa:dev:std
