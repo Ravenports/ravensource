@@ -1,5 +1,14 @@
 --- meson.build.orig	2026-12-16 17:12:44 UTC
 +++ meson.build
+@@ -473,7 +473,7 @@ else
+     build_dri2 = get_option('dri2') == 'true'
+ endif
+ 
+-if host_machine.system() in ['freebsd', 'openbsd']
++if host_machine.system() in ['freebsd', 'openbsd', 'dragonfly']
+    epoll_dep = dependency('epoll-shim')
+ else
+    epoll_dep = []
 @@ -786,9 +786,6 @@ libxserver += libxserver_dri3
  
  subdir('hw')
