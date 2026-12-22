@@ -1,4 +1,4 @@
---- shell/source/unix/exec/shellexec.cxx.orig	2026-11-09 22:45:30 UTC
+--- shell/source/unix/exec/shellexec.cxx.orig	2026-12-16 22:00:48 UTC
 +++ shell/source/unix/exec/shellexec.cxx
 @@ -190,7 +190,7 @@ void SAL_CALL ShellExec::execute( const
          aBuffer.append(" --");

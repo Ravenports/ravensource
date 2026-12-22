@@ -1,4 +1,4 @@
---- vcl/source/app/svapp.cxx.orig	2026-11-09 22:45:30 UTC
+--- vcl/source/app/svapp.cxx.orig	2026-12-16 22:00:48 UTC
 +++ vcl/source/app/svapp.cxx
 @@ -1253,7 +1253,7 @@ OUString Application::GetHWOSConfInfo(co
  #endif

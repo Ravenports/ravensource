@@ -1,4 +1,4 @@
---- external/skia/UnpackedTarball_skia.mk.orig	2026-11-09 22:45:30 UTC
+--- external/skia/UnpackedTarball_skia.mk.orig	2026-12-16 22:00:48 UTC
 +++ external/skia/UnpackedTarball_skia.mk
 @@ -22,7 +22,6 @@ skia_patches := \
      windows-do-not-modify-logfont.patch.0 \

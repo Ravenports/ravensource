@@ -1,4 +1,4 @@
---- solenv/gbuild/platform/unxgcc.mk.orig	2026-11-09 22:45:30 UTC
+--- solenv/gbuild/platform/unxgcc.mk.orig	2026-12-16 22:00:48 UTC
 +++ solenv/gbuild/platform/unxgcc.mk
 @@ -55,8 +55,7 @@ endif
  gb_CXXFLAGS := \

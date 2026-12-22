@@ -1,4 +1,4 @@
---- unoxml/source/dom/entity.hxx.orig	2026-11-09 22:45:30 UTC
+--- unoxml/source/dom/entity.hxx.orig	2026-12-16 22:00:48 UTC
 +++ unoxml/source/dom/entity.hxx
 @@ -19,6 +19,7 @@
  

@@ -1,4 +1,4 @@
---- sal/osl/unx/process.cxx.orig	2026-11-09 22:45:30 UTC
+--- sal/osl/unx/process.cxx.orig	2026-12-16 22:00:48 UTC
 +++ sal/osl/unx/process.cxx
 @@ -43,6 +43,7 @@
  

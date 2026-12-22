@@ -1,4 +1,4 @@
---- vcl/unx/generic/app/geninst.cxx.orig	2026-11-09 22:45:30 UTC
+--- vcl/unx/generic/app/geninst.cxx.orig	2026-12-16 22:00:48 UTC
 +++ vcl/unx/generic/app/geninst.cxx
 @@ -22,7 +22,7 @@
  #if defined(LINUX)

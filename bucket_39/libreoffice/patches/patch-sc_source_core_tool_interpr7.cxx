@@ -1,4 +1,4 @@
---- sc/source/core/tool/interpr7.cxx.orig	2026-11-09 22:45:30 UTC
+--- sc/source/core/tool/interpr7.cxx.orig	2026-12-16 22:00:48 UTC
 +++ sc/source/core/tool/interpr7.cxx
 @@ -19,6 +19,7 @@
  #include <tools/urlobj.hxx>

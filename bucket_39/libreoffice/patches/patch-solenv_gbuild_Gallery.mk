@@ -1,6 +1,6 @@
 Seems to be needed by NetBSD shell to get past the fact no files are generated.
 
---- solenv/gbuild/Gallery.mk.orig	2026-11-09 22:45:30 UTC
+--- solenv/gbuild/Gallery.mk.orig	2026-12-16 22:00:48 UTC
 +++ solenv/gbuild/Gallery.mk
 @@ -27,7 +27,7 @@ $(call gb_Helper_abbreviate_dirs,\
  			--filenames $(call gb_Helper_make_url,$$RESPONSEFILE) \

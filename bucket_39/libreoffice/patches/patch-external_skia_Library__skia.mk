@@ -1,4 +1,4 @@
---- external/skia/Library_skia.mk.orig	2026-11-09 22:45:30 UTC
+--- external/skia/Library_skia.mk.orig	2026-12-16 22:00:48 UTC
 +++ external/skia/Library_skia.mk
 @@ -118,6 +118,14 @@ $(eval $(call gb_Library_add_libs,skia,\
  ))

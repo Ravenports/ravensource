@@ -1,4 +1,4 @@
---- cui/source/options/optjava.cxx.orig	2026-11-09 22:45:30 UTC
+--- cui/source/options/optjava.cxx.orig	2026-12-16 22:00:48 UTC
 +++ cui/source/options/optjava.cxx
 @@ -986,6 +986,7 @@ void SvxJavaClassPathDlg::SetClassPath(
      if ( m_sOldPath.isEmpty() )

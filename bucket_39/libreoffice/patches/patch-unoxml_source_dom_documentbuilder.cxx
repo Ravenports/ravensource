@@ -1,4 +1,4 @@
---- unoxml/source/dom/documentbuilder.cxx.orig	2026-11-09 22:45:30 UTC
+--- unoxml/source/dom/documentbuilder.cxx.orig	2026-12-16 22:00:48 UTC
 +++ unoxml/source/dom/documentbuilder.cxx
 @@ -21,6 +21,7 @@
  
