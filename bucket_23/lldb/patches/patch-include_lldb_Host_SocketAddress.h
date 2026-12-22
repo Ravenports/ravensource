@@ -1,4 +1,4 @@
---- include/lldb/Host/SocketAddress.h.orig	2026-11-30 20:42:02 UTC
+--- include/lldb/Host/SocketAddress.h.orig	2026-12-15 06:55:44 UTC
 +++ include/lldb/Host/SocketAddress.h
 @@ -22,7 +22,7 @@ typedef ADDRESS_FAMILY sa_family_t;
  #include <sys/socket.h>

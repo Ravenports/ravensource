@@ -1,4 +1,4 @@
---- lib/Driver/ToolChains/FreeBSD.cpp.orig	2026-11-30 20:42:02 UTC
+--- lib/Driver/ToolChains/FreeBSD.cpp.orig	2026-12-15 06:55:44 UTC
 +++ lib/Driver/ToolChains/FreeBSD.cpp
 @@ -280,6 +280,16 @@ void freebsd::Linker::ConstructJob(Compi
    addLinkerCompressDebugSectionsOption(ToolChain, Args, CmdArgs);

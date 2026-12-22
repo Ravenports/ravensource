@@ -1,4 +1,4 @@
---- source/Plugins/Process/NetBSD/NativeProcessNetBSD.cpp.orig	2026-11-30 20:42:02 UTC
+--- source/Plugins/Process/NetBSD/NativeProcessNetBSD.cpp.orig	2026-12-15 06:55:44 UTC
 +++ source/Plugins/Process/NetBSD/NativeProcessNetBSD.cpp
 @@ -299,9 +299,9 @@ void NativeProcessNetBSD::MonitorSIGTRAP
        LLDB_LOG(log, "monitoring new thread, pid = {0}, LWP = {1}", pid,

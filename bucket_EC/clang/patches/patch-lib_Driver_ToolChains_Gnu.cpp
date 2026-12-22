@@ -1,4 +1,4 @@
---- lib/Driver/ToolChains/Gnu.cpp.orig	2026-11-30 20:42:02 UTC
+--- lib/Driver/ToolChains/Gnu.cpp.orig	2026-12-15 06:55:44 UTC
 +++ lib/Driver/ToolChains/Gnu.cpp
 @@ -356,6 +356,11 @@ void tools::gnutools::Linker::ConstructJ
    } else if (IsStatic) {

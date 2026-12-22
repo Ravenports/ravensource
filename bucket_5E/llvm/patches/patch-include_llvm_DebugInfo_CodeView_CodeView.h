@@ -1,4 +1,4 @@
---- include/llvm/DebugInfo/CodeView/CodeView.h.orig	2026-11-30 20:42:02 UTC
+--- include/llvm/DebugInfo/CodeView/CodeView.h.orig	2026-12-15 06:55:44 UTC
 +++ include/llvm/DebugInfo/CodeView/CodeView.h
 @@ -16,6 +16,25 @@
  #include "llvm/Support/Compiler.h"

@@ -1,4 +1,4 @@
---- lib/fuzzer/FuzzerSHA1.cpp.orig	2026-11-30 20:42:02 UTC
+--- lib/fuzzer/FuzzerSHA1.cpp.orig	2026-12-15 06:55:44 UTC
 +++ lib/fuzzer/FuzzerSHA1.cpp
 @@ -40,7 +40,11 @@ namespace {  // Added for LibFuzzer
  # define SHA_BIG_ENDIAN

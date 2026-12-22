@@ -1,4 +1,4 @@
---- include/lldb/Host/HostInfo.h.orig	2026-11-30 20:42:02 UTC
+--- include/lldb/Host/HostInfo.h.orig	2026-12-15 06:55:44 UTC
 +++ include/lldb/Host/HostInfo.h
 @@ -46,6 +46,9 @@
  #elif defined(__FreeBSD__) || defined(__FreeBSD_kernel__)

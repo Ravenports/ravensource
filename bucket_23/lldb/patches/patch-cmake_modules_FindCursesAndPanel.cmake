@@ -1,4 +1,4 @@
---- cmake/modules/FindCursesAndPanel.cmake.orig	2026-11-30 20:42:02 UTC
+--- cmake/modules/FindCursesAndPanel.cmake.orig	2026-12-15 06:55:44 UTC
 +++ cmake/modules/FindCursesAndPanel.cmake
 @@ -7,12 +7,7 @@
  include(CMakePushCheckState)

@@ -1,4 +1,4 @@
---- source/Host/posix/PipePosix.cpp.orig	2026-11-30 20:42:02 UTC
+--- source/Host/posix/PipePosix.cpp.orig	2026-12-15 06:55:44 UTC
 +++ source/Host/posix/PipePosix.cpp
 @@ -34,6 +34,7 @@ enum PIPES { READ, WRITE }; // Constants
  // pipe2 is supported by a limited set of platforms

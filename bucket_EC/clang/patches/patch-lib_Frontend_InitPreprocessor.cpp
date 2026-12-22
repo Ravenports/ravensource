@@ -1,4 +1,4 @@
---- lib/Frontend/InitPreprocessor.cpp.orig	2026-11-30 20:42:02 UTC
+--- lib/Frontend/InitPreprocessor.cpp.orig	2026-12-15 06:55:44 UTC
 +++ lib/Frontend/InitPreprocessor.cpp
 @@ -877,7 +877,8 @@ static void InitializePredefinedMacros(c
      Builder.defineMacro("__GNUC__", Twine(GNUCMajor));

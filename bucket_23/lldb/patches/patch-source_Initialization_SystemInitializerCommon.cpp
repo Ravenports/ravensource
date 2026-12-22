@@ -1,4 +1,4 @@
---- source/Initialization/SystemInitializerCommon.cpp.orig	2026-11-30 20:42:02 UTC
+--- source/Initialization/SystemInitializerCommon.cpp.orig	2026-12-15 06:55:44 UTC
 +++ source/Initialization/SystemInitializerCommon.cpp
 @@ -19,6 +19,7 @@
  #include "lldb/Version/Version.h"

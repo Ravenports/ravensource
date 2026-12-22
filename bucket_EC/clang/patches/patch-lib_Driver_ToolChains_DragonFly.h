@@ -1,4 +1,4 @@
---- lib/Driver/ToolChains/DragonFly.h.orig	2026-11-30 20:42:02 UTC
+--- lib/Driver/ToolChains/DragonFly.h.orig	2026-12-15 06:55:44 UTC
 +++ lib/Driver/ToolChains/DragonFly.h
 @@ -53,6 +53,7 @@ class LLVM_LIBRARY_VISIBILITY DragonFly
  public:
