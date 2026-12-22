@@ -1,6 +1,6 @@
 - Define CLOCK_MONOTONIC_RAW if missing
 
---- src/amd/vulkan/radv_device.c.orig	2026-12-09 14:19:27 UTC
+--- src/amd/vulkan/radv_device.c.orig	2026-12-21 22:04:18 UTC
 +++ src/amd/vulkan/radv_device.c
 @@ -396,6 +396,14 @@ radv_parse_force_vrs_config_file(const c
  

@@ -1,4 +1,4 @@
---- src/amd/common/nir/ac_nir_lower_image_tex.c.orig	2026-12-09 14:19:27 UTC
+--- src/amd/common/nir/ac_nir_lower_image_tex.c.orig	2026-12-21 22:04:18 UTC
 +++ src/amd/common/nir/ac_nir_lower_image_tex.c
 @@ -99,7 +99,7 @@ replace_with_formatted_load_buffer_amd(n
                                           .dest_type = dest_type);

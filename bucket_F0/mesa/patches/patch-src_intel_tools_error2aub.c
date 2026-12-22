@@ -1,4 +1,4 @@
---- src/intel/tools/error2aub.c.orig	2026-12-09 14:19:27 UTC
+--- src/intel/tools/error2aub.c.orig	2026-12-21 22:04:18 UTC
 +++ src/intel/tools/error2aub.c
 @@ -22,6 +22,9 @@
   *

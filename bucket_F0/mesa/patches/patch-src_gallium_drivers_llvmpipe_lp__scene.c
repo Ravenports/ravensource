@@ -1,4 +1,4 @@
---- src/gallium/drivers/llvmpipe/lp_scene.c.orig	2026-12-09 14:19:27 UTC
+--- src/gallium/drivers/llvmpipe/lp_scene.c.orig	2026-12-21 22:04:18 UTC
 +++ src/gallium/drivers/llvmpipe/lp_scene.c
 @@ -25,6 +25,10 @@
   *

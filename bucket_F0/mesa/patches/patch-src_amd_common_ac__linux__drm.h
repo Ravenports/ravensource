@@ -1,4 +1,4 @@
---- src/amd/common/ac_linux_drm.h.orig	2026-12-09 14:19:27 UTC
+--- src/amd/common/ac_linux_drm.h.orig	2026-12-21 22:04:18 UTC
 +++ src/amd/common/ac_linux_drm.h
 @@ -9,6 +9,10 @@
  #include <stdbool.h>

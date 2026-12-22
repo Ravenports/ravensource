@@ -1,6 +1,6 @@
 # Elf_ doesn't exist, use Elf32_ or Elf64_
 #
---- src/util/build_id.c.orig	2026-12-09 14:19:27 UTC
+--- src/util/build_id.c.orig	2026-12-21 22:04:18 UTC
 +++ src/util/build_id.c
 @@ -44,7 +44,11 @@ struct build_id_note {
  #endif

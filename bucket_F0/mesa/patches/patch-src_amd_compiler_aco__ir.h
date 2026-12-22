@@ -1,4 +1,4 @@
---- src/amd/compiler/aco_ir.h.orig	2026-12-09 14:19:27 UTC
+--- src/amd/compiler/aco_ir.h.orig	2026-12-21 22:04:18 UTC
 +++ src/amd/compiler/aco_ir.h
 @@ -26,6 +26,10 @@
  #include <memory>

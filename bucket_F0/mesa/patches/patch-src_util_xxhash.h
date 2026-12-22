@@ -1,4 +1,4 @@
---- src/util/xxhash.h.orig	2026-12-09 14:19:27 UTC
+--- src/util/xxhash.h.orig	2026-12-21 22:04:18 UTC
 +++ src/util/xxhash.h
 @@ -1704,7 +1704,7 @@ struct XXH64_state_s {
  

@@ -1,4 +1,4 @@
---- src/util/u_atomic.h.orig	2026-12-09 14:19:27 UTC
+--- src/util/u_atomic.h.orig	2026-12-21 22:04:18 UTC
 +++ src/util/u_atomic.h
 @@ -21,9 +21,7 @@
   * locally coded assembly, compiler intrinsic or ultimately a

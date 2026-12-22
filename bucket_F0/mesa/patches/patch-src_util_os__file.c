@@ -1,4 +1,4 @@
---- src/util/os_file.c.orig	2026-12-09 14:19:27 UTC
+--- src/util/os_file.c.orig	2026-12-21 22:04:18 UTC
 +++ src/util/os_file.c
 @@ -34,6 +34,9 @@
  #endif

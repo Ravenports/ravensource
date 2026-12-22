@@ -1,4 +1,4 @@
---- src/egl/drivers/dri2/platform_wayland.c.orig	2026-12-09 14:19:27 UTC
+--- src/egl/drivers/dri2/platform_wayland.c.orig	2026-12-21 22:04:18 UTC
 +++ src/egl/drivers/dri2/platform_wayland.c
 @@ -2319,6 +2319,7 @@ registry_handle_global_drm(void *data, s
        dri2_dpy->wl_drm_name = name;
