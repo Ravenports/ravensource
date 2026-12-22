@@ -1,6 +1,6 @@
---- libqpdf/QUtil.cc.orig	2026-09-26 21:35:09 UTC
+--- libqpdf/QUtil.cc.orig	2026-12-20 22:25:51 UTC
 +++ libqpdf/QUtil.cc
-@@ -898,6 +898,9 @@ QUtil::get_current_qpdf_time()
+@@ -970,6 +970,9 @@ QUtil::get_current_qpdf_time()
  # if HAVE_TM_GMTOFF
      // tm_gmtoff is seconds after UTC
      int tzoff = -static_cast<int>(ltime.tm_gmtoff / 60);
