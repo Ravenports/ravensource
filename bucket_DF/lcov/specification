@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	2.6
 
 NAMEBASE=		lcov
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		devel
 VARIANTS=		std
 SDESC[std]=		Linux Test Project GCOV extension
@@ -51,3 +52,12 @@ MAKE_ARGS=		PREFIX="{{PREFIX}}"
 
 pre-configure:
 	${FIND} ${WRKSRC} -name "*.orig" -delete
+
+post-install:
+	# move html directory to the correct location
+	${MKDIR} ${STAGEDIR}${STD_DOCDIR}
+	${MV} ${STAGEDIR}${PREFIX}/share/lcov/html ${STAGEDIR}${STD_DOCDIR}/
+	# move example directory to the correct location
+	${MKDIR} ${STAGEDIR}${STD_EXAMPLESDIR}
+	${MV} ${STAGEDIR}${PREFIX}/share/lcov/example/* ${STAGEDIR}${STD_EXAMPLESDIR}/
+	${RMDIR} ${STAGEDIR}${PREFIX}/share/lcov/example
