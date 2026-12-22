@@ -1,7 +1,6 @@
-DEF[PORTVERSION]=	3.60rc1
+DEF[PORTVERSION]=	3.60
 DEF[PORTREVISION]=	0
-# DEF[RELEASE_TAG]=	v${PORTVERSION}
-DEF[RELEASE_TAG]=	ad35f5a
+DEF[RELEASE_TAG]=	v${PORTVERSION}
 DEF[FORMAT_TAG]=	v4.9
 # ----------------------------------------------------------------------------
 
@@ -50,10 +49,8 @@ VAR_OPSYS[sunos]=	LDFLAGS=-lsocket
 
 [WATCHDOG].DESCRIPTION=			Use "watchdog" monitor to abort stalled builds
 [NCURSES].DESCRIPTION=			Activate options dialog and pretty build monitor
-[NCURSES].BUILDRUN_DEPENDS_ON=		ncurses:primary:std
 [NCURSES].BUILD_DEPENDS_ON=		adacurses:dev:std
-					ncurses:dev:std
-[NCURSES].RUN_DEPENDS_ON=		ncurses:terminfo:std
+[NCURSES].USES_ON=			ncurses
 [NCURSES].MAKE_ENV_ON=			WITH_DISPLAY=1
 
 # We have to link ncurses dynamically to force the terminfo database
@@ -79,6 +76,14 @@ pre-configure-NCURSES-ON:
 		-e 's|Display\.Console|Display.Curses|' \
 		${WRKSRC}/src/portscan-operations.adb \
 		${WRKSRC}/src/pilot.adb
+
+	# BOOTSTRAP ISSUE
+	# PRE v3.60, -ltinfo is needed to link.
+	# After that, this flag fails because the library is missing
+	# Future versions of ravenadm will remove -ltinfo from the Makefile
+	if [ ! -e ${LOCALBASE}/lib/libtinfo.a ]; then \
+		${REINPLACE_CMD} -e 's/-ltinfo //' ${WRKSRC}/build/Makefile ;\
+	fi
 
 do-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/share/ravenadm \
