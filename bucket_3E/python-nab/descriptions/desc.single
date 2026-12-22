@@ -1,0 +1,100 @@
+# nab
+
+Nab resolves dependencies for the Python versions and platforms you
+declare. It writes one PEP 751
+`pylock.toml` for all those targets. Nab is experimental.
+
+[Documentation] ·
+[What nab locks] ·
+[First universal lock]
+
+## Install
+
+```bash
+pipx install nab
+nab --version
+```
+
+Or install with uv:
+
+`bash
+uv tool install nab
+`
+
+Nab runs on CPython 3.10 and newer. See
+[installation options].
+
+## Example project
+
+Save this as `pyproject.toml` in a new directory:
+
+```toml
+[project]
+name = "example"
+version = "0.1.0"
+requires-python = ">=3.12,<3.16"
+dependencies = ["requests>=2,<3"]
+
+[tool.nab.matrix]
+python = ">=3.12,<3.16"
+platforms = ["linux_x86_64", "macos_arm64"]
+```
+
+Generate the lock with your installed command or run it once with `uvx nab
+lock pyproject.toml`:
+
+```bash
+nab lock pyproject.toml
+```
+
+Install from it in a covered virtual environment with pip 26.1 or newer:
+
+```bash
+python -m pip install -r pylock.toml
+```
+
+## Locking defaults
+
+- Each target uses its own preferred wheel metadata and checks dependency
+`Requires-Python` bounds.
+  See [what nab locks].
+- Remote metadata builds require permission. Universal locks disable all
+metadata builds by default.
+  Your installer may still build a locked source distribution. See
+  [build policy].
+- Yanked files require an active exact pin. See
+  [yanking].
+
+## Project guides
+
+- [Choose dependencies, extras and groups].
+- [Use a workspace, package index or direct source].
+- [Choose a lock format] for pip, uv,
+  Poetry or PDM.
+
+## Policy overrides
+
+Nab uses dependency requirements to select which releases a policy
+overrides.
+
+### Allow a reviewed update during a cooldown
+
+Keep a seven-day cooldown, with an exception for reviewed files of
+`certifi` 2026.10.19:
+
+```toml
+[tool.nab]
+uploaded-prior-to = "P7D"
+
+[tool.nab.packages."certifi==2026.10.19"]
+uploaded-prior-to = "2026-10-20T02:24:17Z"
+```
+
+The fixed cutoff excludes later uploads of the same version. Other versions
+keep the global
+cooldown.
+
+### Use an index without upload times
+
+Disable the cutoff only for an internal index that does not publish upload
+times:

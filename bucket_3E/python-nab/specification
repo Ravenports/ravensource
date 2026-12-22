@@ -1,0 +1,62 @@
+DEF[PORTVERSION]=	0.0.34
+# ------------------------------------------------------------------------
+
+NAMEBASE=		python-nab
+VERSION=		${PORTVERSION}
+KEYWORDS=		python
+VARIANTS=		v14 v15
+SDESC[v14]=		PubGrub-based dependency resolver (3.14)
+SDESC[v15]=		PubGrub-based dependency resolver (3.15)
+HOMEPAGE=		https://github.com/notatallshaw/nab
+CONTACT=		Python_Automaton[python@ravenports.com]
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		PYPIWHL/28/04/7d0d73c4e759b7e5ede2762679929e4c1dff36d94c25c7c65e22b70f95ad
+DISTFILE[1]=		nab-${PORTVERSION}-py3-none-any.whl:main
+DIST_SUBDIR=		python-src
+
+SPKGS[v14]=		single
+SPKGS[v15]=		single
+
+OPTIONS_AVAILABLE=	PY314 PY315
+OPTIONS_STANDARD=	none
+VOPTS[v14]=		PY314=ON PY315=OFF
+VOPTS[v15]=		PY314=OFF PY315=ON
+
+# License listed at PyPI
+# Not provided.
+
+GENERATED=		yes
+DISTNAME=		nab-${PORTVERSION}.dist-info
+
+# Requires-Dist extracted from wheel metadata
+# nab-candidates==0.0.34
+# nab-index[urllib3]==0.0.34
+# nab-markersets==0.0.34
+# nab-project==0.0.34
+# nab-provider==0.0.34
+# nab-resolver==0.0.34
+# packaging>=26.4
+# tomli>=2.2
+# nab-index[httpx]==0.0.34; extra == 'httpx'
+# nab-index[httpx2]==0.0.34; extra == 'httpx2'
+
+[PY314].USES_ON=			python:v14,wheel
+[PY314].RUN_DEPENDS_ON=			python-nab-candidates:single:v14
+					python-nab-index:single:v14
+					python-nab-markersets:single:v14
+					python-nab-project:single:v14
+					python-nab-provider:single:v14
+					python-nab-resolver:single:v14
+					python-packaging:single:v14
+					python-tomli:single:v14
+[PY315].USES_ON=			python:v15,wheel
+[PY315].RUN_DEPENDS_ON=			python-nab-candidates:single:v15
+					python-nab-index:single:v15
+					python-nab-markersets:single:v15
+					python-nab-project:single:v15
+					python-nab-provider:single:v15
+					python-nab-resolver:single:v15
+					python-packaging:single:v15
+					python-tomli:single:v15
+

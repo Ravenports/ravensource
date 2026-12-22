@@ -1,0 +1,37 @@
+DEF[PORTVERSION]=	0.1.2
+# ------------------------------------------------------------------------
+
+NAMEBASE=		python-python-sbom-backend
+VERSION=		${PORTVERSION}
+KEYWORDS=		python
+VARIANTS=		v14 v15
+SDESC[v14]=		Add PEP 770 SBOM to wheels (3.14)
+SDESC[v15]=		Add PEP 770 SBOM to wheels (3.15)
+HOMEPAGE=		https://github.com/tox-dev/python-sbom
+CONTACT=		Python_Automaton[python@ravenports.com]
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		PYPIWHL/4f/2b/0b6ff3f2338a483b102cfa40a8b9a6b89a2219347c44932a306623ab045b
+DISTFILE[1]=		python_sbom_backend-${PORTVERSION}-py3-none-any.whl:main
+DIST_SUBDIR=		python-src
+
+SPKGS[v14]=		single
+SPKGS[v15]=		single
+
+OPTIONS_AVAILABLE=	PY314 PY315
+OPTIONS_STANDARD=	none
+VOPTS[v14]=		PY314=ON PY315=OFF
+VOPTS[v15]=		PY314=OFF PY315=ON
+
+# License listed at PyPI
+# Not provided.
+
+GENERATED=		yes
+DISTNAME=		python_sbom_backend-${PORTVERSION}.dist-info
+
+# Requires-Dist extracted from wheel metadata
+
+
+[PY314].USES_ON=			python:v14,wheel
+[PY315].USES_ON=			python:v15,wheel
+

@@ -1,0 +1,72 @@
+# python-sbom-backend
+
+Add a [PEP 770] software bill of materials (SBOM) to each wheel. Keep your
+existing
+build requirements, add `python-sbom-backend` and select the matching
+backend. For example, a project using
+[Hatchling] would use this in `pyproject.toml`.
+
+```toml
+[build-system]
+requires = ["hatchling", "python-sbom-backend>=0.1"]
+build-backend = "python_sbom_backend:hatchling"
+```
+
+| Existing backend          | New `build-backend`                |
+| ------------------------- | ---------------------------------- |
+| `flit_core.buildapi`      | `python_sbom_backend:flit`         |
+| `hatchling.build`         | `python_sbom_backend:hatchling`    |
+| `maturin`                 | `python_sbom_backend:maturin`      |
+| `mesonpy`                 | `python_sbom_backend:meson`        |
+| `pdm.backend`             | `python_sbom_backend:pdm`          |
+| `poetry.core.masonry.api` | `python_sbom_backend:poetry`       |
+| `scikit_build_core.build` | `python_sbom_backend:scikit_build` |
+| `setuptools.build_meta`   | `python_sbom_backend:setuptools`   |
+| `uv_build`                | `python_sbom_backend:uv`           |
+
+On Python 3.11 and later, wheel and source distribution builds request
+[python-sbom]
+as a build dependency. Source distributions preserve the source revision
+for wheels built from them. If you build
+without isolation, install `python-sbom>=0.6` in the build environment
+yourself.
+
+To pin the generator, add this to `pyproject.toml`. You can also use a
+range such as `">=0.6,<0.8"`. The selected
+version must satisfy both your constraint and the backend's minimum of
+`0.6`.
+
+```toml
+[tool.python-sbom]
+version-specifier = "==0.6.0"
+```
+
+Set `PYTHON_SBOM_DISABLE=1` to build without requesting `python-sbom` or
+adding an SBOM. Builds running on Python 3.9
+and 3.10 always skip this step. The interpreter running the build
+determines this behavior, so a wheel targeting Python
+3.9 can still include an SBOM when built on Python 3.11. Editable builds
+and metadata hooks go straight to your backend.
+
+## In-tree backends
+
+If your project defines its own [in-tree backend], keep its
+build hooks and expose a wrapper in the same module. For example, add this
+to `build_backend.py`.
+
+```python
+from python_sbom_backend import Backend
+
+sbom = Backend(__name__)
+```
+
+Keep your existing build requirements and `backend-path`. Select the
+wrapper so the SBOM describes the wheel after your
+hooks finish vendoring dependencies.
+
+```toml
+[build-system]
+requires = ["python-sbom-backend>=0.1.1"]
+backend-path = ["."]
+build-backend = "build_backend:sbom"
+```
