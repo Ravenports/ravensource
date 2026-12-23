@@ -30,7 +30,7 @@ index 67b61b89d619..a3ee73ac8f0d 100644
  }
 
  nsresult GetCurrentProcessMemoryUsage(uint64_t* aResult) {
-+#if define(__FreeBSD__) || defined(__DragonFly__)
++#if defined(__FreeBSD__) || defined(__DragonFly__)
 +  int n = 0;
 +  int pagesize;
 +  kvm_t *kd;
