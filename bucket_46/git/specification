@@ -87,6 +87,8 @@ RC_SUBR=		git_daemon:primary
 SUB_FILES=		messages-primary.ucl
 			manifest.xml
 
+VAR_OPSYS[freebsd]=	MAKE_ARGS=NO_PRECOMPILED_HEADER=1
+
 pre-configure:
 	${REINPLACE_CMD} -e "s,/usr/bin/perl,${PERL}," \
 		${WRKSRC}/contrib/diff-highlight/Makefile
