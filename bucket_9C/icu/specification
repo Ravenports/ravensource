@@ -54,6 +54,13 @@ PLIST_SUB=		ICUMAJOR=${ICUMAJOR}
 			ICUVER=${PORTVERSION}
 			ENDIAN="l"
 
+# Solaris strip is having issues, avoid stripping here
+# strip: /construction/icu/stage/raven/lib/stfDa4HH: not enough room for
+# program headers, try linking with -N
+# strip: /construction/icu/stage/raven/lib/stfDa4HH[.dynamic]: bad value
+# install: strip process terminated abnormally
+VAR_OPSYS[sunos]=	MAKEFILE_LINE=STRIP=
+
 [NOEXTRAS].DESCRIPTION=			Do not build extra tools
 [NOEXTRAS].CONFIGURE_ARGS_ON=		--disable-extras
 
