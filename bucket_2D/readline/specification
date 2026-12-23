@@ -58,6 +58,8 @@ CONFIGURE_ARGS=		--with-curses
 CFLAGS=			-I{{NCURSESINC}}
 SOVERSION=		${READLINE_VERSION}
 
+VAR_OPSYS[sunos]=	CONFIGURE_ENV=bash_cv_termcap_lib=libtinfo
+
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libhistory.so \
 		${STAGEDIR}${PREFIX}/lib/libreadline.so
