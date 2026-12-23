@@ -1,4 +1,4 @@
---- terminfo/checktc.c.orig	2026-07-11 12:23:46 UTC
+--- terminfo/checktc.c.orig	2026-11-24 23:04:03 UTC
 +++ terminfo/checktc.c
 @@ -171,6 +171,7 @@ char *s;
    fflush(stdout);

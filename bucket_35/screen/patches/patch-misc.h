@@ -1,4 +1,4 @@
---- misc.h.orig	2026-07-11 12:23:46 UTC
+--- misc.h.orig	2026-11-24 23:04:14 UTC
 +++ misc.h
 @@ -28,6 +28,9 @@ void  xsetegid  (int);
  int   AddXChar (char *, int);

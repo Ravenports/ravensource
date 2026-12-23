@@ -1,4 +1,4 @@
---- misc.c.orig	2026-07-11 12:23:46 UTC
+--- misc.c.orig	2026-11-24 23:04:14 UTC
 +++ misc.c
 @@ -34,6 +34,10 @@
  #include <sys/types.h>

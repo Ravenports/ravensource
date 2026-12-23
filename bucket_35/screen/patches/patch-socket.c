@@ -1,4 +1,4 @@
---- socket.c.orig	2026-07-11 12:23:46 UTC
+--- socket.c.orig	2026-11-24 23:04:14 UTC
 +++ socket.c
 @@ -132,11 +132,13 @@ int FindSocket(int *fdp, int *nfoundp, i
  	char *firstn = NULL;

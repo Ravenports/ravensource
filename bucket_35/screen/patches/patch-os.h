@@ -1,4 +1,4 @@
---- os.h.orig	2026-07-11 12:23:46 UTC
+--- os.h.orig	2026-11-24 23:04:14 UTC
 +++ os.h
 @@ -148,7 +148,7 @@ typedef char* slot_t;	/* used internally
   */
