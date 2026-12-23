@@ -1,21 +1,25 @@
 DEF[PORTVERSION]=	1.81.6
-DEF[TAG]=		${PORTVERSION}p1
+# DEF[TAG]=		${PORTVERSION}p1
+DEF[TAG]=		SQL_1.81.6
+DEF[SQLYEAR]=		2026
+DEF[SQLFILE]=		sqlite-amalgamation-3550000
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		nvi
 VERSION=		${PORTVERSION}
-REVISION=		7
+REVISION=		8
 KEYWORDS=		editors
 VARIANTS=		std
-SDESC[std]=		Berkeley nvi with additional features
+SDESC[std]=		Berkeley nvi with SQLite backend
 HOMEPAGE=		none
 CONTACT=		nobody
 
-DOWNLOAD_GROUPS=	main
-# SITES[main]=		ftp://ftp.stack.nl/pub/users/johans/nvi/
-# SITES[main]=		http://ravenports.elderlinux.org/distcache/
+DOWNLOAD_GROUPS=	main sqlite
 SITES[main]=		GITHUB/jrmarino:nvi-sqlite:${TAG}
+SITES[sqlite]=		https://www.sqlite.org/${SQLYEAR}/
 DISTFILE[1]=		generated:main
+DISTFILE[2]=		${SQLFILE}.zip:sqlite
+DF_INDEX=		1 2
 
 SPKGS[std]=		set primary dev man
 
@@ -27,8 +31,6 @@ OPT_ON[linux]=		BYTECHAR
 # This version of nvi was dropped by FreeBSD.  nvi2 doesn't work right
 # FPC_EQUIVALENT=		editors/nvi-devel
 
-BUILD_DEPENDS=		db4:dev:std
-
 USES=			libtool ncurses:build pkgconfig
 DISTNAME=		nvi-sqlite-${TAG}/nvi-src
 MUST_CONFIGURE=		gnu
@@ -36,16 +38,18 @@ CONFIGURE_OUTSOURCE=	yes
 CONFIGURE_WRKSRC=	{{WRKSRC}}/build_unix
 CONFIGURE_SCRIPT=	dist/configure
 CONFIGURE_ARGS=		--program-prefix=n
-			--enable-shared=no
-			--with-db=system
-			--with-db-prefix={{LOCALBASE}}/db4
+			--disable-shared
+			--enable-static
 			--with-curses={{NCURSESBASE}}
+			--with-sqlite-amalgamation={{WRKDIR}}/${SQLFILE}
 CONFIGURE_ENV=		vi_cv_have_curses_setupterm=yes
+			vi_cv_path_sendmail={{VAR1:U/usr/sbin/sendmail}}
 			vi_cv_path_preserve="/tmp"
 CPPFLAGS=		-I{{NCURSESINC}}
 LDFLAGS=		-L{{NCURSESLIB}}
 
 VAR_OPSYS[sunos]=	CONFIGURE_ENV=LIBS="-lrt -lsocket"
+			VAR1=/usr/lib/sendmail
 
 # Solaris seems to be converting strings to UTF-8 instead of widechar
 # Provide a method to disable widechar which was previously enabled by default
@@ -58,7 +62,6 @@ post-extract:
 	# disable shared iconv and ncurses
 	${RM} ${LOCALBASE}/lib/libiconv.so
 	${RM} ${LOCALBASE}/lib/libncurses.so
-	${RM} ${LOCALBASE}/db4/lib/libdb.so
 
 pre-configure:
 	${REINPLACE_CMD} -e '/libvi_la_LIBADD =/s,$$, ${ICONV_LIB},' \
