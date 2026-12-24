@@ -44,6 +44,8 @@ CONFIGURE_ARGS=		--prefix={{PREFIX}}
 			--mandir={{MANPREFIX}}/man
 SOVERSION=		${SOVERSION}
 
+VAR_OPSYS[sunos]=	CFLAGS=-D_XPG7
+
 post-install:
 	${STRIP_CMD} \
 		${STAGEDIR}${PREFIX}/lib/libsndio.so \

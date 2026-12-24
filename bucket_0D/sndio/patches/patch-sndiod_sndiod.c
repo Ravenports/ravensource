@@ -15,7 +15,7 @@ err=>warn: Make sure sndiod can be started inside jails as root
  #include <errno.h>
  #include <fcntl.h>
  #include <grp.h>
-@@ -85,6 +89,37 @@
+@@ -85,6 +89,49 @@
  #define DEFAULT_BITS	16
  #endif
  
@@ -27,6 +27,18 @@ err=>warn: Make sure sndiod can be started inside jails as root
 +    vfprintf(stderr, fmt, ap);
 +    fprintf(stderr, ": %s\n", strerror(errno));
 +    va_end(ap);
++}
++
++/* warnx: prints message without an errno string; does NOT exit */
++static void warnx(const char *fmt, ...) {
++    va_list ap;
++
++    va_start(ap, fmt);
++    if (fmt != NULL)
++        vfprintf(stderr, fmt, ap);
++    va_end(ap);
++
++    fputc('\n', stderr);
 +}
 +
 +/* errx: prints message, does NOT print errno, EXITS */
@@ -53,7 +65,7 @@ err=>warn: Make sure sndiod can be started inside jails as root
  void sigint(int);
  void sighup(int);
  void opt_ch(int *, int *);
-@@ -643,7 +678,7 @@ main(int argc, char **argv)
+@@ -643,7 +690,7 @@ main(int argc, char **argv)
  	}
  	if (pw != NULL) {
  		if (setpriority(PRIO_PROCESS, 0, SNDIO_PRIO) == -1)
