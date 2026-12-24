@@ -4,10 +4,12 @@ DEF[MY_DBDIR]=		var/db/mysql
 DEF[MY_SECDIR]=		var/db/mysql_secure
 DEF[MY_TMPDIR]=		var/db/mysql_tmpdir
 DEF[MY_LOGDIR]=		var/log/mysql
+DEF[PROTOVER]=		24.4.0
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		mysql
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		databases
 VARIANTS=		std
 SDESC[std]=		Multithreaded SQL database (server)
@@ -38,15 +40,14 @@ LICENSE_SCHEME=		multi
 
 FPC_EQUIVALENT=		databases/mysql2610-server
 
+# Always use bundled protobuf/abseil
 BUILD_DEPENDS=		libedit:dev:std
 			libedit:primary:std
-			protobuf321:dev:std
 			icu:dev:std
 			libevent:dev:std
 			curl:dev:std
 
 BUILDRUN_DEPENDS=	libevent:primary:std
-			protobuf321:primary:std
 			icu:primary:std
 			curl:primary:std
 
@@ -93,7 +94,6 @@ CMAKE_ARGS=		-DINSTALL_PKGCONFIGDIR="{{LOCALBASE}}/lib/pkgconfig"
 			-DWITH_BOOST="{{WRKSRC}}/boost"
 			-DWITH_EDITLINE=system
 			-DWITH_LIBEVENT=system
-			-DWITH_PROTOBUF=system
 			-DWITH_LZ4=system
 			-DWITH_ZLIB=system
 			-DWITH_ZSTD=system
@@ -121,6 +121,7 @@ PLIST_SUB=		MY_DBDIR=${MY_DBDIR}
 			MY_TMPDIR=${MY_TMPDIR}
 			MY_LOGDIR=${MY_LOGDIR}
 			RPCGEN=
+			PROTOVER=${PROTOVER}
 RC_SUBR=		mysql-server:server
 USERS=			mysql
 GROUPS=			mysql
@@ -197,6 +198,12 @@ post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libmysql*.so.1
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/libexec/mysqld
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/mysqlrouter/*.so
+	# drop duplicate, fix linkage on protobuf
+	${RM} ${STAGEDIR}${PREFIX}/lib/libprotobuf.so.${PROTOVER}
+	(cd ${STAGEDIR}${PREFIX}/lib/ && \
+		${LN} -s private/libprotobuf.so.${PROTOVER} && \
+		${LN} -s private/libprotobuf-lite.so.${PROTOVER})
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/private/libprotobuf*
 	# Linux doesn't like -R flags
 	${SED} -i'' -e 's| -R| -Wl,-rpath,|g' \
 		${STAGEDIR}${PREFIX}/bin/mysql_config
