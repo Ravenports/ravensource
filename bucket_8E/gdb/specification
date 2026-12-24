@@ -1,13 +1,12 @@
-DEF[PORTVERSION]=	17.2
+DEF[PORTVERSION]=	18.1
 DEF[SUFFIX]=		${PORTVERSION:S/.//g}
 DEF[MBSD64_TARGET]=	EXTRACT_INFO(MIDNIGHT64_CC_TARGET)
-DEF[PATCH_TAG]=		gdb_17.1-rev1
-DEF[PATCH_VERSION]=	17.1
+DEF[PATCH_TAG]=		gdb_18.1
+DEF[PATCH_VERSION]=	18.1
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		gdb
 VERSION=		${PORTVERSION}
-REVISION=		1
 KEYWORDS=		devel
 VARIANTS=		std
 SDESC[std]=		GNU debugger
@@ -19,7 +18,6 @@ SITES[main]=		GNU/gdb
 SITES[patchsite]=	https://raw.githubusercontent.com/jrmarino/gnu_debugger_difference/${PATCH_TAG}/generated/patches-${PATCH_VERSION}/
 DISTFILE[1]=		gdb-${PORTVERSION}.tar.xz:main
 DISTFILE[2]=		patch-diff-gdb:patchsite
-DISTFILE[3]=		patch-diff-rest:patchsite
 DIST_SUBDIR=		${PATCH_TAG}
 DF_INDEX=		1
 
@@ -45,7 +43,7 @@ BUILDRUN_DEPENDS=	gmp:primary:std
 			mpfr:primary:std
 			source-highlight:primary:std
 
-PATCHFILES=		2 3
+PATCHFILES=		2
 
 USES=			cpe iconv gmake libtool readline pkgconfig
 			makeinfo python expat ncurses gettext zstd
