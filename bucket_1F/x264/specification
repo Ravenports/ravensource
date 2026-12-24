@@ -60,11 +60,11 @@ MESON_ARGS=		-Dlavf=disabled
 			-Dswscale=disabled
 			-Dlsmash=enabled
 
+VAR_OPSYS[sunos]=	CFLAGS=-D__EXTENSIONS__
 
 [ASM].BUILD_DEPENDS_ON=			nasm:primary:std
 [ASM].CONFIGURE_ARGS_OFF=		-Dasm=disabled
 					-Dvsx=disabled
-
 pre-configure:
 	${REINPLACE_CMD} -e 's|%%DISTVERSION%%|${PORTVERSION}|g' \
 	    ${PATCH_WRKSRC}/meson.build
