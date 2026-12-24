@@ -87,3 +87,11 @@
        'common/ppc/mc.c',
        'common/ppc/pixel.c',
        'common/ppc/predict.c',
+@@ -1088,6 +1094,7 @@ foreach depth : depths
+   asm_genx_objs = get_variable('asm_gen@0@_objs'.format(depth), [])
+   x_lib = static_library('x264-@0@'.format(depth), sources_x,
+     link_language: 'c',
++    gnu_symbol_visibility: 'hidden',
+     c_args: ['-DHIGH_BIT_DEPTH=@0@'.format(high_bit_depth),
+              '-DBIT_DEPTH=@0@'.format(depth)] + sym_export_args,
+     objects: asm_genx_objs,
