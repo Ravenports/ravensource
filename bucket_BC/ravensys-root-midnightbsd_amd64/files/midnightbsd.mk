@@ -108,6 +108,9 @@ dynamic_lib_MidnightBSD=\
 	/lib/libthr.so.3 \
 	/lib/libdevstat.so.7 \
 	/lib/libjail.so.1 \
+	/lib/libcasper.so.1 \
+	/lib/libnv.so.0 \
+	/lib/casper/libcap_fileargs.so.1 \
 	/usr/lib/libdevinfo.so.6 \
 	/usr/lib/libexecinfo.so.1 \
 	/usr/lib/libmemstat.so.3 \
