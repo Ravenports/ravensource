@@ -1,4 +1,4 @@
---- vendor/github.com/sourcegraph/zoekt/index/indexfile.go.orig	2026-12-10 11:10:59 UTC
+--- vendor/github.com/sourcegraph/zoekt/index/indexfile.go.orig	2026-12-17 18:12:29 UTC
 +++ vendor/github.com/sourcegraph/zoekt/index/indexfile.go
 @@ -12,7 +12,7 @@
  // See the License for the specific language governing permissions and
