@@ -1,4 +1,4 @@
---- src/usage.cpp.orig	2026-08-01 15:27:43 UTC
+--- src/usage.cpp.orig	2026-09-22 16:47:35 UTC
 +++ src/usage.cpp
 @@ -19,6 +19,9 @@
  #else
