@@ -149,6 +149,7 @@ posix_headers=\
 	ctype.h \
 	dirent.h \
 	dlfcn.h \
+	endian.h \
 	errno.h \
 	fcntl.h \
 	fenv.h \
@@ -208,6 +209,7 @@ headers_BSD=\
 	ar.h \
 	bitstring.h \
 	bluetooth.h \
+	byteswap.h \
 	camlib.h \
 	devinfo.h \
 	devstat.h \
@@ -229,6 +231,7 @@ headers_BSD=\
 	link.h \
 	linker_set.h \
 	login_cap.h \
+	malloc.h \
 	memory.h \
 	mpool.h \
 	netconfig.h \
@@ -247,6 +250,7 @@ headers_BSD=\
 	stringlist.h \
 	sysexits.h \
 	syslog.h \
+	threads.h \
 	timeconv.h \
 	timers.h \
 	ttyent.h \
@@ -321,7 +325,6 @@ install-platform: install-common
 		> ${DESTDIR}${BASE}/usr/lib/libc.so
 	${BSD_INSTALL_SCRIPT} ../${OPSYS:tl}/usr/bin/lorder ${DESTDIR}${BASE}/usr/bin/
 
-	rmdir ${DESTDIR}${BASE}/usr/include/dev/nand
 	rmdir ${DESTDIR}${BASE}/usr/include/dev/powermac_nvram
 
 	# locale information
