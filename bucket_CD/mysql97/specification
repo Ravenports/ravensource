@@ -22,12 +22,13 @@ DISTFILE[1]=		mysql-${PORTVERSION}.tar.gz:main
 
 SPKGS[std]=		set server client dev man info
 
-OPTIONS_AVAILABLE=	ARCHIVE BLACKHOLE EXAMPLE FEDERATED INNOBASE PERFSCHEMA PERFORMANCE
-OPTIONS_STANDARD=	ARCHIVE BLACKHOLE EXAMPLE FEDERATED INNOBASE PERFSCHEMA PERFORMANCE
+OPTIONS_AVAILABLE=	ARCHIVE BLACKHOLE EXAMPLE FEDERATED INNOBASE PERFSCHEMA PERFORMANCE NOPROTO
+OPTIONS_STANDARD=	ARCHIVE BLACKHOLE EXAMPLE FEDERATED INNOBASE PERFSCHEMA PERFORMANCE NOPROTO
 OPTGROUP_UNLIMITED=	STORAGE
 OPTDESCR[STORAGE]=	Storage engines statically compiled into server
 OPTGROUP[STORAGE]=	ARCHIVE BLACKHOLE EXAMPLE FEDERATED INNOBASE PERFSCHEMA
 OPT_ON[all]=		PERFORMANCE
+OPT_ON[sunos]=		NOPROTO
 
 LICENSE=		GPLv2:server CUSTOM1:server
 LICENSE_NAME=		CUSTOM1:"MySQL Router License"
@@ -130,6 +131,10 @@ USERGROUP_SPKG=		server
 # abi check requires compiler in stage
 INSTALL_REQ_TOOLCHAIN=	yes
 
+# epoll implementation is linux specific, force check off on OmniOS
+VAR_OPSYS[sunos]=	CMAKE_ARGS=-DHAVE_EPOLL_WAIT:BOOL=OFF
+			CMAKE_ARGS=-DHAVE_EPOLL:BOOL=OFF
+
 [ARCHIVE].DESCRIPTION=			Provide "Archive Storage" engine
 [ARCHIVE].CMAKE_ARGS_ON=		-DWITH_ARCHIVE_STORAGE_ENGINE=1
 [ARCHIVE].CMAKE_ARGS_OFF=		-DWITHOUT_ARCHIVE_STORAGE_ENGINE=1
@@ -159,6 +164,8 @@ INSTALL_REQ_TOOLCHAIN=	yes
 [FEDERATED].CMAKE_ARGS_OFF=		-DWITHOUT_FEDERATED_STORAGE_ENGINE=1
 [FEDERATED].SUB_LIST_ON=		FEDER="--federated"
 [FEDERATED].SUB_LIST_OFF=		FEDER=""
+
+[NOPROTO].DESCRIPTION=			Indicate protobuf libraries are not installed
 
 post-extract:
 	${RM} -rv ${WRKSRC}/sql/sql_hints.yy.cc ${WRKSRC}/sql/sql_hints.yy.h
@@ -198,12 +205,6 @@ post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/libmysql*.so.1
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/libexec/mysqld
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/mysqlrouter/*.so
-	# drop duplicate, fix linkage on protobuf
-	${RM} ${STAGEDIR}${PREFIX}/lib/libprotobuf.so.${PROTOVER}
-	(cd ${STAGEDIR}${PREFIX}/lib/ && \
-		${LN} -s private/libprotobuf.so.${PROTOVER} && \
-		${LN} -s private/libprotobuf-lite.so.${PROTOVER})
-	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/private/libprotobuf*
 	# Linux doesn't like -R flags
 	${SED} -i'' -e 's| -R| -Wl,-rpath,|g' \
 		${STAGEDIR}${PREFIX}/bin/mysql_config
@@ -212,3 +213,11 @@ post-install:
 		$$1 != "mysqld_safe" && $$1 != "mysqldumpslow" && \
 		$$1 != "mysqld_multi") print}'); \
 	(cd ${STAGEDIR}${PREFIX}/bin && ${STRIP_CMD} $$list)
+
+post-install-NOPROTO-OFF:
+	drop duplicate, fix linkage on protobuf
+	${RM} ${STAGEDIR}${PREFIX}/lib/libprotobuf.so.${PROTOVER}
+	(cd ${STAGEDIR}${PREFIX}/lib/ && \
+		${LN} -s private/libprotobuf.so.${PROTOVER} && \
+		${LN} -s private/libprotobuf-lite.so.${PROTOVER})
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/private/libprotobuf*
