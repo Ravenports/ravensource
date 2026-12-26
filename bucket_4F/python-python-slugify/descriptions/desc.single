@@ -9,10 +9,15 @@ choices.
 
 ## Quickstart
 
-**[Version 9.0.0 and later] ship the modern algorithm.**
-Legacy behavior remains the default; use `algorithm='modern'` for the
-latest rules.
-See the [migration guide] before changing persisted URLs or keys.
+> **Do not use python-slugify to generate keys.** A slug is a readable
+label, not a
+> repeatable or two-way key. It cannot be turned back into the original
+text, and different
+> texts can produce the same slug. Output can change between releases as it
+improves, and
+> so can transliteration backends.
+> Generate a slug once, store it, and use a separate unique ID as the key.
+> Never regenerate a slug to find existing data.
 
 Install **python-slugify**, import **slugify**. Other similarly named
 distributions are not this package.
@@ -24,18 +29,9 @@ python -m pip install --upgrade python-slugify
 `python
 from slugify import slugify
 
-# Use the modern algorithm for the latest rules.
-assert slugify("C'est déjà l'été.", algorithm='modern') ==
-'c-est-deja-l-ete'
-assert slugify('影師嗎', backend='text-unidecode', algorithm='modern')
-== 'ying-shi-ma'
-assert slugify('影師嗎', allow_unicode=True, algorithm='modern') ==
-'影師嗎'
-
-# Calling slugify() without algorithm uses the legacy pipeline (the old
-default),
-# kept unchanged for backward compatibility.
 assert slugify("C'est déjà l'été.") == 'c-est-deja-l-ete'
+assert slugify('影師嗎', backend='text-unidecode') == 'ying-shi-ma'
+assert slugify('影師嗎', allow_unicode=True) == '影師嗎'
 `
 
 `sh
@@ -47,7 +43,7 @@ slugify --regex-pattern '[^-a-z0-9_]+' '___This is a test___'
 # ___this-is-a-test___
 ```
 
-The examples above require python-slugify 9.0.0 or later. Python 3.10 or
+The examples in this README describe python-slugify 10. Python 3.10 or
 newer is required.
 
 ## Python support
@@ -57,11 +53,10 @@ newer is required.
 | 2.7–3.5 | below 5 |
 | 3.6 | 5–6 |
 | 3.7–3.9 | 7–8 (check each release's Requires-Python) |
-| 3.10+ | 9.x |
+| 3.10+ | 9–10 |
 
-The configured release-9 test matrix covers CPython 3.10–3.14 and PyPy
-3.11.
-Configuration is not proof of a successful run; see [local verification].
+The configured test matrix covers CPython 3.10–3.14 and PyPy 3.11.
+Configuration is not proof of a successful run.
 Older applications can stay on a pinned 8.x release rather than upgrading
 Python or regenerating slugs immediately.
 
@@ -90,7 +85,8 @@ context-sensitive pronunciation.
 Backends produce different slugs: for example `影師嗎` becomes
 `ying-shi-ma` with text-unidecode/Unidecode,
 but `yingshima` with AnyASCII. Pin both this package and your explicitly
-chosen backend for stable persisted identifiers.
+chosen backend for more consistent output, but still store slugs rather
+than regenerating them.
 
 ## API options
 
@@ -98,3 +94,7 @@ The original positional parameters remain in their original order. New
 options are keyword-only.
 
 ```python
+slugify(
+    text, entities=True, decimal=True, hexadecimal=True,
+    max_length=0, word_boundary=False, separator='-', save_order=False,
+    stopwords=(), regex_pattern=None, lowercase=True, replacements=(),

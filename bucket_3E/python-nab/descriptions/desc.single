@@ -1,8 +1,15 @@
 # nab
 
-Nab resolves dependencies for the Python versions and platforms you
-declare. It writes one PEP 751
-`pylock.toml` for all those targets. Nab is experimental.
+Nab generates universal lockfiles for Python projects. Declare your target
+Python versions and
+platforms in `pyproject.toml`, then write one PEP 751 `pylock.toml`
+covering them. An installer such
+as pip installs the dependencies selected for its environment from that
+file.
+
+Nab is written in Python and is experimental. It resolves dependencies and
+can download artifacts;
+it does not install packages or manage virtual environments.
 
 [Documentation] ·
 [What nab locks] ·
@@ -40,12 +47,15 @@ python = ">=3.12,<3.16"
 platforms = ["linux_x86_64", "macos_arm64"]
 ```
 
-Generate the lock with your installed command or run it once with `uvx nab
-lock pyproject.toml`:
+Generate the lock:
 
 ```bash
 nab lock pyproject.toml
 ```
+
+Or use `uvx nab lock pyproject.toml` without installing nab first. This
+writes one lock for Python
+3.12, 3.13, 3.14 and 3.15 on Linux x86-64 and Apple Silicon macOS.
 
 Install from it in a covered virtual environment with pip 26.1 or newer:
 
@@ -53,48 +63,38 @@ Install from it in a covered virtual environment with pip 26.1 or newer:
 python -m pip install -r pylock.toml
 ```
 
-## Locking defaults
+In nab, you choose which Python versions, platforms and interpreter
+implementations to resolve
+universally, because explicit is better than implicit. See the
+[tutorial] for a walkthrough and
+[target configuration] for other
+targets.
 
-- Each target uses its own preferred wheel metadata and checks dependency
-`Requires-Python` bounds.
-  See [what nab locks].
-- Remote metadata builds require permission. Universal locks disable all
-metadata builds by default.
-  Your installer may still build a locked source distribution. See
+## Safer defaults
+
+[pip] and
+[uv] can run a downloaded package's build
+backend just to discover its dependencies. nab makes remote builds opt-in,
+reducing code execution
+during locking.
+
+- Universal locking disables metadata builds by default. To build on the
+host for a declared target,
+  enable `assume-universal-deps` and allow the build. Host-specific locking
+allows local builds by
+  default. You can limit remote build permission to one package or index.
+See
   [build policy].
-- Yanked files require an active exact pin. See
-  [yanking].
+- Git and Mercurial declarations permit the source they name. See
+  [VCS sources].
+- Direct archive sources require a hash, verified before reading metadata.
+See
+  [archive sources].
 
-## Project guides
+These controls apply during locking; your installer may still build a
+locked source distribution.
 
-- [Choose dependencies, extras and groups].
-- [Use a workspace, package index or direct source].
-- [Choose a lock format] for pip, uv,
-  Poetry or PDM.
+## Soundness
 
-## Policy overrides
-
-Nab uses dependency requirements to select which releases a policy
-overrides.
-
-### Allow a reviewed update during a cooldown
-
-Keep a seven-day cooldown, with an exception for reviewed files of
-`certifi` 2026.10.19:
-
-```toml
-[tool.nab]
-uploaded-prior-to = "P7D"
-
-[tool.nab.packages."certifi==2026.10.19"]
-uploaded-prior-to = "2026-10-20T02:24:17Z"
-```
-
-The fixed cutoff excludes later uploads of the same version. Other versions
-keep the global
-cooldown.
-
-### Use an index without upload times
-
-Disable the cutoff only for an internal index that does not publish upload
-times:
+By default, Nab checks dependencies and artifact compatibility for every
+environment you declare.

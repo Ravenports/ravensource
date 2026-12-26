@@ -50,6 +50,21 @@ cases
 an
   optimized CTE that avoids creating a rank table, significantly improving
   performance for basic tree queries.
+- **Sibling ordering values must be distinct** when ordering by a single
+integer
+  field. Siblings with the same value get their descendants mixed up
+otherwise,
+  so nodes may appear below the wrong parent. OrderableTreeNode assigns
+  distinct positions unless you set them yourself. If your values may
+repeat,
+  add the primary key: ``ordering = ["position", "id"]``. This is slower,
+  because it needs the rank table.
+- **Sibling ordering values must not be negative** when ordering by a
+single
+  integer field on SQLite, MySQL or MariaDB. The values are compared as
+  zero-padded strings there, which sorts negative numbers incorrectly. If
+you
+  need negative values, add the primary key to the ordering as above.
 
 Here's a blog post offering some additional insight (hopefully) into the
 reasons for `django-tree-queries' existence
@@ -83,18 +98,3 @@ longer
   ``TreeQuerySet.as_manager(with_tree_fields=True)`` if you want to add
   tree fields to queries by default.
 - Until documentation is more complete I'll have to refer you to the
-  [test suite
- ]
-  for additional instructions and usage examples, or check the recipes
-below.
-
-Recipes
-=======
-
-Basic models
-~~~~~~~~~~~~
-
-The following two examples both extend the TreeNode which offers a few
-agreeable utilities and a model validation method that prevents loops in
-the
-tree structure. The common table expression could be hardened against such
