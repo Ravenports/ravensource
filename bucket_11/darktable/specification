@@ -3,6 +3,7 @@ DEF[PORTVERSION]=	5.8.0
 
 NAMEBASE=		darktable
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		graphics
 VARIANTS=		std
 SDESC[std]=		Photography workflow application and raw developer
@@ -59,7 +60,8 @@ BUILDRUN_DEPENDS=	lensfun:primary:std
 			libarchive:primary:std
 
 USES=			cmake perl jpeg tiff pkgconfig sqlite shebangfix
-			ssl desktop-utils:primary c++:primary clang
+			ssl desktop-utils:primary c++:primary
+# clang
 GNOME_COMPONENTS=	cairo gtk3 intltool librsvg libxml2
 INSTALL_REQ_TOOLCHAIN=	yes
 
@@ -107,6 +109,9 @@ pre-configure-midnightbsd:
 
 pre-configure-netbsd:
 	${REINPLACE_CMD} '/add_definitions."-D_XOPEN_SOURCE=.*"/d' ${WRKSRC}/CMakeLists.txt
+
+pre-configure-sunos:
+	${REINPLACE_CMD} 's/-D_XOPEN_SOURCE=600/-D__EXTENSIONS__/g' ${WRKSRC}/CMakeLists.txt
 
 post-install:
 	${RM} ${STAGEDIR}${PREFIX}/share/doc/darktable/LICENSE
