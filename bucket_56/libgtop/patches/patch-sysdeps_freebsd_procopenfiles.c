@@ -2,19 +2,19 @@
 +++ sysdeps/freebsd/procopenfiles.c
 @@ -322,12 +322,21 @@ glibtop_get_proc_open_files_s (glibtop *
  				struct sockaddr_un *sun;
- 
+
  				entry.type = GLIBTOP_FILE_TYPE_LOCALSOCKET;
 +/* 64bit inodes */
-+#if defined(__MidnightBSD__) || __FreeBSD_version >= 1200031
++#if __FreeBSD_version >= 1200031
 +				sun = (struct sockaddr_un *)&kif->kf_un.kf_sock.kf_sa_local;
 +#else
  				sun = (struct sockaddr_un *)&kif->kf_sa_local;
 +#endif
- 
+
  				if (sun->sun_path[0]) {
  					char *addrstr;
- 
-+#if defined(__MidnightBSD__) || __FreeBSD_version >= 1200031
+
++#if __FreeBSD_version >= 1200031
 +					addrstr = addr_to_string(&kif->kf_un.kf_sock.kf_sa_local);
 +#else
  					addrstr = addr_to_string(&kif->kf_sa_local);
@@ -25,8 +25,8 @@
 @@ -335,7 +344,11 @@ glibtop_get_proc_open_files_s (glibtop *
  				} else {
  					char *addrstr;
- 
-+#if defined(__MidnightBSD__) || __FreeBSD_version >= 1200031
+
++#if __FreeBSD_version >= 1200031
 +					addrstr = addr_to_string(&kif->kf_un.kf_sock.kf_sa_peer);
 +#else
  					addrstr = addr_to_string(&kif->kf_sa_peer);
@@ -38,7 +38,7 @@
  					entry.type = GLIBTOP_FILE_TYPE_INETSOCKET;
  				else
  					entry.type = GLIBTOP_FILE_TYPE_INET6SOCKET;
-+#if defined(__MidnightBSD__) || __FreeBSD_version >= 1200031
++#if __FreeBSD_version >= 1200031
 +				addrstr = addr_to_string(&kif->kf_un.kf_sock.kf_sa_peer);
 +#else
  				addrstr = addr_to_string(&kif->kf_sa_peer);
@@ -47,7 +47,7 @@
  					  addrstr,
  					  sizeof(entry.info.sock.dest_host));
  				g_free(addrstr);
-+#if defined(__MidnightBSD__) || __FreeBSD_version >= 1200031
++#if __FreeBSD_version >= 1200031
 +				entry.info.sock.dest_port = addr_to_port(&kif->kf_un.kf_sock.kf_sa_peer);
 +#else
  				entry.info.sock.dest_port = addr_to_port(&kif->kf_sa_peer);
