@@ -1,4 +1,4 @@
---- src/engine/serialize.cpp.orig	2026-11-08 12:34:15 UTC
+--- src/engine/serialize.cpp.orig	2026-12-26 13:16:25 UTC
 +++ src/engine/serialize.cpp
 @@ -90,12 +90,14 @@ IStreamBase & IStreamBase::operator>>( c
      return *this;

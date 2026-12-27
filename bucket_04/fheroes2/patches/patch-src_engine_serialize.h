@@ -1,4 +1,4 @@
---- src/engine/serialize.h.orig	2026-11-08 12:34:15 UTC
+--- src/engine/serialize.h.orig	2026-12-26 13:16:25 UTC
 +++ src/engine/serialize.h
 @@ -181,7 +181,9 @@ public:
  

@@ -1,4 +1,4 @@
---- src/engine/math_tools.cpp.orig	2026-11-08 12:34:15 UTC
+--- src/engine/math_tools.cpp.orig	2026-12-26 13:16:25 UTC
 +++ src/engine/math_tools.cpp
 @@ -28,7 +28,7 @@ double fheroes2::GetAngle( const Point &
  {
