@@ -5,7 +5,7 @@
      ext_suffix = sysconfig.get_config_var("EXT_SUFFIX")
  
 +if platform.system() == "MidnightBSD":
-+    myplatform = "freebsd-12.3-RELEASE-amd64"
++    myplatform = "freebsd-13.4-RELEASE-amd64"
 +    mysystem = "freebsd"
 +else:
 +    myplatform = sysconfig.get_platform()
@@ -14,15 +14,17 @@
  metadata = {
      # sys.implementation.name can differ from platform.python_implementation(), for example
      # Pyston has sys.implementation.name == "pyston" while platform.python_implementation() == cpython
-@@ -31,9 +38,9 @@ metadata = {
+@@ -32,11 +39,11 @@ metadata = {
      "ext_suffix": ext_suffix,
      "soabi": sysconfig.get_config_var("SOABI") or None,
      "soabi_platform": sysconfig.get_config_var("SOABI_PLATFORM") or None,
 -    "platform": sysconfig.get_platform(),
 +    "platform": myplatform,
+     # Directory containing libpython, used when the target requires linking it (e.g. iOS, Android, AIX, Cygwin)
+     "libdir": sysconfig.get_config_var("LIBDIR") or None,
      # This one isn't technically necessary, but still very useful for sanity checks
 -    "system": platform.system().lower(),
 +    "system": mysystem,
-     # This one is for generating a config file for pyo3
+     # Used during native discovery to reject mismatched 32-bit/64-bit interpreters
      "pointer_width": struct.calcsize("P") * 8,
      "gil_disabled": sysconfig.get_config_var("Py_GIL_DISABLED") == 1,
