@@ -39,6 +39,8 @@ CMAKE_ARGS=		-Dprotobuf_BUILD_TESTS:BOOL=OFF
 			-Dprotobuf_ABSL_PROVIDER:STRING=package
 PLIST_SUB=		PROTOCVER=${SOVERSION}
 
+VAR_OPSYS[sunos]=	LDFLAGS=-Wl,-z,now
+
 post-install:
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/lib/*.so
 	${STRIP_CMD} ${STAGEDIR}${PREFIX}/bin/protoc
