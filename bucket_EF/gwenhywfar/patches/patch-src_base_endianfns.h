@@ -1,4 +1,4 @@
---- src/base/endianfns.h.orig	2025-01-01 14:40:35 UTC
+--- src/base/endianfns.h.orig	2026-12-25 14:27:38 UTC
 +++ src/base/endianfns.h
 @@ -63,7 +63,11 @@
  

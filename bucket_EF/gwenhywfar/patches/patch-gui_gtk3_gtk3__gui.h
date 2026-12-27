@@ -1,4 +1,4 @@
---- gui/gtk3/gtk3_gui.h.orig	2023-07-27 22:01:05 UTC
+--- gui/gtk3/gtk3_gui.h.orig	2026-12-25 14:27:38 UTC
 +++ gui/gtk3/gtk3_gui.h
 @@ -14,7 +14,7 @@
  #include <gtk/gtk.h>
