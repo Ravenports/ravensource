@@ -1,4 +1,4 @@
---- src/tds/tls.c.orig	2026-11-21 10:37:43 UTC
+--- src/tds/tls.c.orig	2026-12-26 15:23:58 UTC
 +++ src/tds/tls.c
 @@ -53,6 +53,10 @@
  #include <sys/socket.h>
