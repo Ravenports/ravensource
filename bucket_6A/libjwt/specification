@@ -40,6 +40,9 @@ EXRUN[tools]=		primary
 
 USES=			cmake pkgconfig ssl:openssl30
 SOVERSION=		${SOVERSION}
+CFLAGS=			-Wno-error=unused-value
+
+VAR_OPSYS[sunos]=	CFLAGS=-D__EXTENSIONS__
 
 post-install:
 	# drop duplicate license.  Readme is just links to site, not worth a subpackage
