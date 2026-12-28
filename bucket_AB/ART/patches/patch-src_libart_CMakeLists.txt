@@ -1,0 +1,11 @@
+--- src/libart/CMakeLists.txt.orig	2026-12-12 08:23:50 UTC
++++ src/libart/CMakeLists.txt
+@@ -36,7 +36,7 @@ target_compile_definitions(art-lib PRIVA
+ if(APPLE)
+     target_link_options(art-lib PRIVATE
+         "LINKER:-exported_symbols_list,${CMAKE_CURRENT_SOURCE_DIR}/art.exports")
+-elseif(UNIX)
++elseif(UNIX AND NOT CMAKE_SYSTEM_NAME STREQUAL "SunOS")
+     target_link_options(art-lib PRIVATE
+         "LINKER:--version-script=${CMAKE_CURRENT_SOURCE_DIR}/art.map")
+ endif()
