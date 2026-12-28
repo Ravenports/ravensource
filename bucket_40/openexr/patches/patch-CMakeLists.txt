@@ -1,0 +1,13 @@
+--- CMakeLists.txt.orig	2026-11-20 20:27:19 UTC
++++ CMakeLists.txt
+@@ -46,6 +46,10 @@ set(OPENEXR_VERSION_API "${OpenEXR_VERSI
+ set(OPENEXR_LIB_SOVERSION 34)
+ set(OPENEXR_LIB_VERSION "${OPENEXR_LIB_SOVERSION}.${OPENEXR_VERSION}") # e.g. "31.3.2.0"
+ 
++if(CMAKE_SYSTEM_NAME STREQUAL "SunOS" AND CMAKE_CXX_COMPILER_ID STREQUAL "GNU")
++  add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:-fno-use-cxa-atexit>")
++endif()
++
+ if(OPENEXR_INSTALL OR OPENEXR_INSTALL_TOOLS OR OPENEXR_INSTALL_DEVELOPER_TOOLS)
+   # uninstall target
+   if(NOT TARGET uninstall)
