@@ -1,0 +1,15 @@
+--- app/meson.build.orig	2026-11-02 18:02:54 UTC
++++ app/meson.build
+@@ -92,6 +92,12 @@ gimpconsole_deps = [
+   rpc,
+ ]
+ 
++if host_os == 'sunos' and meson.get_compiler('cpp').get_linker_id() == 'ld.solaris'
++  gimpconsole_deps += [declare_dependency(
++    link_args: ['-Wl,-z,rescan-now'],
++  )]
++endif
++
+ console_libapps = [
+     libappcore,
+     libappfile,
