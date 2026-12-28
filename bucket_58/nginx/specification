@@ -50,7 +50,7 @@ DEF[TAG_ZIP]=		1.3.0
 DEF[TAG_DYN_UPSTREAM]=	2.3.3
 DEF[TAG_LET]=		v0.0.4
 DEF[TAG_RTMP]=		v1.2.2
-DEF[TAG_VOD]=		1.33
+DEF[TAG_VOD]=		v1.11.4
 DEF[TAG_ICONV]=		v0.14
 DEF[TAG_FORMINPUT]=	v0.12
 DEF[TAG_CPURGE]=	a84b0f3
@@ -116,7 +116,7 @@ SITES[upprogress]=	GITHUB/masterzen:nginx-upload-progress-module:${TAG_UP_PROGRE
 SITES[fairload]=	GITHUB/cryptofuture:nginx-upstream-fair:${TAG_FAIR_LOAD}
 SITES[zip]=		GITHUB/evanmiller:mod_zip:${TAG_ZIP}
 SITES[dynups]=		GITHUB/ZigzagAK:ngx_dynamic_upstream:${TAG_DYN_UPSTREAM}
-SITES[vod]=		GITHUB/kaltura:nginx-vod-module:${TAG_VOD}
+SITES[vod]=		GITHUB/dio-az:nginx-vod-module:${TAG_VOD}
 SITES[iconv]=		GITHUB/calio:iconv-nginx-module:${TAG_ICONV}
 SITES[forminput]=	GITHUB/calio:form-input-nginx-module:${TAG_FORMINPUT}
 SITES[cpurge]=		GITHUB/torden:ngx_cache_purge:${TAG_CPURGE}
@@ -306,6 +306,7 @@ VAR_OPSYS[dragonfly]=	CONFIGURE_ARGS=--with-file-aio
 					--add-dynamic-module={{WRKDIR}}/ngx-fancyindex-${TAG_FANCYINDEX:S/v//}
 					--add-dynamic-module={{WRKDIR}}/naxsi-${TAG_NAXSI}/naxsi_src
 # vod doesn't seem to be maintained anymore and it's not gcc15 friendly.  300 unresolved issues.
+# New upstream now (dio-az), try it on the next update
 # --add-dynamic-module={{WRKDIR}}/nginx-vod-module-${TAG_VOD:S/v//}
 # --add-dynamic-module={{WRKDIR}}/
 # | nginx-ct-${TAG_CERT_TRANS:S/v//}
