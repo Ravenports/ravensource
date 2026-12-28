@@ -6,6 +6,7 @@ DEF[SOVERSION]=		${SOMAJOR}.${RELEASE}
 
 NAMEBASE=		gdal
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		graphics geography
 VARIANTS=		std
 SDESC[std]=		Geospatial Data Abstraction Library
@@ -138,8 +139,8 @@ CMAKE_ARGS=		-DGDAL_USE_INTERNAL_LIBS=OFF
 DISTNAME=		gdal-${RELEASE}
 PLIST_SUB=		GDAL_SOMAJOR=${SOMAJOR}
 			GDAL_SOVERSION=${SOVERSION}
+CXXFLAGS=		-fvisibility-inlines-hidden
 
-VAR_OPSYS[freebsd]=	CXXFLAGS=-fvisibility-inlines-hidden
 VAR_OPSYS[sunos]=	CFLAGS=-D_LARGEFILE64_SOURCE
 
 post-install:
