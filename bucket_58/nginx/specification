@@ -2,7 +2,7 @@
 # however, odd releases 1.13.x, 1.15.x, etc are called "mainline" and
 # considered more reliable
 DEF[PORTVERSION]=	1.31.11
-DEF[REVISION]=		0
+DEF[REVISION]=		1
 DEF[NGINX_VARDIR]=	{{PREFIX}}/var
 DEF[NGINX_LOGDIR]=	${NGINX_VARDIR}/log/nginx
 DEF[NGINX_RUNDIR]=	${NGINX_VARDIR}/run/nginx
@@ -55,7 +55,7 @@ DEF[TAG_ICONV]=		v0.14
 DEF[TAG_FORMINPUT]=	v0.12
 DEF[TAG_CPURGE]=	a84b0f3
 DEF[TAG_POSTGRESQL]=	8aa7359
-DEF[TAG_CSLOWFS]=	d011a18
+DEF[TAG_CSLOWFS]=	1.12
 DEF[TAG_FANCYINDEX]=	v0.5.2
 # 1.3 + patch
 DEF[TAG_NAXSI]=		d714f16
@@ -121,7 +121,7 @@ SITES[iconv]=		GITHUB/calio:iconv-nginx-module:${TAG_ICONV}
 SITES[forminput]=	GITHUB/calio:form-input-nginx-module:${TAG_FORMINPUT}
 SITES[cpurge]=		GITHUB/torden:ngx_cache_purge:${TAG_CPURGE}
 SITES[pgsql]=		GITHUB/konstruxi:ngx_postgres:${TAG_POSTGRESQL}
-SITES[cslowfs]=		GITHUB/baysao:ngx_slowfs_cache:${TAG_CSLOWFS}
+SITES[cslowfs]=		GITHUB/sysadmin-labs:nginx-slowfs-cache-module:${TAG_CSLOWFS}
 SITES[fancyindex]=	GITHUB/aperezdc:ngx-fancyindex:${TAG_FANCYINDEX}
 SITES[naxsi]=		GITHUB/nbs-system:naxsi:${TAG_NAXSI}
 
@@ -172,7 +172,9 @@ DISTFILE[44]=		generated:pgsql
 DISTFILE[45]=		generated:cslowfs
 DISTFILE[46]=		generated:fancyindex
 DISTFILE[47]=		generated:naxsi
+DIST_SUBDIR=		nginx
 DF_INDEX=		1
+
 
 # TODO MODULES: KRB, LDAP FASTDFS(?) IP2LOCATION IP2PROXY
 
@@ -286,7 +288,7 @@ VAR_OPSYS[dragonfly]=	CONFIGURE_ARGS=--with-file-aio
 					--add-module={{WRKDIR}}/nginx-upload-module-${TAG_UPLOAD}
 					--add-module={{WRKDIR}}/nginx-upload-progress-module-${TAG_UP_PROGRESS:S/v//}
 					--add-module={{WRKDIR}}/nginx-let-module-${TAG_LET:S/v//}
-					--add-module={{WRKDIR}}/ngx_slowfs_cache-${TAG_CSLOWFS}
+					--add-module={{WRKDIR}}/nginx-slowfs-cache-module-${TAG_CSLOWFS}
 					--add-module={{WRKDIR}}/ngx_cache_purge-${TAG_CPURGE}
 					--add-module={{WRKDIR}}/ngx_postgres-${TAG_POSTGRESQL}
 					--add-dynamic-module={{WRKDIR}}/ngx_http_geoip2_module-${TAG_GEOIP2}
