@@ -249,12 +249,6 @@ headers_BSD=\
 	xlocale.h \
 	# end
 
-.if "${OSREL}" == "6.4"
-headers_BSD+=\
-	malloc_np.h \
-	# end
-.endif
-
 headers_DragonFly=\
 	${headers_BSD} \
 	devattr.h \
@@ -265,6 +259,7 @@ headers_DragonFly=\
 	kinfo_pcpu.h \
 	libcryptsetup.h \
 	luks.h \
+	malloc_np.h \
 	mntopts.h \
 	re_comp.h \
 	util.h \
