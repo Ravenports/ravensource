@@ -145,7 +145,7 @@ PLATFORM_Linux_x86-64=		Linux/x86_64/x86_64/610000/6.1.0/6.1
 PLATFORM_SunOS_x86-64=		SunOS/i86pc/x86_64/151054/5.11/5.11
 PLATFORM_MacOS_x86-64=		Darwin/x86_64/x86_64/170700/17.7.0/17
 PLATFORM_NetBSD_x86-64=		NetBSD/x86_64/x86_64/902000000/10.0/10
-PLATFORM_MidnightBSD_x86-64=	MidnightBSD/amd64/x86_64/300005/3.0.0/3
+PLATFORM_MidnightBSD_x86-64=	MidnightBSD/amd64/x86_64/400003/4.1.1/4
 PLATFORM_OpenBSD_x86-64=	OpenBSD/amd64/x86_64/tbd/tbd/tbd
 
 #-------------------------------------------------------------------------
