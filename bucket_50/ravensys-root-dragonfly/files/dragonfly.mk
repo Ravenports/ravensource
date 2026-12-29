@@ -110,7 +110,6 @@ headers_DragonFly_dirs=\
 	arpa \
 	bus \
 	cpu \
-	crypto \
 	dev \
 	libprop \
 	machine \
@@ -192,14 +191,16 @@ posix_headers=\
 
 headers_BSD=\
 	${posix_headers} \
+	alloca.h \
 	ar.h \
 	bitstring.h \
 	bluetooth.h \
+	byteswap.h \
 	camlib.h \
-	db.h \
 	devinfo.h \
 	devstat.h \
 	efivar.h \
+	efivar-dp.h \
 	elf-hints.h \
 	elf.h \
 	endian.h \
@@ -238,7 +239,6 @@ headers_BSD=\
 	sysexits.h \
 	syslog.h \
 	timeconv.h \
-	timers.h \
 	ttyent.h \
 	uchar.h \
 	ucontext.h \
@@ -331,10 +331,6 @@ install-platform: install-common
 	rm ${DESTDIR}${BASE}/usr/include/net/zlib.h
 	rm -rf ${DESTDIR}${BASE}/usr/include/net/ipfw*
 	rm -rf ${DESTDIR}${BASE}/usr/include/net/pf
-	rmdir  ${DESTDIR}${BASE}/usr/include/vfs/mfs
-	# fix timespec* for c++17
-	sed -i '/if __ISO_C_VISIBLE >= 2011$$/ s#$$# || (defined(__cplusplus) \&\& __cplusplus >= 201703) &#' \
-		${DESTDIR}${BASE}/usr/include/time.h
 
 	# locale information
 .  for LC in COLLATE CTYPE MESSAGES MONETARY NUMERIC TIME

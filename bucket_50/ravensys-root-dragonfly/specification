@@ -1,10 +1,11 @@
-DEF[PRIME]=		6.4.0
+DEF[PRIME]=		6.6.0
+DEF[PORTVERSION]=	${PRIME}rc
 DEF[X_CURRENT]=		EXTRACT_VERSION(PLATFORM_DragonFly_x86-64)
+DEF[ISO]=		DragonFly-x86_64-20261229-DEV-v6.7.0.129.g87ad8.iso
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		ravensys-root-dragonfly
-VERSION=		${PRIME}
-REVISION=		9
+VERSION=		${PORTVERSION}
 KEYWORDS=		raven
 VARIANTS=		std
 SDESC[std]=		DragonFly ${PRIME} builder system root
@@ -13,10 +14,14 @@ CONTACT=		John_Marino[draco@marino.st]
 
 DOWNLOAD_GROUPS=	main avalon
 SITES[main]=		RAVEN/
-SITES[avalon]=		https://mirror-master.dragonflybsd.org/iso-images/
+# Update to this when 6.6.0 is actually released
+# SITES[avalon]=	https://mirror-master.dragonflybsd.org/iso-images/
+# DISTFILE[1]=		dummy-tarball.tar.gz:main
+# DISTFILE[2]=		dfly-x86_64-${PRIME}_REL.iso.bz2:avalon
 
+SITES[avalon]=		https://avalon.dragonflybsd.org/snapshots/x86_64/images/
 DISTFILE[1]=		dummy-tarball.tar.gz:main
-DISTFILE[2]=		dfly-x86_64-${PRIME}_REL.iso.bz2:avalon
+DISTFILE[2]=		${ISO}.bz2:avalon
 DF_INDEX=		1 2
 
 SPKGS[std]=		single
@@ -57,7 +62,7 @@ BUILD_DEPENDS=		nawk:primary:std
 
 SKIP_BUILD=		yes
 SINGLE_JOB=		yes
-EXTRACT_DIRTY=		2
+EXTRACT_ONLY=		1
 PLIST_SUB=		BASE={{SYSPATH}}
 INFRASTRUCTURE=		yes
 
@@ -78,7 +83,9 @@ pre-fetch:
 		${OPSYS} ${ARCH} ${ARCH_STANDARD} ${OSVERSION} ${OSREL} ${MAJOR}
 
 post-extract:
-	${MKDIR} ${WRKSRC}
+	${BZIP2} -dc ${DISTDIR}/${DIST_SUBDIR}/${ISO}.bz2 > ${WRKDIR}/${ISO}
+	${MKDIR} ${WRKSRC} ${WRKDIR}/dragonfly
+	${TAR} -xf ${WRKDIR}/${ISO} -C ${WRKDIR}/dragonfly
+	${RM} ${WRKDIR}/${ISO}
 	${INSTALL_DATA} ${FILESDIR}/dragonfly.mk ${WRKSRC}/system_specifics.mk
 	${INSTALL_DATA} ${MK_SCRIPTS}/ravensys-root-Makefile ${WRKSRC}/Makefile
-	${MV} ${WRKDIR}/${NAMEBASE}_2 ${WRKDIR}/dragonfly
