@@ -7,6 +7,7 @@ DEF[BUILD_DATE]=	260318
 
 NAMEBASE=		sparforte
 VERSION=		${PORTVERSION}
+REVISION=		1
 KEYWORDS=		shells lang
 VARIANTS=		std
 SDESC[std]=		Shell and scripting for mission-critical projects
@@ -14,8 +15,9 @@ HOMEPAGE=		http://www.sparforte.com
 CONTACT=		John_Marino[draco@marino.st]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		GITHUB/kburtch:SparForte:${TAG}
-DISTFILE[1]=		generated:main
+SITES[main]=		CODEBERG/kburtch/SparForte
+DISTFILE[1]=		${TAG}.tar.gz:main
+DIST_SUBDIR=		sparforte
 
 SPKGS[std]=		set primary man examples docs
 
@@ -39,6 +41,7 @@ LICENSE_SCHEME=		solo
 BROKEN[aarch64]=	fails to compile: gnat1: error: unknown value aarch64 for -march
 
 USES=			bdb gettext gmake pkgconfig readline execinfo ssl zstd
+DISTNAME=		sparforte
 SINGLE_JOB=		yes
 MUST_CONFIGURE=		yes
 MAKE_ARGS=		RPM_BUILD_ROOT=1
