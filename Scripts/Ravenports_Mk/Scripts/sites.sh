@@ -111,6 +111,14 @@ expand_GNU()
     done
 }
 
+expand_CODEBERG()
+{
+    # pattern [element]/%SUBDIR%/
+    local SUBDIR="${1##CODEBERG/}"
+    local site="https://codeberg.org"
+    site_directory_url "${site}" "${SUBDIR}/archive"
+}
+
 expand_GITHUB()
 (
     # pattern [element]/%ACCOUNT%/%PROJECT%/tar.gz/%HASH|TAG%?dummy=/
@@ -578,6 +586,7 @@ process_site()
 	APACHE_COMMONS_SOURCE/*)   expand_APACHE_COMMONS_SOURCE "${1}" ;;
 	APACHE_HTTPD/*)            expand_APACHE_HTTPD "${1}" ;;
 	APACHE_JAKARTA/*)          expand_APACHE_JAKARTA "${1}" ;;
+	CODEBERG/*)                expand_CODEBERG "${1}" ;;
 	CPAN/*)                    expand_CPAN "${1}" ;;
 	CRAN/*)                    expand_CRAN "${1}" ;;
 	CRATES/*)                  expand_CRATES "${1}" ;;
