@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	0.8.0
+DEF[PORTVERSION]=	0.8.1
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		xfburn
@@ -11,9 +11,9 @@ CONTACT=		Michael_Reim[kraileth@elderlinux.org]
 
 DOWNLOAD_GROUPS=	main
 SITES[main]=		https://archive.xfce.org/src/apps/xfburn/${PORTVERSION:R}/
-DISTFILE[1]=		xfburn-${PORTVERSION}.tar.bz2:main
+DISTFILE[1]=		xfburn-${PORTVERSION}.tar.xz:main
 
-SPKGS[std]=		set primary nls man
+SPKGS[std]=		set primary nls
 
 OPTIONS_AVAILABLE=	none
 OPTIONS_STANDARD=	none
@@ -33,7 +33,10 @@ BUILD_DEPENDS=		harfbuzz:dev:std
 			libisofs:dev:std
 			libexo:dev:std
 			appstream-glib:dev:std
+			gstreamer1:dev:std
+			gstreamer1-plugins-base:dev:std
 BUILDRUN_DEPENDS=	gstreamer1:primary:std
+			gstreamer1-plugins-base:primary:std
 			gstreamer1-plugins-faac:single:std
 			gstreamer1-plugins-flac:single:std
 			gstreamer1-plugins-vorbis:single:std
@@ -47,11 +50,7 @@ BUILDRUN_DEPENDS=	gstreamer1:primary:std
 # gstreamer1-plugins-lame:single:std
 RUN_DEPENDS=		cdrdao:set:std
 
-USES=			desktop-utils:primary gmake pkgconfig
+USES=			desktop-utils:primary gmake pkgconfig meson
 GNOME_COMPONENTS=	glib gtk3 intltool
-
-MUST_CONFIGURE=		gnu
-CONFIGURE_ARGS=		--disable-debug
-			--disable-gudev
-			--enable-gstreamer
-			--enable-nls
+MESON_ARGS=		-Dgudev=disabled
+			-Dgstreamer=enabled
