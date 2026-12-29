@@ -1,13 +1,12 @@
-DEF[PORTVERSION]=	3.0
+DEF[PORTVERSION]=	3.0.1
 DEF[TAG]=		v${PORTVERSION}
 DEF[SF_SRC]=		{{WRKSRC}}/src
 DEF[SCAL]=		scanner-calendar
-DEF[BUILD_DATE]=	260318
+DEF[BUILD_DATE]=	260901
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		sparforte
 VERSION=		${PORTVERSION}
-REVISION=		1
 KEYWORDS=		shells lang
 VARIANTS=		std
 SDESC[std]=		Shell and scripting for mission-critical projects
@@ -42,7 +41,6 @@ BROKEN[aarch64]=	fails to compile: gnat1: error: unknown value aarch64 for -marc
 
 USES=			bdb gettext gmake pkgconfig readline execinfo ssl zstd
 DISTNAME=		sparforte
-SINGLE_JOB=		yes
 MUST_CONFIGURE=		yes
 MAKE_ARGS=		RPM_BUILD_ROOT=1
 CONFIGURE_SCRIPT=	new_configure
@@ -103,7 +101,7 @@ VAR_ARCH[i386]=		MAKEFILE_LINE=CPU_SDL=spar_os-sdl-32bit
 [SOUND].MAKEFILE_OFF=			SFARG+=-DSOUND=false
 
 [PCRE].DESCRIPTION=			Build with PCRE regular expression support
-[PCRE].USES_ON=				pcre
+[PCRE].USES_ON=				pcre2
 [PCRE].MAKEFILE_ON=			SETPCRE=ON
 					SFARG+=-DPCRE=true
 [PCRE].MAKEFILE_OFF=			SFARG+=-DPCRE=false
@@ -181,9 +179,15 @@ post-configure:
 	    (cd ${WRKSRC}/src && ${SETENV} ${MAKE_ENV} \
 		gnatprep ${SFARG} \
 		-D configbuilder=\"Ravenports\" \
-		-D configbuildDate=\"${BUILD_DATE}\" \
+		-D configbuildid=\"${BUILD_DATE}\" \
 		-D configreleased=true $$f.orig $$f) ;\
 	done
+
+do-build:
+	# This target is recreated because -j cannot be set, but
+	# MAKE_JOBS_SAFE=yes is needed for JOBSUB value
+	(cd ${WRKSRC} && \
+		${SETENV} ${MAKE_ENV} ${MAKE_CMD} ${MAKE_ARGS} ${BUILD_TARGET})
 
 post-install:
 	${MKDIR} ${STAGEDIR}${STD_DOCDIR}

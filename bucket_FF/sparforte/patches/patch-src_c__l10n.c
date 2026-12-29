@@ -1,4 +1,4 @@
---- src/c_l10n.c.orig	2026-03-18 18:42:11 UTC
+--- src/c_l10n.c.orig	2026-09-01 18:16:02 UTC
 +++ src/c_l10n.c
 @@ -485,7 +485,7 @@ char *langinfo_abmon_12() {
   */
