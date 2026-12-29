@@ -1,0 +1,43 @@
+DEF[PORTVERSION]=	EXTRACT_INFO(GSTREAMER1_VERSION)
+DEF[GST_VERSION]=	EXTRACT_INFO(GSTREAMER1_GST)
+DEF[SOVERSION]=		0.${PORTVERSION:R:E}${PORTVERSION:E}.0
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		gstreamer1-editing-services
+VERSION=		${PORTVERSION}
+KEYWORDS=		multimedia
+VARIANTS=		std
+SDESC[std]=		GStreamer editing services
+HOMEPAGE=		https://gitlab.freedesktop.org/gstreamer/gstreamer/-/tree/main/subprojects/gst-editing-services
+CONTACT=		nobody
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		https://gstreamer.freedesktop.org/src/gst-editing-services/
+DISTFILE[1]=		gst-editing-services-${PORTVERSION}.tar.xz:main
+
+SPKGS[std]=		set primary dev man tools
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+FPC_EQUIVALENT=		multimedia/gstreamer1-editing-services
+
+BUILD_DEPENDS=		gstreamer1:dev:std
+			gstreamer1-plugins-base:dev:std
+			gstreamer1-plugins-bad:dev:std
+BUILDRUN_DEPENDS=	gstreamer1-plugins-base:primary:std
+			gstreamer1-plugins-bad:primary:std
+			gstreamer1:primary:std
+
+EXRUN[tools]=		primary
+
+USES=			cpe meson pkgconfig
+# GNOME_COMPONENTS=introspection is disabled on gstreamer1
+GNOME_COMPONENTS=	glib
+MESON_ARGS=		-Ddoc=disabled
+			-Dtests=disabled
+			-Dvalidate=disabled
+			-Dpygi-overrides-dir={{PYTHON_SITELIBDIR}}/gstreamer-editing-services
+DISTNAME=		gst-editing-services-${PORTVERSION}
+SOVERSION=		${SOVERSION}
+PLIST_SUB=		GSTVER=${GST_VERSION}
