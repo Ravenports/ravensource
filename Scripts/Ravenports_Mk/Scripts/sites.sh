@@ -113,10 +113,16 @@ expand_GNU()
 
 expand_CODEBERG()
 {
-    # pattern [element]/%SUBDIR%/
+    # pattern [element]/%ACCOUNT%/%PROJECT%/archive/%HASH|TAG%.tar.gz?dummy=/
     local SUBDIR="${1##CODEBERG/}"
-    local site="https://codeberg.org"
-    site_directory_url "${site}" "${SUBDIR}/archive"
+    case ${SUBDIR} in
+        *:) return 1 ;;
+    esac
+    set -f
+    IFS=:
+    set -- ${SUBDIR}
+    [ "$#" -ge 3 ] && [ -n "$1" ] && [ -n "$2" ] && [ -n "$3" ] || return 1
+    printf '%s\n' "https://codeberg.org/${1}/${2}/archive/${3}.tar.gz?dummy=/"
 }
 
 expand_GITHUB()
