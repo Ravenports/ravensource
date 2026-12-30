@@ -101,7 +101,9 @@ pre-configure:
 		${WRKSRC}/configure
 	# support midnight
 	${CP} ${WRKSRC}/include/net-snmp/system/freebsd12.h \
-	${WRKSRC}/include/net-snmp/system/midnightbsd3.h \
+	${WRKSRC}/include/net-snmp/system/midnightbsd3.h
+	${CP} ${WRKSRC}/include/net-snmp/system/freebsd13.h \
+	${WRKSRC}/include/net-snmp/system/midnightbsd4.h
 
 post-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/${NS_CONFDIR}
