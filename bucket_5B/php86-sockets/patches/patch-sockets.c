@@ -1,8 +1,8 @@
 OmniOS needs IFNAMSIZ definition in <net/if.h>
 
---- sockets.c.orig	2026-01-13 21:40:53 UTC
+--- sockets.c.orig	2026-12-15 17:21:45 UTC
 +++ sockets.c
-@@ -51,9 +51,7 @@
+@@ -50,9 +50,7 @@
  # include <sys/uio.h>
  # define set_errno(a) (errno = a)
  # include "php_sockets.h"
