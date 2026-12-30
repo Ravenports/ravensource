@@ -215,7 +215,7 @@ post-install:
 	(cd ${STAGEDIR}${PREFIX}/bin && ${STRIP_CMD} $$list)
 
 post-install-NOPROTO-OFF:
-	drop duplicate, fix linkage on protobuf
+	# drop duplicate, fix linkage on protobuf
 	${RM} ${STAGEDIR}${PREFIX}/lib/libprotobuf.so.${PROTOVER}
 	(cd ${STAGEDIR}${PREFIX}/lib/ && \
 		${LN} -s private/libprotobuf.so.${PROTOVER} && \
