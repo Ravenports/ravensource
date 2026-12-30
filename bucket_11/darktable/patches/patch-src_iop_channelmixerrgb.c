@@ -5,7 +5,7 @@
   * (see the target options in src/iop/CMakeLists.txt)
   **/
 -#if defined(__GNUC__)
-+#if defined(__GNUC__) && (defined(__sun) | defined(__MidnightBSD__))
++#if defined(__GNUC__) // drop optimization everywhere
 +#pragma GCC optimize ("no-strict-aliasing")
 +#elif defined(__GNUC__)
  #pragma GCC optimize ("unroll-loops", "tree-loop-if-convert", \
