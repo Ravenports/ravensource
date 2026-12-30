@@ -249,8 +249,10 @@ headers_BSD=\
 	xlocale.h \
 	# end
 
+# keep db.h to build openjdk
 headers_DragonFly=\
 	${headers_BSD} \
+	db.h \
 	devattr.h \
 	dfregress.h \
 	disktab.h \
