@@ -140,7 +140,7 @@ PHP_8.6_VERSION=	8.6.1
 #-------------------------------------------------------------------------
 
 PLATFORM_FreeBSD_x86-64=	FreeBSD/amd64/x86_64/1500068/15.0/15
-PLATFORM_DragonFly_x86-64=	DragonFly/x86_64/x86_64/600400/6.4/6.4
+PLATFORM_DragonFly_x86-64=	DragonFly/x86_64/x86_64/600600/6.6/6.6
 PLATFORM_Linux_x86-64=		Linux/x86_64/x86_64/610000/6.1.0/6.1
 PLATFORM_SunOS_x86-64=		SunOS/i86pc/x86_64/151054/5.11/5.11
 PLATFORM_MacOS_x86-64=		Darwin/x86_64/x86_64/170700/17.7.0/17
@@ -152,7 +152,6 @@ PLATFORM_OpenBSD_x86-64=	OpenBSD/amd64/x86_64/tbd/tbd/tbd
 # To support old system roots
 #-------------------------------------------------------------------------
 
-PREVIOUS_DF64_R62=		DragonFly/x86_64/x86_64/600200/6.2/6.2
 PREVIOUS_FBSD64_R13=		FreeBSD/amd64/x86_64/1302001/13.2/13
 PREVIOUS_FBSD64_R14=		FreeBSD/amd64/x86_64/1402000/14.2/14
 
