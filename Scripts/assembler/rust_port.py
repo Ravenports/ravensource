@@ -8,6 +8,7 @@
 #   2. version
 #   3. path/to/Cargo.lock
 
+import json
 import os
 import pathlib
 import re
@@ -71,17 +72,19 @@ def check_arguments():
 def read_lockfile(lockfile):
     """
     Read Cargo.lock line by line
-    return tuple (crate list of dict, repo list of dict)
+    Return (crates, repos, gitrepos).
     """
     crates = []
     repos = {}
     gitrepos = {}
     name = None
     version = None
-    found = False
-    repo_pattern = re.compile(
-        r'github\.com/(?P<org>[^/]+)/(?P<project>[^?#"]+).*tag=(?P<tag>[^#"]+)'
+    repo_suffix = (
+        r'/(?P<org>[^/]+)/(?P<project>[^/?#"]+)'
+        r'\?(?:[^&#"]*&)*(?:tag|rev)=(?P<tag>[^&#"]+)'
     )
+    repo_pattern = re.compile(r'^git\+https?://github\.com' + repo_suffix)
+    codeberg_pattern = re.compile(r'^git\+https?://codeberg\.org' + repo_suffix)
     git_pattern = re.compile(
         r'github\.com/(?P<org>[^/]+)/(?P<project>[^?#"]+?)\.git#(?P<tag>[^#"]+)'
         )
@@ -102,33 +105,28 @@ def read_lockfile(lockfile):
                     version = None
                 elif source.startswith("git+"):
                     if name is not None and version is not None:
-                        found = False
-                        match = repo_pattern.search(source)
+                        match = codeberg_pattern.search(source)
                         if match:
-                            found = True
-                            data = match.groupdict()
-                            key = f"https://github.com/{data['org']}/{data['project']}"
-                            if key in repos:
-                                repos[key]["crates"].append(name)
-                            else:
-                                data["crates"] = [name]
-                                repos[key] = data
-                        if not found:
-                            match = git_pattern.search(source)
+                            host, site, target = "codeberg.org", "CODEBERG", repos
+                        else:
+                            match = repo_pattern.search(source)
+                            host, site, target = "github.com", "GITHUB", repos
+                            if not match:
+                                match = git_pattern.search(source)
+                                target = gitrepos
+
                         if match:
                             data = match.groupdict()
-                            key = f"https://github.com/{data['org']}/{data['project']}"
-                            if key in gitrepos:
-                                gitrepos[key]["crates"].append(name)
-                            else:
-                                data["crates"] = [name]
-                                gitrepos[key] = data
+                            key = f"https://{host}/{data['org']}/{data['project']}"
+                            if key not in target:
+                                target[key] = {**data, "site": site, "crates": []}
+                            target[key]["crates"].append(name)
                     name = None
                     version = None
     return (crates, repos, gitrepos)
 
 
-def gh_crate_path(project, tag, name):
+def gh_crate_path(project, tag, subdir):
     """
     Determine the path to the crate in the github repository.
     Github will transform tags starting with "v", so account for that.
@@ -137,7 +135,34 @@ def gh_crate_path(project, tag, name):
     new_tag = tag
     if len(tag) > 1 and tag[0] == "v" and tag[1].isdigit():
         new_tag = tag[1:]  # Strips the first character ('v')
-    return f"/construction/{sys.argv[1]}/{project}-{new_tag}/crates/{name}"
+    root = pathlib.PurePosixPath(f"/construction/{sys.argv[1]}/{project}-{new_tag}")
+    return str(root / subdir)
+
+
+def read_crate_paths(hintfile, repos):
+    """Read optional crate:path hints, one crate per line."""
+    try:
+        lines = hintfile.read_text(encoding="utf-8").splitlines()
+    except FileNotFoundError:
+        return {}
+
+    hints = {}
+    for lineno, line in enumerate(lines, 1):
+        if not line.strip():
+            continue
+        location = f"{hintfile}:{lineno}"
+        fields = line.split(":")
+        if len(fields) != 2:
+            raise ValueError(f"{location}: expected one crate:path pair per line")
+        name, subdir = (field.strip() for field in fields)
+        path = pathlib.PurePosixPath(subdir)
+        if not name or not subdir or path.is_absolute() or ".." in path.parts:
+            raise ValueError(f"{location}: expected a crate name and checkout-relative path")
+        matches = sum(repo["crates"].count(name) for repo in repos.values())
+        if name in hints or matches != 1:
+            raise ValueError(f"{location}: expected one hint for one patched crate named {name!r}")
+        hints[name] = path
+    return hints
 
 
 def create_extra_config_toml(folder, repos):
@@ -146,6 +171,7 @@ def create_extra_config_toml(folder, repos):
     """
     filesdir = pathlib.Path(f"{folder}/files")
     config_toml = pathlib.Path(filesdir / "config.toml")
+    hints = read_crate_paths(filesdir / "crate-paths", repos)
     if not repos:
         config_toml.unlink(missing_ok=True)
         return
@@ -161,8 +187,20 @@ def create_extra_config_toml(folder, repos):
             project = repos[key]["project"]
             tag = repos[key]["tag"]
             for name in repos[key]["crates"]:
-                path = gh_crate_path(project, tag, name)
-                fout.write(f'{name} = {{path = "{path}"}}\n')
+                if repos[key]["site"] == "CODEBERG":
+                    root = pathlib.PurePosixPath(f"/construction/{sys.argv[1]}/{project}")
+                    if name != project and name not in hints:
+                        print(
+                            f"warning: no crate-paths hint for Codeberg crate {name!r} "
+                            f"from {key}; assuming checkout root {root}. "
+                            f"If its manifest is elsewhere, add {name}:<relative-path> "
+                            f"to {filesdir / 'crate-paths'}.",
+                            file=sys.stderr,
+                        )
+                    path = root / hints.get(name, ".")
+                else:
+                    path = gh_crate_path(project, tag, hints.get(name, name))
+                fout.write(f'{name} = {{path = {json.dumps(str(path), ensure_ascii=False)}}}\n')
 
 
 def download_groups(crates, repos, gitrepos):
@@ -211,7 +249,8 @@ def cr_sites(crates, repos, gitrepos):
         org = repos[repo]["org"]
         project = repos[repo]["project"]
         tag = repos[repo]["tag"]
-        chunk = f"SITES[gh{index:02d}]=\t\tGITHUB/{org}:{project}:{tag}\n"
+        site = repos[repo]["site"]
+        chunk = f"SITES[gh{index:02d}]=\t\t{site}/{org}:{project}:{tag}\n"
         block = block + chunk
     for repo in gitrepos:
         index = index + 1
@@ -235,16 +274,12 @@ def cr_distfiles(crates, repos, gitrepos):
         counter = counter + 1
         chunk = f"DISTFILE[{counter}]=\t\tgenerated:cr{index:02d}\n"
         block = block + chunk
-    for repo in repos:
-        index = index + 1
-        counter = counter + 1
-        chunk = f"DISTFILE[{counter}]=\t\tgenerated:gh{index:02d}\n"
-        block = block + chunk
-    for repo in gitrepos:
-        index = index + 1
-        counter = counter + 1
-        chunk = f"DISTFILE[{counter}]=\t\tgenerated:gh{index:02d}\n"
-        block = block + chunk
+    for repository_group in (repos, gitrepos):
+        for _ in repository_group:
+            index = index + 1
+            counter = counter + 1
+            chunk = f"DISTFILE[{counter}]=\t\tgenerated:gh{index:02d}\n"
+            block = block + chunk
     return block
 
 
@@ -309,7 +344,11 @@ def main():
     if folder is None:
         return 1
     (crates, repos, gitrepos) = read_lockfile(lockfile)
-    create_extra_config_toml(folder, repos)
+    try:
+        create_extra_config_toml(folder, repos)
+    except ValueError as exc:
+        print(exc, file=sys.stderr)
+        return 1
     generate_spec_sheet(crates, repos, gitrepos, folder, version)
 
 
