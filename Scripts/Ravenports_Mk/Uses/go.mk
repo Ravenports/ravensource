@@ -82,7 +82,7 @@ GO_WRKDIR_BIN=	${WRKDIR}/bin
 GO_ENV+=	CGO_ENABLED=${CGO_ENABLED} \
 		CGO_CFLAGS="${CGO_CFLAGS}" \
 		CGO_LDFLAGS="${CGO_LDFLAGS}" \
-		GOTMPDIR="${WRKDIR}"
+		GOTMPDIR="${WRKDIR}" \
 		GOPROXY="${GO_GOPROXY}"
 
 .  if ${go_ARGS:Mmodules}
@@ -121,7 +121,7 @@ do-build:
 
 .  if !target(do-install) && empty(go_ARGS:Mno_targets)
 do-install:
-	for t in ${GO_TARGET}; do \
+	@for t in ${GO_TARGET}; do \
 		dst=$$(${ECHO_CMD} "$${t}" | \
 			${SED} -Ee 's/^[^:]*:([^:]+).*$$/\1/' -e 's/^\.$$/${NAMEBASE}/'); \
 		src=$$(${BASENAME} "$${dst}"); \
