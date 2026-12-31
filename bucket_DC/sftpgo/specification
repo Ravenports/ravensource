@@ -35,20 +35,11 @@ USERGROUP_SPKG=		primary
 
 RC_SUBR=		sftpgo:primary
 
-BUILD_DEPENDS=		golang:single:std
-
 EXTRACT_DIRTY=		1
 MOUNT_PROCFS=		yes
 
-USES=			cpe
+USES=			cpe go:modules
 CPE_VENDOR=		sftpgo_project
-MAKE_ENV=		GOPROXY=off
-			GOFLAGS="-trimpath -mod=vendor -modcacherw"
-			GO_NO_VENDOR_CHECKS=1
-			GOMAXPROCS={{MAKE_JOBS_NUMBER}}
-			GO_WRKSRC={{WRKSRC}}
-			GOBIN={{WRKDIR}}/bin
-			GO111MODULE=on
 
 pre-configure:
 	${REINPLACE_CMD} -e 's|"templates"|"${PREFIX}/share/sftpgo/templates"|; \
@@ -56,19 +47,12 @@ pre-configure:
 		s|"sftpgo.db"|"/var/db/sftpgo/sftpgo.db"|' \
 		${WRKSRC}/sftpgo.json
 
-do-build:
-	(cd ${WRKSRC} && ${SETENVI} ${MAKE_ENV} \
-		go build -buildmode=exe -v -o ${WRKDIR}/bin/sftpgo)
-
 post-build:
 	${WRKDIR}/bin/sftpgo gen completion bash > ${WRKDIR}/bash_completions
 	${WRKDIR}/bin/sftpgo gen completion fish > ${WRKDIR}/fish_completions
 	${WRKDIR}/bin/sftpgo gen completion zsh > ${WRKDIR}/zsh_completions
 	${MKDIR} ${WRKDIR}/manpages
 	${WRKDIR}/bin/sftpgo gen man --dir ${WRKDIR}/manpages
-
-do-install:
-	${INSTALL_PROGRAM} ${WRKDIR}/bin/sftpgo ${STAGEDIR}${PREFIX}/bin
 
 post-install:
 	${MKDIR} ${STAGEDIR}${PREFIX}/share/sftpgo
