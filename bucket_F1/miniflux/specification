@@ -1,0 +1,53 @@
+# Check files/special.mk when updating to define date and commit
+DEF[PORTVERSION]=	2.3.7
+DEF[TAG]=		v${PORTVERSION}
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		miniflux
+VERSION=		${PORTVERSION}
+KEYWORDS=		www
+VARIANTS=		std
+SDESC[std]=		Self-hosted software to read RSS/Atom/JSON feeds
+HOMEPAGE=		https://miniflux.app/
+CONTACT=		nobody
+
+DOWNLOAD_GROUPS=	main deps
+SITES[main]=		GITHUB/miniflux:v2:${TAG}
+SITES[deps]=		RAVEN/vendorGo
+DISTFILE[1]=		generated:main
+DISTFILE[2]=		miniflux.app-2.3.7-vendor.tar.zst:deps
+DF_INDEX=		1 2
+
+SPKGS[std]=		set primary man
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+LICENSE=		APACHE20:primary
+LICENSE_FILE=		APACHE20:{{WRKSRC}}/LICENSE
+LICENSE_TERMS=		primary:{{WRKDIR}}/TERMS
+LICENSE_SOURCE=		TERMS:{{WRKSRC}}/client/client.go
+LICENSE_AWK=		TERMS:"^package"
+LICENSE_SCHEME=		solo
+
+FPC_EQUIVALENT=		www/miniflux
+
+USERS=			miniflux
+GROUPS=			miniflux
+USERGROUP_SPKG=		primary
+
+RC_SUBR=		miniflux:primary
+
+SUB_LIST=		MINIFLUX_GROUP={{GROUPS}}
+			MINIFLUX_USER={{USERS}}
+PLIST_SUB=		GRP={{GROUPS}}
+			OWN={{USERS}}
+
+USES=			go:modules
+
+post-install:
+	${INSTALL_MAN} ${WRKSRC}/miniflux.1 \
+		${STAGEDIR}${PREFIX}/share/man/man1
+	${INSTALL_DATA} ${FILESDIR}/miniflux.env.sample \
+		${STAGEDIR}${PREFIX}/etc
+	${MKDIR} ${STAGEDIR}${PREFIX}/var/run/miniflux

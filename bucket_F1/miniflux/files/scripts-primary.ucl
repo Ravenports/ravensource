@@ -1,0 +1,9 @@
+post-install-lua: [{
+    args: ""
+    code: <<EOS
+sample = pkg.prefixed_path("etc/miniflux.env.sample")
+pkg.exec({"/usr/bin/chown", "miniflux", sample})
+pkg.exec({"/usr/bin/chgrp", "miniflux", sample})
+pkg.exec({"/bin/chmod", "640", sample})
+EOS
+}]
