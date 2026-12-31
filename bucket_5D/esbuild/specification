@@ -29,12 +29,4 @@ LICENSE=		MIT:single
 LICENSE_FILE=		MIT:{{WRKSRC}}/LICENSE.md
 LICENSE_SCHEME=		solo
 
-BUILD_DEPENDS=		golang:single:std
-
-do-build:
-	cd ${WRKSRC} && \
-		${SETENV} CGO_ENABLED=0 \
-		go build -ldflags="-s -w" -trimpath -mod=vendor -modcacherw ./cmd/esbuild
-
-do-install:
-	${INSTALL_PROGRAM} ${WRKSRC}/esbuild ${STAGEDIR}${PREFIX}/bin
+USES=			go:modules
