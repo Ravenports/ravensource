@@ -135,4 +135,18 @@ do-install:
 	done
 .  endif
 
+_USES_extract+=		668:vendor-relocation
+
+.  if !target(vendor-relocation)
+vendor-relocation:
+	@if [ -d "${WRKDIR}/vendor" ]; then \
+		if [ -e "${WRKSRC}/vendor" ] || [ -L "${WRKSRC}/vendor" ]; then \
+			${ECHO_MSG} "vendor-relocation: destination already exists" >&2; \
+			exit 1; \
+		fi; \
+		mv "${WRKDIR}/vendor" "${WRKSRC}/vendor" && \
+			${ECHO_MSG} "===>  Relocated vendor directory to ${WRKSRC}"; \
+	fi
+.  endif
+
 .endif    # _INCLUDE_USES_GO_MK
