@@ -69,6 +69,7 @@ fi
 output=$script_dir/$name-$version-vendor.tar.zst
 partial=$(mktemp "$script_dir/.go-vendor.XXXXXXXX")
 tar --zstd -cf "$partial" -C "$tmp" vendor
+chmod 644 "$partial"
 mv -f -- "$partial" "$output"
 partial=''
 printf '%s\n' "$output"
