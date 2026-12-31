@@ -1,30 +1,30 @@
-DEF[PORTVERSION]=	2.3.3
+DEF[PORTVERSION]=	2.3.4
 # ------------------------------------------------------------------------
 
 NAMEBASE=		ruby-image_processing
 VERSION=		${PORTVERSION}
 KEYWORDS=		ruby
-VARIANTS=		v33 v34 v40
-SDESC[v33]=		High-level wrapper for processing images (v33)
+VARIANTS=		v34 v40 v41
 SDESC[v34]=		High-level wrapper for processing images (v34)
 SDESC[v40]=		High-level wrapper for processing images (v40)
+SDESC[v41]=		High-level wrapper for processing images (v41)
 HOMEPAGE=		https://github.com/janko/image_processing
 CONTACT=		Ruby_Automaton[ruby@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
 SITES[main]=		RUBYGEMS/
-DISTFILE[1]=		image_processing-2.3.3.gem:main
+DISTFILE[1]=		image_processing-2.3.4.gem:main
 DIST_SUBDIR=		ruby
 
-SPKGS[v33]=		single
 SPKGS[v34]=		single
 SPKGS[v40]=		single
+SPKGS[v41]=		single
 
-OPTIONS_AVAILABLE=	RUBY33 RUBY34 RUBY40
+OPTIONS_AVAILABLE=	RUBY34 RUBY40 RUBY41
 OPTIONS_STANDARD=	none
-VOPTS[v33]=		RUBY33=ON RUBY34=OFF RUBY40=OFF
-VOPTS[v34]=		RUBY33=OFF RUBY34=ON RUBY40=OFF
-VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
+VOPTS[v34]=		RUBY34=ON RUBY40=OFF RUBY41=OFF
+VOPTS[v40]=		RUBY34=OFF RUBY40=ON RUBY41=OFF
+VOPTS[v41]=		RUBY34=OFF RUBY40=OFF RUBY41=ON
 
 # License listed inside gem specification
 # => UNSET
@@ -38,9 +38,9 @@ VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
 DISTNAME=		image_processing-${PORTVERSION}
 GENERATED=		yes
 
-[RUBY33].USES_ON=			gem:v33
 [RUBY34].USES_ON=			gem:v34
 [RUBY40].USES_ON=			gem:v40
+[RUBY41].USES_ON=			gem:v41
 
 USES=			cpe
 CPE_VENDOR=		image_processing_project

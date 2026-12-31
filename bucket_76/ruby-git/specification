@@ -1,30 +1,30 @@
-DEF[PORTVERSION]=	6.1.1
+DEF[PORTVERSION]=	6.1.2
 # ------------------------------------------------------------------------
 
 NAMEBASE=		ruby-git
 VERSION=		${PORTVERSION}
 KEYWORDS=		ruby
-VARIANTS=		v33 v34 v40
-SDESC[v33]=		Wraps system calls to the git library (v33)
+VARIANTS=		v34 v40 v41
 SDESC[v34]=		Wraps system calls to the git library (v34)
 SDESC[v40]=		Wraps system calls to the git library (v40)
+SDESC[v41]=		Wraps system calls to the git library (v41)
 HOMEPAGE=		https://github.com/ruby-git/ruby-git
 CONTACT=		Ruby_Automaton[ruby@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
 SITES[main]=		RUBYGEMS/
-DISTFILE[1]=		git-6.1.1.gem:main
+DISTFILE[1]=		git-6.1.2.gem:main
 DIST_SUBDIR=		ruby
 
-SPKGS[v33]=		single
 SPKGS[v34]=		single
 SPKGS[v40]=		single
+SPKGS[v41]=		single
 
-OPTIONS_AVAILABLE=	RUBY33 RUBY34 RUBY40
+OPTIONS_AVAILABLE=	RUBY34 RUBY40 RUBY41
 OPTIONS_STANDARD=	none
-VOPTS[v33]=		RUBY33=ON RUBY34=OFF RUBY40=OFF
-VOPTS[v34]=		RUBY33=OFF RUBY34=ON RUBY40=OFF
-VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
+VOPTS[v34]=		RUBY34=ON RUBY40=OFF RUBY41=OFF
+VOPTS[v40]=		RUBY34=OFF RUBY40=ON RUBY41=OFF
+VOPTS[v41]=		RUBY34=OFF RUBY40=OFF RUBY41=ON
 
 # License listed inside gem specification
 # => UNSET
@@ -54,12 +54,6 @@ VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
 DISTNAME=		git-${PORTVERSION}
 GENERATED=		yes
 
-[RUBY33].USES_ON=			gem:v33
-[RUBY33].BUILDRUN_DEPENDS_ON=		ruby-activesupport:single:v33
-					ruby-addressable:single:v33
-					ruby-logger:single:v33
-					ruby-process_executer:single:v33
-					ruby-rchardet:single:v33
 [RUBY34].USES_ON=			gem:v34
 [RUBY34].BUILDRUN_DEPENDS_ON=		ruby-activesupport:single:v34
 					ruby-addressable:single:v34
@@ -72,6 +66,12 @@ GENERATED=		yes
 					ruby-logger:single:v40
 					ruby-process_executer:single:v40
 					ruby-rchardet:single:v40
+[RUBY41].USES_ON=			gem:v41
+[RUBY41].BUILDRUN_DEPENDS_ON=		ruby-activesupport:single:v41
+					ruby-addressable:single:v41
+					ruby-logger:single:v41
+					ruby-process_executer:single:v41
+					ruby-rchardet:single:v41
 
 USES=			cpe
 CPE_VENDOR=		ruby-git_project

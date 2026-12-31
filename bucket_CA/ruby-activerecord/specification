@@ -4,10 +4,10 @@ DEF[PORTVERSION]=	8.1.4.1
 NAMEBASE=		ruby-activerecord
 VERSION=		${PORTVERSION}
 KEYWORDS=		ruby
-VARIANTS=		v33 v34 v40
-SDESC[v33]=		Database mapper for Rails (v33)
+VARIANTS=		v34 v40 v41
 SDESC[v34]=		Database mapper for Rails (v34)
 SDESC[v40]=		Database mapper for Rails (v40)
+SDESC[v41]=		Database mapper for Rails (v41)
 HOMEPAGE=		https://rubyonrails.org
 CONTACT=		Ruby_Automaton[ruby@ravenports.com]
 
@@ -16,15 +16,15 @@ SITES[main]=		RUBYGEMS/
 DISTFILE[1]=		activerecord-8.1.4.1.gem:main
 DIST_SUBDIR=		ruby
 
-SPKGS[v33]=		single
 SPKGS[v34]=		single
 SPKGS[v40]=		single
+SPKGS[v41]=		single
 
-OPTIONS_AVAILABLE=	RUBY33 RUBY34 RUBY40
+OPTIONS_AVAILABLE=	RUBY34 RUBY40 RUBY41
 OPTIONS_STANDARD=	none
-VOPTS[v33]=		RUBY33=ON RUBY34=OFF RUBY40=OFF
-VOPTS[v34]=		RUBY33=OFF RUBY34=ON RUBY40=OFF
-VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
+VOPTS[v34]=		RUBY34=ON RUBY40=OFF RUBY41=OFF
+VOPTS[v40]=		RUBY34=OFF RUBY40=ON RUBY41=OFF
+VOPTS[v41]=		RUBY34=OFF RUBY40=OFF RUBY41=ON
 
 # License listed inside gem specification
 # => UNSET
@@ -37,10 +37,6 @@ VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
 DISTNAME=		activerecord-${PORTVERSION}
 GENERATED=		yes
 
-[RUBY33].USES_ON=			gem:v33
-[RUBY33].BUILDRUN_DEPENDS_ON=		ruby-activesupport:single:v33
-					ruby-activemodel:single:v33
-					ruby-timeout:single:v33
 [RUBY34].USES_ON=			gem:v34
 [RUBY34].BUILDRUN_DEPENDS_ON=		ruby-activesupport:single:v34
 					ruby-activemodel:single:v34
@@ -49,6 +45,10 @@ GENERATED=		yes
 [RUBY40].BUILDRUN_DEPENDS_ON=		ruby-activesupport:single:v40
 					ruby-activemodel:single:v40
 					ruby-timeout:single:v40
+[RUBY41].USES_ON=			gem:v41
+[RUBY41].BUILDRUN_DEPENDS_ON=		ruby-activesupport:single:v41
+					ruby-activemodel:single:v41
+					ruby-timeout:single:v41
 
 USES=			cpe
 CPE_VENDOR=		activerecord_project

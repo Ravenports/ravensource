@@ -4,10 +4,10 @@ DEF[PORTVERSION]=	4.10.0
 NAMEBASE=		ruby-facter
 VERSION=		${PORTVERSION}
 KEYWORDS=		ruby
-VARIANTS=		v33 v34 v40
-SDESC[v33]=		Facter, a system inventory tool (v33)
+VARIANTS=		v34 v40 v41
 SDESC[v34]=		Facter, a system inventory tool (v34)
 SDESC[v40]=		Facter, a system inventory tool (v40)
+SDESC[v41]=		Facter, a system inventory tool (v41)
 HOMEPAGE=		https://github.com/puppetlabs/facter
 CONTACT=		Ruby_Automaton[ruby@ravenports.com]
 
@@ -16,15 +16,15 @@ SITES[main]=		RUBYGEMS/
 DISTFILE[1]=		facter-4.10.0.gem:main
 DIST_SUBDIR=		ruby
 
-SPKGS[v33]=		single
 SPKGS[v34]=		single
 SPKGS[v40]=		single
+SPKGS[v41]=		single
 
-OPTIONS_AVAILABLE=	RUBY33 RUBY34 RUBY40
+OPTIONS_AVAILABLE=	RUBY34 RUBY40 RUBY41
 OPTIONS_STANDARD=	none
-VOPTS[v33]=		RUBY33=ON RUBY34=OFF RUBY40=OFF
-VOPTS[v34]=		RUBY33=OFF RUBY34=ON RUBY40=OFF
-VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
+VOPTS[v34]=		RUBY34=ON RUBY40=OFF RUBY41=OFF
+VOPTS[v40]=		RUBY34=OFF RUBY40=ON RUBY41=OFF
+VOPTS[v41]=		RUBY34=OFF RUBY40=OFF RUBY41=ON
 
 # License listed inside gem specification
 # => UNSET
@@ -46,14 +46,14 @@ VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
 DISTNAME=		facter-${PORTVERSION}
 GENERATED=		yes
 
-[RUBY33].USES_ON=			gem:v33
-[RUBY33].BUILDRUN_DEPENDS_ON=		ruby-hocon:single:v33
-					ruby-thor:single:v33
 [RUBY34].USES_ON=			gem:v34
 [RUBY34].BUILDRUN_DEPENDS_ON=		ruby-hocon:single:v34
 					ruby-thor:single:v34
 [RUBY40].USES_ON=			gem:v40
 [RUBY40].BUILDRUN_DEPENDS_ON=		ruby-hocon:single:v40
 					ruby-thor:single:v40
+[RUBY41].USES_ON=			gem:v41
+[RUBY41].BUILDRUN_DEPENDS_ON=		ruby-hocon:single:v41
+					ruby-thor:single:v41
 
 [RUBY40].BROKEN_ON=			Not certified for ruby 4.0

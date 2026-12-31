@@ -1,30 +1,30 @@
-DEF[PORTVERSION]=	6.2.3
+DEF[PORTVERSION]=	6.3.0
 # ------------------------------------------------------------------------
 
 NAMEBASE=		ruby-openfact
 VERSION=		${PORTVERSION}
 KEYWORDS=		ruby
-VARIANTS=		v33 v34 v40
-SDESC[v33]=		OpenFact, a system inventory tool (v33)
+VARIANTS=		v34 v40 v41
 SDESC[v34]=		OpenFact, a system inventory tool (v34)
 SDESC[v40]=		OpenFact, a system inventory tool (v40)
+SDESC[v41]=		OpenFact, a system inventory tool (v41)
 HOMEPAGE=		https://github.com/OpenVoxProject/openfact/
 CONTACT=		Ruby_Automaton[ruby@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
 SITES[main]=		RUBYGEMS/
-DISTFILE[1]=		openfact-6.2.3.gem:main
+DISTFILE[1]=		openfact-6.3.0.gem:main
 DIST_SUBDIR=		ruby
 
-SPKGS[v33]=		single
 SPKGS[v34]=		single
 SPKGS[v40]=		single
+SPKGS[v41]=		single
 
-OPTIONS_AVAILABLE=	RUBY33 RUBY34 RUBY40
+OPTIONS_AVAILABLE=	RUBY34 RUBY40 RUBY41
 OPTIONS_STANDARD=	none
-VOPTS[v33]=		RUBY33=ON RUBY34=OFF RUBY40=OFF
-VOPTS[v34]=		RUBY33=OFF RUBY34=ON RUBY40=OFF
-VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
+VOPTS[v34]=		RUBY34=ON RUBY40=OFF RUBY41=OFF
+VOPTS[v40]=		RUBY34=OFF RUBY40=ON RUBY41=OFF
+VOPTS[v41]=		RUBY34=OFF RUBY40=OFF RUBY41=ON
 
 # License listed inside gem specification
 # => UNSET
@@ -40,26 +40,18 @@ VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
 #   ffi (>= 1.15.5, < 1.18.0, != 1.16.0, != 1.16.1, != 1.16.2, development)
 #   rake (~> 13.0, >= 13.0.6, development)
 #   rspec (~> 3.0, development)
-#   rubocop (~> 1.92.0, development)
+#   rubocop (~> 1.93.0, development)
 #   rubocop-performance (~> 1.5, development)
 #   rubocop-rake (< 1, development)
 #   rubocop-rspec (>= 2.10, < 4, development)
-#   simplecov (~> 0.17, development)
+#   simplecov (>= 0.17, < 2, development)
 #   sys-filesystem (~> 1.4, development)
-#   webmock (~> 3.12, development)
+#   webmock (~> 5.1, development)
 #   yard (~> 0.9, development)
 
 DISTNAME=		openfact-${PORTVERSION}
 GENERATED=		yes
 
-[RUBY33].USES_ON=			gem:v33
-[RUBY33].BUILDRUN_DEPENDS_ON=		ruby-base64:single:v33
-					ruby-benchmark:single:v33
-					ruby-hocon:single:v33
-					ruby-logger:single:v33
-					ruby-ostruct:single:v33
-					ruby-thor:single:v33
-					ruby-tsort:single:v33
 [RUBY34].USES_ON=			gem:v34
 [RUBY34].BUILDRUN_DEPENDS_ON=		ruby-base64:single:v34
 					ruby-benchmark:single:v34
@@ -76,4 +68,12 @@ GENERATED=		yes
 					ruby-ostruct:single:v40
 					ruby-thor:single:v40
 					ruby-tsort:single:v40
+[RUBY41].USES_ON=			gem:v41
+[RUBY41].BUILDRUN_DEPENDS_ON=		ruby-base64:single:v41
+					ruby-benchmark:single:v41
+					ruby-hocon:single:v41
+					ruby-logger:single:v41
+					ruby-ostruct:single:v41
+					ruby-thor:single:v41
+					ruby-tsort:single:v41
 

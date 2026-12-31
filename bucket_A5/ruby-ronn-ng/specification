@@ -4,10 +4,10 @@ DEF[PORTVERSION]=	0.10.1
 NAMEBASE=		ruby-ronn-ng
 VERSION=		${PORTVERSION}
 KEYWORDS=		ruby
-VARIANTS=		v33 v34 v40
-SDESC[v33]=		Builds man pages from Markdown (v33)
+VARIANTS=		v34 v40 v41
 SDESC[v34]=		Builds man pages from Markdown (v34)
 SDESC[v40]=		Builds man pages from Markdown (v40)
+SDESC[v41]=		Builds man pages from Markdown (v41)
 HOMEPAGE=		https://github.com/apjanke/ronn-ng
 CONTACT=		Ruby_Automaton[ruby@ravenports.com]
 
@@ -16,15 +16,15 @@ SITES[main]=		RUBYGEMS/
 DISTFILE[1]=		ronn-ng-0.10.1.gem:main
 DIST_SUBDIR=		ruby
 
-SPKGS[v33]=		single
 SPKGS[v34]=		single
 SPKGS[v40]=		single
+SPKGS[v41]=		single
 
-OPTIONS_AVAILABLE=	RUBY33 RUBY34 RUBY40
+OPTIONS_AVAILABLE=	RUBY34 RUBY40 RUBY41
 OPTIONS_STANDARD=	none
-VOPTS[v33]=		RUBY33=ON RUBY34=OFF RUBY40=OFF
-VOPTS[v34]=		RUBY33=OFF RUBY34=ON RUBY40=OFF
-VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
+VOPTS[v34]=		RUBY34=ON RUBY40=OFF RUBY41=OFF
+VOPTS[v40]=		RUBY34=OFF RUBY40=ON RUBY41=OFF
+VOPTS[v41]=		RUBY34=OFF RUBY40=OFF RUBY41=ON
 
 # License listed inside gem specification
 # => UNSET
@@ -44,11 +44,6 @@ VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
 DISTNAME=		ronn-ng-${PORTVERSION}
 GENERATED=		yes
 
-[RUBY33].USES_ON=			gem:v33
-[RUBY33].BUILDRUN_DEPENDS_ON=		ruby-kramdown:single:v33
-					ruby-kramdown-parser-gfm:single:v33
-					ruby-mustache:single:v33
-					ruby-nokogiri:single:v33
 [RUBY34].USES_ON=			gem:v34
 [RUBY34].BUILDRUN_DEPENDS_ON=		ruby-kramdown:single:v34
 					ruby-kramdown-parser-gfm:single:v34
@@ -59,4 +54,9 @@ GENERATED=		yes
 					ruby-kramdown-parser-gfm:single:v40
 					ruby-mustache:single:v40
 					ruby-nokogiri:single:v40
+[RUBY41].USES_ON=			gem:v41
+[RUBY41].BUILDRUN_DEPENDS_ON=		ruby-kramdown:single:v41
+					ruby-kramdown-parser-gfm:single:v41
+					ruby-mustache:single:v41
+					ruby-nokogiri:single:v41
 

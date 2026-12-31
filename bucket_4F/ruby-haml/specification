@@ -4,10 +4,10 @@ DEF[PORTVERSION]=	7.5.2
 NAMEBASE=		ruby-haml
 VERSION=		${PORTVERSION}
 KEYWORDS=		ruby
-VARIANTS=		v33 v34 v40
-SDESC[v33]=		HTML Abstraction Markup Language (v33)
+VARIANTS=		v34 v40 v41
 SDESC[v34]=		HTML Abstraction Markup Language (v34)
 SDESC[v40]=		HTML Abstraction Markup Language (v40)
+SDESC[v41]=		HTML Abstraction Markup Language (v41)
 HOMEPAGE=		https://haml.info
 CONTACT=		Ruby_Automaton[ruby@ravenports.com]
 
@@ -16,15 +16,15 @@ SITES[main]=		RUBYGEMS/
 DISTFILE[1]=		haml-7.5.2.gem:main
 DIST_SUBDIR=		ruby
 
-SPKGS[v33]=		single
 SPKGS[v34]=		single
 SPKGS[v40]=		single
+SPKGS[v41]=		single
 
-OPTIONS_AVAILABLE=	RUBY33 RUBY34 RUBY40
+OPTIONS_AVAILABLE=	RUBY34 RUBY40 RUBY41
 OPTIONS_STANDARD=	none
-VOPTS[v33]=		RUBY33=ON RUBY34=OFF RUBY40=OFF
-VOPTS[v34]=		RUBY33=OFF RUBY34=ON RUBY40=OFF
-VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
+VOPTS[v34]=		RUBY34=ON RUBY40=OFF RUBY41=OFF
+VOPTS[v40]=		RUBY34=OFF RUBY40=ON RUBY41=OFF
+VOPTS[v41]=		RUBY34=OFF RUBY40=OFF RUBY41=ON
 
 # License listed inside gem specification
 # => UNSET
@@ -50,11 +50,6 @@ VOPTS[v40]=		RUBY33=OFF RUBY34=OFF RUBY40=ON
 DISTNAME=		haml-${PORTVERSION}
 GENERATED=		yes
 
-[RUBY33].USES_ON=			gem:v33
-[RUBY33].BUILDRUN_DEPENDS_ON=		ruby-prism:single:v33
-					ruby-temple:single:v33
-					ruby-thor:single:v33
-					ruby-tilt:single:v33
 [RUBY34].USES_ON=			gem:v34
 [RUBY34].BUILDRUN_DEPENDS_ON=		ruby-prism:single:v34
 					ruby-temple:single:v34
@@ -65,6 +60,11 @@ GENERATED=		yes
 					ruby-temple:single:v40
 					ruby-thor:single:v40
 					ruby-tilt:single:v40
+[RUBY41].USES_ON=			gem:v41
+[RUBY41].BUILDRUN_DEPENDS_ON=		ruby-prism:single:v41
+					ruby-temple:single:v41
+					ruby-thor:single:v41
+					ruby-tilt:single:v41
 
 USES=			cpe shebangfix
 CPE_VENDOR=		haml
