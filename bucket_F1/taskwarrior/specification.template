@@ -1,8 +1,11 @@
 DEF[PORTVERSION]=	%%VERSION%%
-# No longer true, only the root Cargo.lock exists
-# two cargo locks, must be manually combined.
-# task-x/src/taskchampion-cpp/corrosion/generator/Cargo.lock
-# task-x/Cargo.lock
+# Corrosion builds cxxbridge-cmd with its own Cargo.lock. The offline
+# vendor list must include the exact crate versions pinned in both files.
+# Check these paths relative to the source root:
+#   Cargo.lock
+#   cargo-crates/cxxbridge-cmd-<version>/Cargo.lock
+# The manual entries below supplement the main lockfile's pins; they do not
+# replace them. Recheck both lockfiles when cxxbridge-cmd is updated.
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		taskwarrior
@@ -14,12 +17,28 @@ HOMEPAGE=		https://taskwarrior.org/
 CONTACT=		nobody
 
 %%DOWNLOAD_GROUPS%%
+			cr339 cr340 cr341 cr342 cr343 cr344 corrosion
 SITES[main]=		https://github.com/GothenburgBitFactory/taskwarrior/releases/download/v${PORTVERSION}/
 %%CR_SITES%%
+SITES[cr339]=		CRATES/clap:4.6.7
+SITES[cr340]=		CRATES/clap_builder:4.6.7
+SITES[cr341]=		CRATES/clap_lex:1.1.1
+SITES[cr342]=		CRATES/indexmap:2.14.2
+SITES[cr343]=		CRATES/syn:3.0.7
+SITES[cr344]=		CRATES/unicode-ident:1.0.26
+SITES[corrosion]=	GITHUB/corrosion-rs:corrosion:v0.5.2:src/taskchampion-cpp/corrosion
 
 DISTFILE[1]=		task-${PORTVERSION}.tar.gz:main
 %%CR_DISTFILES%%
+DISTFILE[340]=		generated:cr339
+DISTFILE[341]=		generated:cr340
+DISTFILE[342]=		generated:cr341
+DISTFILE[343]=		generated:cr342
+DISTFILE[344]=		generated:cr343
+DISTFILE[345]=		generated:cr344
+DISTFILE[346]=		generated:corrosion
 %%DF_INDEX%%
+			340 341 342 343 344 345 346
 
 SPKGS[std]=		set primary docs man
 
@@ -38,7 +57,8 @@ BUILD_DEPENDS=		libuuid:dev:std
 			clang:compiler:std
 BUILDRUN_DEPENDS=	libuuid:primary:std
 
-USES=			cargo cmake shebangfix execinfo cclibs:primary c++:primary
+USES=			cargo cmake shebangfix execinfo pkgconfig
+			cclibs:primary c++:primary
 DISTNAME=		task-${PORTVERSION}
 CMAKE_ARGS=		-DTASK_DOCDIR:STRING=share/doc/taskwarrior
 SHEBANG_FILES=		scripts/*/*.pl
