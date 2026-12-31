@@ -134,6 +134,7 @@ headers_MidnightBSD_dirs=\
 	netipsec \
 	netinet \
 	netinet6 \
+	netpfil \
 	nfsclient \
 	rpc \
 	rpcsvc \
