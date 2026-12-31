@@ -6,6 +6,7 @@ DEF[LLVM_VERSION]=	EXTRACT_INFO(LLVM23_VERSION)
 DEF[PORTREVISION]=	0
 DEF[MAJORMIN]=		${LLVM_VERSION:R}
 DEF[MAJOR]=		${LLVM_VERSION:R:R}
+DEF[MBSD64_TARGET]=	EXTRACT_INFO(MIDNIGHT64_CC_TARGET)
 DEF[WORKNAME]=		llvm-project-${LLVM_VERSION}.src
 DEF[DSUBDIR]=		llvm23
 # ----------------------------------------------------------------------------
@@ -55,8 +56,14 @@ CMAKE_ARGS=		-DLIBOMP_FORTRAN_MODULES:BOOL=OFF
 PLIST_SUB=		LLVM_MAJOR="${MAJOR}"
 			LLVM_MAJORMIN="${MAJORMIN}"
 
+VAR_OPSYS[midnightbsd]=	CMAKE_ARGS=-DCMAKE_SYSTEM_NAME=FreeBSD
+
 [SUNOS].BUILD_DEPENDS_OFF=		${LLDBASE}:primary:std
 [SUNOS].CMAKE_ARGS_OFF=			-DLLVM_USE_LINKER=lld
+
+pre-configure-midnightbsd:
+	${REINPLACE_CMD} -e 's|get_host_triple(LLVM_HOST_TRIPLE)|SET(LLVM_HOST_TRIPLE ${MBSD64_TARGET})|'\
+		${WRKSRC}/CMakeLists.txt
 
 post-install:
 	${FIND} ${STAGEDIR}${PREFIX} -name "*.so" |\
