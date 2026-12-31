@@ -6,19 +6,22 @@ jsonargparse
 Docs: https://jsonargparse.readthedocs.io/ | Source:
 https://github.com/mauvilsa/jsonargparse/
 
-jsonargparse is a library for creating command-line interfaces (CLIs) and
-making Python apps easily configurable. It is a well-maintained project
-with
-frequent releases, adhering to high standards of development: semantic
+jsonargparse turns type-hinted functions and classes into configurable
+Python apps and command-line interfaces (CLIs), with values parsed from
+config
+files, command line and environment variables. It is a well-maintained
+project
+with frequent releases, adhering to high standards of development: semantic
 versioning, deprecation periods, changelog, automated testing, and full
 test
 coverage.
 
-Although jsonargparse might not be widely recognized yet, it already boasts
-a [substantial user base
-]. Most notably,
-it serves as the framework behind pytorch-lightning's [LightningCLI
-].
+[Thousands of repositories
+] depend on
+jsonargparse. Most notably, it is the framework behind PyTorch Lightning's
+[LightningCLI
+]. See `Used
+by`_ for more examples, from backup tools to cosmology.
 
 The documentation is a reference that describes each feature in isolation,
 which
@@ -77,24 +80,21 @@ Features
 --------
 
 jsonargparse is user-friendly and encourages the development of **clean,
-high-quality code**. It encompasses numerous powerful features, some unique
-to
-jsonargparse, while also combining advantages found in similar packages:
+high-quality code**. The features that most set it apart are:
 
-- **Automatic** creation of CLIs, like [Fire
- ], [Typer
- ], [Clize
- ] and [Tyro
- ].
+- **Non-intrusive:** works with existing code as is, without special base
+  classes, decorators or parsing-specific type hints, see `Design
+principles`_.
 
-- Use **type hints** for argument validation, like [Typer
- ], [Tap
- ] and [Tyro
- ].
+- **Dependency injection:** support types that expect a class instance and
+  callables that return a class instance.
 
-- Use of **docstrings** for automatic generation of help, like [Tap
- ], [Tyro
- ] and [SimpleParsing
- ].
+- **Keyword arguments introspection:** resolving of parameters used via
+  ``**kwargs``.
 
-- Parse from **configuration files** and **environment variables**, like
+- **Argument linking:** directing parsed values to multiple parameters,
+  preventing unnecessary interpolation in configs.
+
+Other notable features include:
+
+- **Extensive type hint support:** nested types (union, optional),

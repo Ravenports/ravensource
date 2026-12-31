@@ -8,12 +8,14 @@ through an API and a CLI.
 Requires Python 3.11 or later.
 <!-- [[[end]]] (sum: Q+Gi4CBySL) -->
 
-The bill of materials tooling of the fleet: the two documents of a package
-(CycloneDX 1.6 and SPDX 3.0.1) judged
-against each other and against the project, and brought in step; and the
-runtime half every member ships.
-Each document on its own is judged by its lint package, [cyclonedx-lint]
-and [spdx-lint]; sbom judges the rest, through a neutral model of both.
+Keeps the two bills of materials of a Python package, CycloneDX 1.6 and
+SPDX 3.0.1, in step with each other and with
+the project: its version, its pins, its extras.
+`sbom fix` brings them in step; `sbom vendor` gives a package the code to
+show its own bill of materials, as released
+and as installed.
+Each document on its own is judged by [cyclonedx-lint] and
+[spdx-lint]; sbom judges the two together and against the project.
 
 ## Install
 
@@ -24,6 +26,7 @@ pip install 'sbom[fast-schema]'   # the schema checks by jsonschema-rs
 
 ## Quickstart
 
+The [quickstart] runs this on a small project of its own.
 In a project with `docs/sbom/{cyclonedx,spdx}.json`, `pyproject.toml` and
 the pins in `requirements.txt`:
 
@@ -88,13 +91,10 @@ runtime-extras = ['yaml']                    # the extras the SBOM covers
 
 ## The runtime half
 
-`sbom vendor` writes the modules every member of the fleet ships without
-dependencies (`_sbom.py`, `_requirement.py`,
+`sbom vendor` writes the modules a package ships, without dependencies, to
+show its own bill of materials (`_sbom.py`, `_requirement.py`,
 `_inventory.py`: `<pkg>.sbom(view, form)` and `info
 sbom|env|licenses|version`) and their shared tests, as sbom holds them;
 `--check` compares, `--stdout NAME` prints one file for a redirect or a
 diff.
 sbom takes them from itself: `sbom info sbom --as installed --spdx` is the
-SPDX document of this installation.
-
-## Shell completion

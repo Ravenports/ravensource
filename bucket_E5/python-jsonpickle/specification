@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	4.1.4
+DEF[PORTVERSION]=	5.0.0
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-jsonpickle
@@ -11,7 +11,7 @@ HOMEPAGE=		https://jsonpickle.readthedocs.io/
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/c9/25/7fc775e2c25d5484a1333bb2d3d59adf024438dee1ff416675293fb6ea75
+SITES[main]=		PYPIWHL/45/6b/70eebb9651ac0019b4ec54cbe0ea8296b2d33b6e34a744ae5f6b439da077
 DISTFILE[1]=		jsonpickle-${PORTVERSION}-py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -24,26 +24,25 @@ VOPTS[v14]=		PY314=ON PY315=OFF
 VOPTS[v15]=		PY314=OFF PY315=ON
 
 # License listed at PyPI
-# BSD-3-Clause
+# Not provided.
 
 GENERATED=		yes
 DISTNAME=		jsonpickle-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
 # pytest-cov; extra == "cov"
-# black; extra == "dev"
 # pyupgrade; extra == "dev"
 # pytest!=8.1.*,>=6.0; extra == "testing"
-# pytest-benchmark; extra == "testing"
 # pytest-benchmark[histogram]; extra == "testing"
 # pytest-checkdocs>=1.2.3; extra == "testing"
 # pytest-enabler>=1.0.1; extra == "testing"
 # pytest-ruff>=0.2.1; extra == "testing"
-# bson; extra == "testing"
+# bson; python_version < "3.14" and extra == "testing"
 # ecdsa; extra == "testing"
 # feedparser; extra == "testing"
 # gmpy2; extra == "testing"
-# numpy; extra == "testing"
+# isort; extra == "testing"
+# numpy>=1.23; extra == "testing"
 # pandas; extra == "testing"
 # pymongo; extra == "testing"
 # PyYAML; extra == "testing"
@@ -54,6 +53,8 @@ DISTNAME=		jsonpickle-${PORTVERSION}.dist-info
 # sqlalchemy; extra == "testing"
 # ujson; extra == "testing"
 # atheris~=2.3.0; python_version < "3.12" and extra == "testing"
+# mypy; extra == "testing"
+# pandas-stubs; extra == "testing"
 # furo; extra == "docs"
 # rst.linker>=1.9; extra == "docs"
 # sphinx>=3.5; extra == "docs"
@@ -61,6 +62,7 @@ DISTNAME=		jsonpickle-${PORTVERSION}.dist-info
 # setuptools>=61.2; extra == "packaging"
 # setuptools_scm[toml]>=6.0; extra == "packaging"
 # twine; extra == "packaging"
+# pypi-attestations; extra == "packaging"
 
 [PY314].USES_ON=			python:v14,wheel
 [PY315].USES_ON=			python:v15,wheel

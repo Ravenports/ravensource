@@ -22,6 +22,8 @@ pip install spdx-lint
 
 ## Quickstart
 
+The [quickstart] runs these on documents of its own.
+
 ```
 $ spdx-lint docs/sbom/spdx.json
 + docs/sbom/spdx.json: ok: 0 finding(s)
@@ -91,10 +93,8 @@ document lists them.
 sbom projects documents into its neutral model through the reads and turns
 its edits into these calls.
 
-## Shell completion
+## Bill of materials
 
-Completion scripts for bash, fish, and zsh are in the source tree under
-`docs/completion/`
-(`spdx-lint.bash`, `spdx-lint.fish`, `spdx-lint.zsh`), derived from the
-parser of the command line; each script says where it goes.
-
+`spdx-lint --sbom released` prints the SBOM declared at release and bundled
+in the package, `spdx-lint --sbom installed` the SBOM
+of this installation; `--sbom-format` chooses a summary (`text`, `json`) or

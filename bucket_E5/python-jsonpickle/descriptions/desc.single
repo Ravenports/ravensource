@@ -33,26 +33,25 @@ file.
 
 .. code-block:: python
 
-    import jsonpickle
-    from dataclasses import dataclass
-   
-    @dataclass
-    class Example:
-        data: str
-   
-   
-    ex = Example("value1")
-    encoded_instance = jsonpickle.encode(ex)
-    assert encoded_instance == '{"py/object": "__main__.Example", "data":
+   import jsonpickle
+   from dataclasses import dataclass
+
+   @dataclass
+   class Example:
+       data: str
+
+   ex = Example("value1")
+   encoded_instance = jsonpickle.encode(ex)
+   assert encoded_instance == '{"py/object": "__main__.Example", "data":
 "value1"}'
-   
-    with open("example.json", "w+") as f:
-        f.write(encoded_instance)
-   
-    with open("example.json", "r+") as f:
-        written_instance = f.read()
-        decoded_instance = jsonpickle.decode(written_instance)
-    assert decoded_instance == ex
+
+   with open("example.json", "w+") as f:
+       f.write(encoded_instance)
+
+   with open("example.json", "r+") as f:
+       written_instance = f.read()
+       decoded_instance = jsonpickle.decode(written_instance)
+   assert decoded_instance == ex
 
 For more examples, see the [examples directory on GitHub] for example
 scripts. These can be run on your local machine to see how jsonpickle works
@@ -98,3 +97,4 @@ Install from pip for the latest stable release:
 
 ::
 
+    pip install jsonpickle

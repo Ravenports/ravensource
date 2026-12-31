@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	4.55.0
+DEF[PORTVERSION]=	5.0.0
 # ------------------------------------------------------------------------
 
 NAMEBASE=		python-jsonargparse
@@ -11,7 +11,7 @@ HOMEPAGE=		https://pypi.org/project/jsonargparse/
 CONTACT=		Python_Automaton[python@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		PYPIWHL/e8/74/00ee52290b5342e1724ba7d13d6bb0494fb5883857b27dda1fb38db01cbd
+SITES[main]=		PYPIWHL/35/ac/f366a37b9d6c2e4f6943b2078e12a16ead58e528d5ebc6603d8456451c70
 DISTFILE[1]=		jsonargparse-${PORTVERSION}-py3-none-any.whl:main
 DIST_SUBDIR=		python-src
 
@@ -30,31 +30,32 @@ GENERATED=		yes
 DISTNAME=		jsonargparse-${PORTVERSION}.dist-info
 
 # Requires-Dist extracted from wheel metadata
-# PyYAML>=3.13
 # jsonargparse[signatures]; extra == "all"
 # jsonargparse[yaml]; extra == "all"
-# jsonargparse[jsonschema]; extra == "all"
-# jsonargparse[jsonnet]; extra == "all"
 # jsonargparse[toml]; extra == "all"
+# jsonargparse[jsonnet]; extra == "all"
+# jsonargparse[jsonschema]; extra == "all"
 # jsonargparse[urls]; extra == "all"
 # jsonargparse[fsspec]; extra == "all"
 # jsonargparse[ruamel]; extra == "all"
 # jsonargparse[omegaconf]; extra == "all"
 # jsonargparse[typing-extensions]; extra == "all"
+# jsonargparse[docstrings]; extra == "signatures"
+# jsonargparse[typeshed]; extra == "signatures"
 # jsonargparse[typing-extensions]; extra == "signatures"
-# docstring-parser>=0.17; extra == "signatures"
-# typeshed-client>=2.8.2; extra == "signatures"
 # PyYAML>=3.13; extra == "yaml"
-# toml>=0.10.2; extra == "toml"
+# tomli>=2.0.1; python_version < "3.11" and extra == "toml"
+# tomli-w>=1.0.0; extra == "toml"
 # jsonnet>=0.21.0; extra == "jsonnet"
 # jsonschema>=3.2.0; extra == "jsonschema"
 # requests>=2.18.4; extra == "urls"
 # fsspec>=0.8.4; extra == "fsspec"
-# shtab!=1.8.2,!=1.9.0,>=1.7.1; extra == "shtab"
+# shtab>=1.9.1; extra == "shtab"
 # argcomplete>=3.5.1; extra == "argcomplete"
 # ruamel.yaml>=0.18.15; extra == "ruamel"
-# jsonargparse[ruamel]; extra == "ruyaml"
-# omegaconf>=2.1.1; extra == "omegaconf"
+# omegaconf>=2.4.0; extra == "omegaconf"
+# docstring-parser>=0.17; extra == "docstrings"
+# typeshed-client>=2.8.2; extra == "typeshed"
 # typing-extensions>=4.12.0; python_version < "3.11" and extra == "typing-extensions"
 # jsonargparse[test-no-urls]; extra == "test"
 # jsonargparse[shtab]; extra == "test"
@@ -85,7 +86,5 @@ DISTNAME=		jsonargparse-${PORTVERSION}.dist-info
 # twine>=4.0.2; extra == "maintainer"
 
 [PY314].USES_ON=			python:v14,wheel
-[PY314].RUN_DEPENDS_ON=			python-PyYAML:single:v14
 [PY315].USES_ON=			python:v15,wheel
-[PY315].RUN_DEPENDS_ON=			python-PyYAML:single:v15
 
