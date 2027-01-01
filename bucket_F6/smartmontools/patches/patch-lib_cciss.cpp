@@ -1,5 +1,5 @@
---- cciss.cpp.orig	2019-11-22 19:57:04 UTC
-+++ cciss.cpp
+--- lib/cciss.cpp.orig	2026-11-18 15:25:09 UTC
++++ lib/cciss.cpp
 @@ -28,7 +28,7 @@
  #  ifndef be32toh
  #    define be32toh __be32_to_cpu

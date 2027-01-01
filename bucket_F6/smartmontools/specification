@@ -1,4 +1,5 @@
-DEF[PORTVERSION]=	7.5
+DEF[PORTVERSION]=	8.0
+DEF[TAG]=		v${PORTVERSION}
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		smartmontools
@@ -10,7 +11,7 @@ HOMEPAGE=		https://www.smartmontools.org
 CONTACT=		Michael_Reim[kraileth@elderlinux.org]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		SF/smartmontools/smartmontools/${PORTVERSION}
+SITES[main]=		https://github.com/smartmontools/smartmontools/releases/download/${TAG}/
 DISTFILE[1]=		smartmontools-${PORTVERSION}.tar.gz:main
 
 SPKGS[std]=		set primary dev man docs
@@ -22,18 +23,25 @@ LICENSE=		GPLv2+:primary
 LICENSE_FILE=		GPLv2+:{{WRKSRC}}/COPYING
 LICENSE_TERMS=		primary:{{WRKDIR}}/TERMS
 LICENSE_AWK=		TERMS:"^$$"
-LICENSE_SOURCE=		TERMS:{{WRKSRC}}/utility.h
+LICENSE_SOURCE=		TERMS:{{WRKSRC}}/include/smartmon/utility.h
 LICENSE_SCHEME=		solo
 
 FPC_EQUIVALENT=		sysutils/smartmontools
 
-USES=			c++:primary gmake shebangfix
-SHEBANG_FILES=		examplescripts/Example5
+USES=			c++:primary gmake shebangfix libtool
+SHEBANG_FILES=		doc/examplescripts/Example5
 
 MUST_CONFIGURE=		gnu
 CONFIGURE_ARGS=		--enable-sample
 			--with-initscriptdir={{PREFIX}}/etc/rc.d
 			--with-nvme-devicescan=yes
+CXXFLAGS=		-fno-stack-protector
+
+post-install:
+	# Remove duplicate license
+	${RM} ${STAGEDIR}${PREFIX}/share/doc/smartmontools/COPYING
+	# strip
+	${STRIP_CMD} ${STAGEDIR}${PREFIX}/libexec/smartmontools/examples/*
 
 post-install-sunos:
 	# relocate man pages to match other systems (ravenports standard)
