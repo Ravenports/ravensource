@@ -1,4 +1,4 @@
---- compiler/rustc_llvm/build.rs.orig	2026-11-25 14:51:28 UTC
+--- compiler/rustc_llvm/build.rs.orig	2026-12-22 21:43:38 UTC
 +++ compiler/rustc_llvm/build.rs
 @@ -482,24 +482,7 @@ fn main() {
      }

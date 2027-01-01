@@ -1,4 +1,4 @@
---- library/std/src/sys/fs/unix.rs.orig	2026-11-25 14:51:28 UTC
+--- library/std/src/sys/fs/unix.rs.orig	2026-12-22 21:43:38 UTC
 +++ library/std/src/sys/fs/unix.rs
 @@ -322,7 +322,7 @@ fn get_path_from_fd(fd: c_int) -> Option
          run_path_with_cstr(&p, &readlink).ok()
@@ -17,7 +17,7 @@
          target_os = "netbsd",
          target_os = "illumos",
          target_os = "solaris",
-@@ -1324,6 +1325,7 @@ impl File {
+@@ -1326,6 +1327,7 @@ impl File {
          cfg_select! {
              any(
                  target_os = "freebsd",
@@ -25,7 +25,7 @@
                  target_os = "fuchsia",
                  target_os = "hurd",
                  target_os = "linux",
-@@ -1347,6 +1349,7 @@ impl File {
+@@ -1350,6 +1352,7 @@ impl File {
          cfg_select! {
              any(
                  target_os = "freebsd",
@@ -33,7 +33,7 @@
                  target_os = "fuchsia",
                  target_os = "hurd",
                  target_os = "linux",
-@@ -1370,6 +1373,7 @@ impl File {
+@@ -1374,6 +1377,7 @@ impl File {
          cfg_select! {
              any(
                  target_os = "freebsd",
@@ -41,7 +41,7 @@
                  target_os = "fuchsia",
                  target_os = "hurd",
                  target_os = "linux",
-@@ -1405,6 +1409,7 @@ impl File {
+@@ -1410,6 +1414,7 @@ impl File {
          cfg_select! {
              any(
                  target_os = "freebsd",
@@ -49,7 +49,7 @@
                  target_os = "fuchsia",
                  target_os = "hurd",
                  target_os = "linux",
-@@ -1440,6 +1445,7 @@ impl File {
+@@ -1446,6 +1451,7 @@ impl File {
          cfg_select! {
              any(
                  target_os = "freebsd",

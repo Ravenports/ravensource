@@ -1,4 +1,4 @@
---- src/llvm-project/llvm/lib/Support/Unix/Path.inc.orig	2026-11-25 14:51:28 UTC
+--- src/llvm-project/llvm/lib/Support/Unix/Path.inc.orig	2026-12-22 21:43:38 UTC
 +++ src/llvm-project/llvm/lib/Support/Unix/Path.inc
 @@ -40,6 +40,9 @@
  #if __has_include(<sys/clonefile.h>)
