@@ -1,4 +1,4 @@
---- auth-pam.c.orig	2026-11-04 23:57:26 UTC
+--- auth-pam.c.orig	2026-12-28 12:31:36 UTC
 +++ auth-pam.c
 @@ -68,11 +68,7 @@
  #endif
