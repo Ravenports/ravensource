@@ -1,4 +1,4 @@
---- frontend/help.c.orig	2026-12-21 14:59:16 UTC
+--- frontend/help.c.orig	2026-12-31 20:00:09 UTC
 +++ frontend/help.c
 @@ -19,6 +19,9 @@
  #include <sys/ioctl.h>

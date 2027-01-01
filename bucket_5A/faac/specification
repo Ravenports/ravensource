@@ -1,6 +1,7 @@
-DEF[PORTVERSION]=	3.1.2
+DEF[PORTVERSION]=	3.2
 DEF[TAG]=		faac-${PORTVERSION}
-DEF[SOVERSION]=		3.1.0
+DEF[SOVERSION]=		3.2.0
+DEF[FAAD_SOVERSION]=	0.1.0
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		faac
@@ -31,6 +32,8 @@ EXRUN[tools]=		primary
 
 USES=			meson
 SOVERSION=		${SOVERSION}
+PLIST_SUB=		FAAD_SOVERSION=${FAAD_SOVERSION}
+			FAAD_SOMAJOR=${FAAD_SOVERSION:R:R}
 
 VAR_OPSYS[sunos]=	CFLAGS=-D__EXTENSIONS__
 			CFLAGS=-D_XOPEN_SOURCE=700
