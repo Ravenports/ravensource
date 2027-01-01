@@ -1,4 +1,4 @@
---- lib/the_Foundation/src/tlsrequest.c.orig	2026-11-30 04:37:59 UTC
+--- lib/the_Foundation/src/tlsrequest.c.orig	2026-12-30 06:47:41 UTC
 +++ lib/the_Foundation/src/tlsrequest.c
 @@ -309,7 +309,9 @@ void init_Context(iContext *d) {
      SSL_load_error_strings();

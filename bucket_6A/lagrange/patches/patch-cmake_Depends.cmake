@@ -1,4 +1,4 @@
---- cmake/Depends.cmake.orig	2026-11-30 04:37:58 UTC
+--- cmake/Depends.cmake.orig	2026-12-30 06:47:40 UTC
 +++ cmake/Depends.cmake
 @@ -87,6 +87,7 @@ else ()
          find_package (OpenSSL QUIET)
