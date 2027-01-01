@@ -1,4 +1,4 @@
---- src/fcint.h.orig	2026-11-18 11:53:03 UTC
+--- src/fcint.h.orig	2026-12-27 09:20:36 UTC
 +++ src/fcint.h
 @@ -139,15 +139,7 @@ extern pfnSHGetFolderPathA          pSHG
  #endif

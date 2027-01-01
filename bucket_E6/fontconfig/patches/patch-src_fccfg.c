@@ -1,6 +1,6 @@
---- src/fccfg.c.orig	2026-11-18 11:53:03 UTC
+--- src/fccfg.c.orig	2026-12-27 09:20:36 UTC
 +++ src/fccfg.c
-@@ -3276,7 +3276,7 @@ FcConfigFileInfoIterGet (FcConfig
+@@ -3339,7 +3339,7 @@ FcConfigFileInfoIterGet (FcConfig
      if (name)
  	*name = FcStrCopy (r->name && r->name[0] ? r->name : (const FcChar8 *)"fonts.conf");
      if (description)

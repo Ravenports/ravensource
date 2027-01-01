@@ -1,13 +1,12 @@
 # hold off on fontconfig 2.19.0.
 # The parent dir is 'fontconfig-main' which is probably a mistake they will retag
 # known to reroll
-DEF[PORTVERSION]=	2.18.4
-DEF[SOVERSION]=		1.17.0
+DEF[PORTVERSION]=	2.19.0
+DEF[SOVERSION]=		1.18.0
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		fontconfig
 VERSION=		${PORTVERSION}
-REVISION=		1
 KEYWORDS=		x11_fonts
 VARIANTS=		std
 SDESC[std]=		XML-based font configuration API for X Windows
@@ -61,6 +60,7 @@ MESON_ARGS=		-Ddoc-man=enabled
 			-Dadditional-fonts-dirs="{{LOCALBASE}}/lib/X11/fonts"
 SUB_FILES=		triggers-primary.ucl
 SOVERSION=		${SOVERSION}
+DISTNAME=		fontconfig-main
 
 VAR_OPSYS[sunos]=	CFLAGS=-D__EXTENSIONS__
 

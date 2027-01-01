@@ -1,6 +1,6 @@
---- src/fclang.c.orig	2026-11-18 11:53:03 UTC
+--- src/fclang.c.orig	2026-12-27 09:20:36 UTC
 +++ src/fclang.c
-@@ -175,6 +175,7 @@ FcLangNormalize (const FcChar8 *lang)
+@@ -178,6 +178,7 @@ FcLangNormalize (const FcChar8 *lang)
  {
      FcChar8 *result = NULL, *s, *orig;
      char    *territory, *encoding, *modifier;
@@ -8,7 +8,7 @@
      size_t   llen, tlen = 0, mlen = 0;
  
      if (!lang || !*lang)
-@@ -234,24 +235,30 @@ FcLangNormalize (const FcChar8 *lang)
+@@ -237,24 +238,30 @@ FcLangNormalize (const FcChar8 *lang)
  	    modifier = encoding;
  	}
      }
