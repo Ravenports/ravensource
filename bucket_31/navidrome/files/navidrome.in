@@ -1,0 +1,53 @@
+#!/bin/sh
+#
+# PROVIDE: navidrome
+# REQUIRE: NETWORKING
+# KEYWORD:
+#
+# Add the following lines to /etc/rc.conf to enable navidrome:
+# navidrome_enable="YES"
+#
+# navidrome_enable (bool):		Set to YES to enable navidrome
+#					Default: NO
+# navidrome_config (str):		navidrome configuration file
+#					Default: %%PREFIX%%/etc/navidrome/config.toml
+# navidrome_datafolder (str):		navidrome Folder to store application data
+#					Default: %%NAVIDROMEUSER%%
+# navidrome_user (str):			navidrome daemon user
+#					Default: %%NAVIDROMEUSER%%
+# navidrome_group (str):		navidrome daemon group
+#					Default: %%NAVIDROMEUSER%%
+
+. /etc/rc.subr
+
+name="navidrome"
+rcvar="navidrome_enable"
+load_rc_config $name
+
+: ${navidrome_user:="%%NAVIDROMEUSER%%"}
+: ${navidrome_group:="%%NAVIDROMEGROUP%%"}
+: ${navidrome_enable:="NO"}
+: ${navidrome_config:="%%PREFIX%%/etc/navidrome/config.toml"}
+: ${navidrome_flags=""}
+: ${navidrome_facility:="daemon"}
+: ${navidrome_priority:="debug"}
+: ${navidrome_datafolder:="%%PREFIX%%/var/db/${name}"}
+
+required_dirs=${navidrome_datafolder}
+required_files=${navidrome_config}
+procname="%%PREFIX%%/bin/${name}"
+pidfile="/var/run/${name}.pid"
+start_precmd="${name}_precmd"
+command=/usr/sbin/daemon
+command_args="--configfile ${navidrome_config} \
+    --datafolder ${navidrome_datafolder} ${navidrome_flags}"
+
+navidrome_precmd()
+{
+	rc_flags="-S -l ${navidrome_facility} -s ${navidrome_priority} \
+	    -T ${name} -t ${name} -p ${pidfile} ${procname}"
+	install -o ${navidrome_user} /dev/null ${pidfile}
+}
+
+run_rc_command "$1"
+

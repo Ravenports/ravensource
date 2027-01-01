@@ -1,0 +1,63 @@
+# Check files/special.mk to update Git SHA and tag
+# To update, prebuild assets and host at RAVEN/vendorGo
+# > Scripts/assembler/vendorGo/go-vendor-bundle.sh
+# > Scripts/assembler/vendorGo/navidrome_frontend_assets.sh
+
+DEF[PORTVERSION]=	0.66.0
+DEF[TAG]=		v${PORTVERSION}
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		navidrome
+VERSION=		${PORTVERSION}
+KEYWORDS=		multimedia
+VARIANTS=		std
+SDESC[std]=		Personal music server and streamer
+HOMEPAGE=		https://www.navidrome.org/
+CONTACT=		nobody
+
+DOWNLOAD_GROUPS=	main deps
+SITES[main]=		GITHUB/navidrome:navidrome:${TAG}
+SITES[deps]=		RAVEN/vendorGo
+DISTFILE[1]=		generated:main
+DISTFILE[2]=		navidrome-${PORTVERSION}-vendor.tar.zst:deps
+DISTFILE[3]=		navidrome-${PORTVERSION}.frontend.tar.zst:deps
+DF_INDEX=		1 2 3
+
+SPKGS[std]=		single
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+LICENSE=		GPLv3:single
+LICENSE_FILE=		GPLv3:{{WRKSRC}}/LICENSE
+LICENSE_TERMS=		single:{{FILESDIR}}/terms.txt
+LICENSE_SCHEME=		solo
+
+FPC_EQUIVALENT=		multimedia/navidrome
+
+GROUPS=			wwwraven
+USERS=			wwwraven
+USERGROUP_SPKG=		single
+
+RC_SUBR=		navidrome:single
+
+SUB_FILES=		config.toml.sample
+			messages-single.ucl
+SUB_LIST=		NAVIDROMEGROUP={{GROUPS}}
+			NAVIDROMEUSER={{USERS}}
+PLIST_SUB=		GRP={{GROUPS}}
+			OWN={{USERS}}
+
+USES=			pkgconfig go:modules
+
+post-extract:
+	# relocate the extracted assets
+	${RM} -r ${WRKSRC}/ui/build
+	${MV} ${WRKDIR}/navidrome-frontend ${WRKSRC}/ui/build
+
+post-install:
+	${MKDIR} ${STAGEDIR}${PREFIX}/etc/navidrome
+	${MKDIR} ${STAGEDIR}${PREFIX}/var/db/navidrome
+	${MKDIR} ${STAGEDIR}${PREFIX}/share/navidrome/music
+	${INSTALL_DATA} ${WRKDIR}/config.toml.sample \
+		${STAGEDIR}${PREFIX}/etc/navidrome/config.toml.sample
