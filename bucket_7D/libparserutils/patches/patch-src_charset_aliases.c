@@ -1,4 +1,4 @@
---- src/charset/aliases.c.orig	2018-08-22 13:25:07 UTC
+--- src/charset/aliases.c.orig	2026-12-27 15:56:16 UTC
 +++ src/charset/aliases.c
 @@ -49,8 +49,12 @@ static int parserutils_charset_alias_mat
                  
