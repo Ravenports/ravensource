@@ -1,4 +1,4 @@
---- sope-mime/NGMime/NGMimeMultipartBodyGenerator.m.orig	2026-11-21 06:01:41 UTC
+--- sope-mime/NGMime/NGMimeMultipartBodyGenerator.m.orig	2026-12-30 09:40:32 UTC
 +++ sope-mime/NGMime/NGMimeMultipartBodyGenerator.m
 @@ -193,7 +193,7 @@ static inline BOOL _isBoundaryInArray(NG
    NSMutableData *data;

@@ -1,4 +1,4 @@
---- sope-appserver/NGObjWeb/SoObjects/SoClassRegistry.m.orig	2026-11-21 06:01:41 UTC
+--- sope-appserver/NGObjWeb/SoObjects/SoClassRegistry.m.orig	2026-12-30 09:40:29 UTC
 +++ sope-appserver/NGObjWeb/SoObjects/SoClassRegistry.m
 @@ -126,7 +126,7 @@ static SoClassRegistry *registry = nil;
    

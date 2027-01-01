@@ -1,4 +1,4 @@
---- sope-mime/NGMime/NGMimePartGenerator.m.orig	2026-11-21 06:01:41 UTC
+--- sope-mime/NGMime/NGMimePartGenerator.m.orig	2026-12-30 09:40:32 UTC
 +++ sope-mime/NGMime/NGMimePartGenerator.m
 @@ -236,7 +236,7 @@ static BOOL       debugOn = NO;
    NSEnumerator     *headerFieldNames = nil;
