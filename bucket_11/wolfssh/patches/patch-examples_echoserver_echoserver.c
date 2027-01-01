@@ -1,4 +1,4 @@
---- examples/echoserver/echoserver.c.orig	2026-10-05 17:53:17 UTC
+--- examples/echoserver/echoserver.c.orig	2026-12-30 19:24:11 UTC
 +++ examples/echoserver/echoserver.c
 @@ -78,9 +78,13 @@
      #ifdef HAVE_PTY_H
