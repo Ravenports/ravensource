@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	1.70
+DEF[PORTVERSION]=	1.71
 # ------------------------------------------------------------------------
 
 NAMEBASE=		perl-DateTime
@@ -7,7 +7,7 @@ KEYWORDS=		perl
 VARIANTS=		542 544
 SDESC[542]=		Date and time object for Perl (5.42)
 SDESC[544]=		Date and time object for Perl (5.44)
-HOMEPAGE=		none
+HOMEPAGE=		https://github.com/houseabsolute/DateTime.pm
 CONTACT=		Perl_Automaton[perl@ravenports.com]
 
 DOWNLOAD_GROUPS=	main
@@ -29,46 +29,47 @@ GENERATED=		yes
 SINGLE_JOB=		yes
 DISTNAME=		DateTime-${PORTVERSION}
 
-# ---------------------------------------------
-# |   Prerequisites extracted from META.yml
-# ---------------------------------------------
-# | configure_requires : Dist::CheckConflicts
-# | configure_requires : ExtUtils::MakeMaker (perl 5.42.3 core) (perl 5.44.0 core)
-# |     build_requires : CPAN::Meta::Check
-# |     build_requires : CPAN::Meta::Requirements (perl 5.42.3 core) (perl 5.44.0 core)
-# |     build_requires : ExtUtils::MakeMaker (perl 5.42.3 core) (perl 5.44.0 core)
-# |     build_requires : File::Spec (perl 5.42.3 core) (perl 5.44.0 core)
-# |     build_requires : Storable (perl 5.42.3 core) (perl 5.44.0 core)
-# |     build_requires : Term::ANSIColor (perl 5.42.3 core) (perl 5.44.0 core)
-# |     build_requires : Test::Fatal
-# |     build_requires : Test::More (perl 5.42.3 core) (perl 5.44.0 core)
-# |     build_requires : Test::Warnings
-# |     build_requires : Test::Without::Module
-# |     build_requires : Time::HiRes (perl 5.42.3 core) (perl 5.44.0 core)
-# |     build_requires : utf8 (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : Carp (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : DateTime::Locale
-# |           requires : DateTime::TimeZone
-# |           requires : Dist::CheckConflicts
-# |           requires : POSIX (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : Params::ValidationCompiler
-# |           requires : Scalar::Util (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : Specio
-# |           requires : Specio::Declare
-# |           requires : Specio::Exporter
-# |           requires : Specio::Library::Builtins
-# |           requires : Specio::Library::Numeric
-# |           requires : Specio::Library::String
-# |           requires : Specio::Subs
-# |           requires : Try::Tiny
-# |           requires : XSLoader (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : integer (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : namespace::autoclean
-# |           requires : overload (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : parent (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : strict (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : warnings (perl 5.42.3 core) (perl 5.44.0 core)
-# |           requires : warnings::register (perl 5.42.3 core) (perl 5.44.0 core)
+# ----------------------------------------------
+# |   Prerequisites extracted from META.json
+# ----------------------------------------------
+# |      runtime : Carp (perl 5.42 core) (perl 5.44 core)
+# |      runtime : DateTime::Locale
+# |      runtime : DateTime::TimeZone
+# |      runtime : Dist::CheckConflicts
+# |      runtime : POSIX (perl 5.42 core) (perl 5.44 core)
+# |      runtime : Params::ValidationCompiler
+# |      runtime : Scalar::Util (perl 5.42 core) (perl 5.44 core)
+# |      runtime : Specio
+# |      runtime : Specio::Declare
+# |      runtime : Specio::Exporter
+# |      runtime : Specio::Library::Builtins
+# |      runtime : Specio::Library::Numeric
+# |      runtime : Specio::Library::String
+# |      runtime : Specio::Subs
+# |      runtime : Try::Tiny
+# |      runtime : XSLoader (perl 5.42 core) (perl 5.44 core)
+# |      runtime : integer (perl 5.42 core) (perl 5.44 core)
+# |      runtime : namespace::autoclean
+# |      runtime : overload (perl 5.42 core) (perl 5.44 core)
+# |      runtime : parent (perl 5.42 core) (perl 5.44 core)
+# |      runtime : strict (perl 5.42 core) (perl 5.44 core)
+# |      runtime : warnings (perl 5.42 core) (perl 5.44 core)
+# |      runtime : warnings::register (perl 5.42 core) (perl 5.44 core)
+# |    configure : Dist::CheckConflicts
+# |    configure : ExtUtils::MakeMaker (perl 5.42 core) (perl 5.44 core)
+# |         test : CPAN::Meta::Check
+# |         test : CPAN::Meta::Requirements (perl 5.42 core) (perl 5.44 core)
+# |         test : ExtUtils::MakeMaker (perl 5.42 core) (perl 5.44 core)
+# |         test : File::Spec (perl 5.42 core) (perl 5.44 core)
+# |         test : Storable (perl 5.42 core) (perl 5.44 core)
+# |         test : Term::ANSIColor (perl 5.42 core) (perl 5.44 core)
+# |         test : Test::Fatal
+# |         test : Test::More (perl 5.42 core) (perl 5.44 core)
+# |         test : Test::Warnings
+# |         test : Test::Without::Module
+# |         test : Time::HiRes (perl 5.42 core) (perl 5.44 core)
+# |         test : utf8 (perl 5.42 core) (perl 5.44 core)
+# |         test : CPAN::Meta (perl 5.42 core) (perl 5.44 core)
 
 [PERL_542].USES_ON=			perl:542,configure
 [PERL_542].BUILDRUN_DEPENDS_ON=		perl-DateTime-Locale:single:542
@@ -78,10 +79,6 @@ DISTNAME=		DateTime-${PORTVERSION}
 					perl-Specio:single:542
 					perl-Try-Tiny:single:542
 					perl-namespace-autoclean:single:542
-[PERL_542].BUILD_DEPENDS_ON=		perl-CPAN-Meta-Check:single:542
-					perl-Test-Fatal:single:542
-					perl-Test-Warnings:single:542
-					perl-Test-Without-Module:single:542
 [PERL_544].USES_ON=			perl:544,configure
 [PERL_544].BUILDRUN_DEPENDS_ON=		perl-DateTime-Locale:single:544
 					perl-DateTime-TimeZone:single:544
@@ -90,8 +87,4 @@ DISTNAME=		DateTime-${PORTVERSION}
 					perl-Specio:single:544
 					perl-Try-Tiny:single:544
 					perl-namespace-autoclean:single:544
-[PERL_544].BUILD_DEPENDS_ON=		perl-CPAN-Meta-Check:single:544
-					perl-Test-Fatal:single:544
-					perl-Test-Warnings:single:544
-					perl-Test-Without-Module:single:544
 
