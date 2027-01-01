@@ -1,5 +1,4 @@
-DEF[PORTVERSION]=	0.2.2
-# Remove cmake minimum argument on next release
+DEF[PORTVERSION]=	0.2.3
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		ebook-tools
@@ -7,11 +6,11 @@ VERSION=		${PORTVERSION}
 KEYWORDS=		textproc
 VARIANTS=		std
 SDESC[std]=		Accesses and converts various ebook file formats
-HOMEPAGE=		https://sourceforge.net/projects/ebook-tools/
+HOMEPAGE=		https://invent.kde.org/libraries/ebook-tools
 CONTACT=		Michael_Reim[kraileth@elderlinux.org]
 
 DOWNLOAD_GROUPS=	main
-SITES[main]=		SF/ebook-tools/ebook-tools/${PORTVERSION}
+SITES[main]=		https://invent.kde.org/libraries/ebook-tools/-/archive/${PORTVERSION}/
 DISTFILE[1]=		ebook-tools-${PORTVERSION}.tar.gz:main
 
 SPKGS[std]=		set primary dev
@@ -20,7 +19,7 @@ OPTIONS_AVAILABLE=	none
 OPTIONS_STANDARD=	none
 
 LICENSE=		MIT:primary
-LICENSE_FILE=		MIT:{{WRKSRC}}/LICENSE
+LICENSE_FILE=		MIT:{{WRKSRC}}/LICENSES/MIT.txt
 LICENSE_SCHEME=		solo
 
 FPC_EQUIVALENT=		textproc/ebook-tools
@@ -30,7 +29,6 @@ BUILDRUN_DEPENDS=	libzip:primary:std
 
 USES=			cmake zlib
 GNOME_COMPONENTS=	libxml2
-CMAKE_ARGS=		-DCMAKE_POLICY_VERSION_MINIMUM=3.5
 
 SOVERSION=		${PORTVERSION}
 
