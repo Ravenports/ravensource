@@ -1,4 +1,4 @@
---- src/rspamd.c.orig	2026-12-19 09:29:42 UTC
+--- src/rspamd.c.orig	2026-12-27 16:51:18 UTC
 +++ src/rspamd.c
 @@ -488,7 +488,7 @@ systemd_get_socket(struct rspamd_main *r
  	union {

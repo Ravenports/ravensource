@@ -1,6 +1,6 @@
 Avoid macro definition collision on sunos.
 
---- src/libstat/backends/redis_backend.cxx.orig	2026-12-19 09:29:42 UTC
+--- src/libstat/backends/redis_backend.cxx.orig	2026-12-27 16:51:18 UTC
 +++ src/libstat/backends/redis_backend.cxx
 @@ -62,8 +62,8 @@ struct redis_stat_ctx {
  

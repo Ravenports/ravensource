@@ -1,4 +1,4 @@
---- contrib/fpconv/fpconv.c.orig	2026-12-19 09:29:42 UTC
+--- contrib/fpconv/fpconv.c.orig	2026-12-27 16:51:18 UTC
 +++ contrib/fpconv/fpconv.c
 @@ -2,6 +2,14 @@
  #include <string.h>
