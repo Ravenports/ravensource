@@ -90,9 +90,12 @@ sleep 2
 (cd ${BBASE} && git clone https://github.com/rust-lang/rust-installer.git)
 # env PATH=${PATH}:${RASSY}/raven/bin CARGO_HTTP_CAINFO=/raven/share/certs/ca-root-nss.crt \
 #   cargo build --manifest-path="${RINST}/Cargo.toml"
-env PATH=${PATH}:${RASSY}/raven/bin cargo build --manifest-path="${RINST}/Cargo.toml"
-
-if [ $? -ne 0 ]; then
+if ! env \
+    PATH="${RASSY}/raven/bin:${PATH}" \
+    PKG_CONFIG_PATH="/raven/libdata/pkgconfig:/raven/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}" \
+    RUSTFLAGS="${RUSTFLAGS:+${RUSTFLAGS} }-L native=/raven/lib -C link-arg=-Wl,-rpath,/raven/lib" \
+    cargo build --manifest-path="${RINST}/Cargo.toml"
+then
    echo "rust-installer build failed, aborting ..."
    exit 1
 fi
