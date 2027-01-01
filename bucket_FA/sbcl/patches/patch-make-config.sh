@@ -1,6 +1,6 @@
 Linux LARGEFILE option does not seem to build.
 
---- make-config.sh.orig	2026-11-29 12:14:47 UTC
+--- make-config.sh.orig	2026-12-29 10:14:24 UTC
 +++ make-config.sh
 @@ -323,7 +323,7 @@ case `uname` in
          ;;
