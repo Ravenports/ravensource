@@ -71,8 +71,9 @@ BUILD_DEPENDS=		geoclue:dev:std
 			woff2:dev:std
 			hyphen:dev:std
 			flite:dev:std
-# #			vulkan-loader:dev:std
-# #			vulkan-headers:single:std
+			vulkan-volk:single:std
+			vulkan-headers:single:std
+			vulkan-loader:dev:std
 BUILDRUN_DEPENDS=	enchant:primary:std
 			WebP:primary:std
 			libsecret:primary:std
@@ -93,8 +94,7 @@ BUILDRUN_DEPENDS=	enchant:primary:std
 			libavif:primary:std
 			libjxl:primary:std
 			flite:primary:std
-# we need "volk" which is part of vulkan-volk
-# #			vulkan-loader:primary:std
+			vulkan-loader:primary:std
 
 EXRUN[dev]=		libsoup:dev:std/api41
 			libsoup:dev:std/api60
@@ -123,13 +123,12 @@ CMAKE_ARGS=		-DPORT=GTK
 			-DSUPPRESS_ASSERT:BOOL=ON
 			-DUSE_JPEGXL:BOOL=ON
 			-DUSE_GSTREAMER_GL:BOOL=ON
-			-DUSE_GSTREAMER_TRANSCODER:BOOL=OFF
 			-DUSE_LIBBACKTRACE:BOOL=OFF
 			-DUSE_SYSTEM_SYSPROF_CAPTURE:BOOL=OFF
 			-DUSE_SYSTEM_MALLOC:BOOL=ON
 			-DUSE_SKIA_OPENTYPE_SVG:BOOL=OFF
 			-DUSE_FLITE:BOOL=ON
-			-DUSE_VULKAN:BOOL=OFF
+			-DUSE_VULKAN:BOOL=ON
 # linux only (simple-mutex)
 			-DENABLE_WEBGL:BOOL=OFF
 # only for Linux, freeBSD 13, and NetBSD 10 (requires eventfd)
