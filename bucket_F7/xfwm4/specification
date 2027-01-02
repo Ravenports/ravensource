@@ -1,5 +1,5 @@
 # Stable: 4.16.x, 4.18.x
-DEF[PORTVERSION]=	4.20.0
+DEF[PORTVERSION]=	4.20.1
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		xfwm4
@@ -12,7 +12,7 @@ CONTACT=		Michael_Reim[kraileth@elderlinux.org]
 
 DOWNLOAD_GROUPS=	main
 SITES[main]=		https://archive.xfce.org/src/xfce/xfwm4/${PORTVERSION:R}/
-DISTFILE[1]=		xfwm4-${PORTVERSION}.tar.bz2:main
+DISTFILE[1]=		xfwm4-${PORTVERSION}.tar.xz:main
 DIST_SUBDIR=		xfce
 
 SPKGS[std]=		set primary nls themes
@@ -33,17 +33,19 @@ BUILD_DEPENDS=		harfbuzz:dev:std
 			dbus:dev:std
 			libwnck:dev:std
 			libxfce4ui:dev:std
+			libxfce4windowing:dev:std
 			xorg-xpresent:dev:std
+			librsvg:dev:std
 BUILDRUN_DEPENDS=	dbus:primary:std
 			dbus-glib:primary:std
 			libwnck:primary:std
 			libxfce4ui:primary:std
+			libxfce4windowing:primary:std
 			xorg-xpresent:primary:std
-
-USES=			gmake iconv pkgconfig fontconfig
-MUST_CONFIGURE=		gnu
-XORG_COMPONENTS=	ice sm x11 xcomposite xdamage xext xfixes xi xrandr xrender
-GNOME_COMPONENTS=	cairo gtk3 intltool
-INSTALL_TARGET=		install-strip
+			librsvg:primary:std
 
 EXRUN[primary]=		xfwm4:themes:std
+
+USES=			iconv pkgconfig fontconfig meson
+XORG_COMPONENTS=	ice sm x11 xcomposite xdamage xext xfixes xi xrandr xrender
+GNOME_COMPONENTS=	cairo gtk3 intltool
