@@ -1,6 +1,6 @@
---- Source/WTF/wtf/simde/arm/neon.h.orig	2026-01-20 14:08:42 UTC
+--- Source/WTF/wtf/simde/arm/neon.h.orig	2026-10-09 16:43:04 UTC
 +++ Source/WTF/wtf/simde/arm/neon.h
-@@ -6811,41 +6811,10 @@ HEDLEY_DIAGNOSTIC_POP
+@@ -6815,41 +6815,10 @@ HEDLEY_DIAGNOSTIC_POP
   * will not be defined, so if you can handle that situation sensibly
   * you may need to sprinkle some ifdefs into your code.
   */
@@ -45,7 +45,7 @@
  #endif
  
  /* SIMDE_ALIGN_MAXIMUM:
-@@ -7744,7 +7713,7 @@ typedef SIMDE_POLY128_TYPE simde_poly128
+@@ -7748,7 +7717,7 @@ typedef SIMDE_POLY128_TYPE simde_poly128
  #endif
  
  /* TODO: detect compilers which support this outside of C11 mode */

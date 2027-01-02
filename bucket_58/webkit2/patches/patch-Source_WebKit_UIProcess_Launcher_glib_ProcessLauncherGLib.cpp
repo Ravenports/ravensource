@@ -1,4 +1,4 @@
---- Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp.orig	2026-04-13 08:58:17 UTC
+--- Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp.orig	2026-10-09 16:43:10 UTC
 +++ Source/WebKit/UIProcess/Launcher/glib/ProcessLauncherGLib.cpp
 @@ -44,6 +44,13 @@
  #include <wtf/text/CString.h>
@@ -14,7 +14,7 @@
  #if USE(LIBWPE)
  #include "ProcessProviderLibWPE.h"
  #endif
-@@ -56,7 +63,7 @@
+@@ -60,7 +67,7 @@
  
  namespace WebKit {
  
@@ -23,7 +23,7 @@
  static bool isFlatpakSpawnUsable()
  {
      ASSERT(isInsideFlatpak());
-@@ -215,7 +222,7 @@ void ProcessLauncher::launchProcess()
+@@ -252,7 +259,7 @@ void ProcessLauncher::launchProcess()
      GUniqueOutPtr<GError> error;
      GRefPtr<GSubprocess> process;
  
@@ -32,7 +32,7 @@
      bool sandboxEnabled = m_launchOptions.extraInitializationData.get<HashTranslatorASCIILiteral>("enable-sandbox"_s) == "true"_s;
  
      if (sandboxEnabled && isInsideFlatpak() && isFlatpakSpawnUsable())
-@@ -233,7 +240,7 @@ void ProcessLauncher::launchProcess()
+@@ -270,7 +277,7 @@ void ProcessLauncher::launchProcess()
      if (!process.get())
          g_error("Unable to spawn a new child process: %s", error->message);
  

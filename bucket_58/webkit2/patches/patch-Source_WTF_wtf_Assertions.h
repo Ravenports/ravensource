@@ -2,9 +2,9 @@ $NetBSD: patch-Source_WTF_wtf_Assertions.h,v 1.1 2021/01/12 15:21:31 jperkin Exp
 
 Use regular static_assert on SunOS.
 
---- Source/WTF/wtf/Assertions.h.orig	2026-04-16 13:09:19 UTC
+--- Source/WTF/wtf/Assertions.h.orig	2026-10-24 23:03:14 UTC
 +++ Source/WTF/wtf/Assertions.h
-@@ -560,7 +560,7 @@ constexpr bool assertionFailureDueToUnre
+@@ -583,7 +583,7 @@ constexpr bool assertionFailureDueToUnre
  
  /* COMPILE_ASSERT */
  #ifndef COMPILE_ASSERT

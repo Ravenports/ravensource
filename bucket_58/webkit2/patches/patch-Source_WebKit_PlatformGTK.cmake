@@ -1,6 +1,6 @@
---- Source/WebKit/PlatformGTK.cmake.orig	2026-03-11 21:45:48 UTC
+--- Source/WebKit/PlatformGTK.cmake.orig	2026-10-26 00:19:45 UTC
 +++ Source/WebKit/PlatformGTK.cmake
-@@ -41,7 +41,7 @@ add_definitions(-DDATADIR="${CMAKE_INSTA
+@@ -38,7 +38,7 @@ add_definitions(-DDATADIR="${CMAKE_INSTA
  add_definitions(-DLIBDIR="${LIB_INSTALL_DIR}")
  add_definitions(-DPKGLIBDIR="${LIB_INSTALL_DIR}/webkit${WEBKITGTK_API_INFIX}gtk-${WEBKITGTK_API_VERSION}")
  

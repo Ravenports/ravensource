@@ -5,9 +5,9 @@ WebKit already uses shared memory to communicate the message body when
 the message is too large, so force it to always use this method to avoid
 encountering EMSGSIZE.
 
---- Source/WebKit/Platform/IPC/unix/ConnectionUnix.cpp.orig	2026-02-23 14:40:56 UTC
+--- Source/WebKit/Platform/IPC/unix/ConnectionUnix.cpp.orig	2026-10-09 16:43:10 UTC
 +++ Source/WebKit/Platform/IPC/unix/ConnectionUnix.cpp
-@@ -58,6 +58,10 @@
+@@ -60,6 +60,10 @@
  
  WTF_ALLOW_UNSAFE_BUFFER_USAGE_BEGIN // Unix port
  
@@ -18,7 +18,7 @@ encountering EMSGSIZE.
  namespace IPC {
  
  static const size_t messageMaxSize = 4096;
-@@ -374,8 +378,12 @@ bool Connection::sendOutgoingMessage(Uni
+@@ -377,8 +381,12 @@ bool Connection::sendOutgoingMessage(Uni
          return false;
      }
  

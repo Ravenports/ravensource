@@ -1,4 +1,4 @@
---- Source/JavaScriptCore/runtime/JSCBytecodeCacheVersion.cpp.orig	2026-02-23 14:40:52 UTC
+--- Source/JavaScriptCore/runtime/JSCBytecodeCacheVersion.cpp.orig	2026-07-27 15:40:28 UTC
 +++ Source/JavaScriptCore/runtime/JSCBytecodeCacheVersion.cpp
 @@ -44,6 +44,10 @@
  #endif

@@ -1,4 +1,4 @@
---- Source/ThirdParty/libsysprof-capture/sysprof-platform.c.orig	2026-01-20 14:08:34 UTC
+--- Source/ThirdParty/libsysprof-capture/sysprof-platform.c.orig	2026-07-27 15:40:29 UTC
 +++ Source/ThirdParty/libsysprof-capture/sysprof-platform.c
 @@ -129,6 +129,14 @@ sysprof_memfd_create (const char *name)
  

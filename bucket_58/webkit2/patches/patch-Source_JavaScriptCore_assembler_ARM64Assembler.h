@@ -1,6 +1,6 @@
---- Source/JavaScriptCore/assembler/ARM64Assembler.h.orig	2026-02-23 14:40:52 UTC
+--- Source/JavaScriptCore/assembler/ARM64Assembler.h.orig	2026-12-04 09:32:56 UTC
 +++ Source/JavaScriptCore/assembler/ARM64Assembler.h
-@@ -3894,6 +3894,8 @@ public:
+@@ -4017,6 +4017,8 @@ public:
          sys_icache_invalidate(code, size);
  #elif OS(FUCHSIA)
          zx_cache_flush(code, size, ZX_CACHE_FLUSH_INSN);

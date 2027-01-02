@@ -1,6 +1,6 @@
---- Source/WTF/wtf/MathExtras.h.orig	2026-04-07 13:12:48 UTC
+--- Source/WTF/wtf/MathExtras.h.orig	2026-10-09 16:43:04 UTC
 +++ Source/WTF/wtf/MathExtras.h
-@@ -424,7 +424,7 @@ inline void doubleToInteger(double d, un
+@@ -449,7 +449,7 @@ inline void doubleToInteger(double d, un
          value = 0;
      else {
          // -2^{64} < fmodValue < 2^{64}.

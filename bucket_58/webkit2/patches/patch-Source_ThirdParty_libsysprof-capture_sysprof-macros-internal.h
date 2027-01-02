@@ -1,4 +1,4 @@
---- Source/ThirdParty/libsysprof-capture/sysprof-macros-internal.h.orig	2026-01-20 14:08:34 UTC
+--- Source/ThirdParty/libsysprof-capture/sysprof-macros-internal.h.orig	2026-07-27 15:40:29 UTC
 +++ Source/ThirdParty/libsysprof-capture/sysprof-macros-internal.h
 @@ -64,6 +64,15 @@
  #ifdef __APPLE__

@@ -8,11 +8,11 @@
 # SOVERSION   = (111 - 74).(74).(6) = 37.74.6
 # JSSOVERSION = (46 - 28).(28).(8) = 18.28.8
 
-DEF[PORTVERSION]=	2.52.6
-DEF[SOVERSION41]=	0.21.10
-DEF[SOVERSION60]=	4.16.10
-DEF[JSSOVERSION41]=	0.10.14
-DEF[JSSOVERSION60]=	1.7.14
+DEF[PORTVERSION]=	2.54.6
+DEF[SOVERSION41]=	0.24.9
+DEF[SOVERSION60]=	4.19.9
+DEF[JSSOVERSION41]=	0.11.13
+DEF[JSSOVERSION60]=	1.8.13
 # ----------------------------------------------------------------------------
 
 NAMEBASE=		webkit2
@@ -26,7 +26,6 @@ CONTACT=		nobody
 
 DOWNLOAD_GROUPS=	main
 SITES[main]=		https://www.webkitgtk.org/releases/
-			https://fossies.org/linux/www/
 DISTFILE[1]=		webkitgtk-${PORTVERSION}.tar.xz:main
 
 SPKGS[api41]=		set primary nls dev
@@ -54,6 +53,7 @@ BUILD_DEPENDS=		geoclue:dev:std
 			gperf:primary:std
 			gstreamer1:dev:std
 			gstreamer1-plugins-base:dev:std
+			gstreamer1-plugins-bad:dev:std
 			harfbuzz:dev:std
 			highway:dev:std
 			libgcrypt:dev:std
@@ -70,6 +70,9 @@ BUILD_DEPENDS=		geoclue:dev:std
 			openjpeg:dev:std
 			woff2:dev:std
 			hyphen:dev:std
+			flite:dev:std
+# #			vulkan-loader:dev:std
+# #			vulkan-headers:single:std
 BUILDRUN_DEPENDS=	enchant:primary:std
 			WebP:primary:std
 			libsecret:primary:std
@@ -83,20 +86,24 @@ BUILDRUN_DEPENDS=	enchant:primary:std
 			woff2:primary:std
 			gstreamer1-plugins-base:primary:std
 			gstreamer1-plugins-base:plugin_gl:std
+			gstreamer1-plugins-bad:primary:std
 			openjpeg:primary:std
 			lcms2:primary:std
 			libdrm:primary:std
 			libavif:primary:std
 			libjxl:primary:std
+			flite:primary:std
+# we need "volk" which is part of vulkan-volk
+# #			vulkan-loader:primary:std
 
 EXRUN[dev]=		libsoup:dev:std/api41
 			libsoup:dev:std/api60
 			glib:dev:std
 
-# required for ENABLE_GAMEPAD=ON
+# required for ENABLE_GAMEPAD=ON, linux only
 # #			libmanette:single:std
 
-USES=			png cmake pkgconfig sqlite bison
+USES=			png cmake pkgconfig sqlite bison ninja
 			perl:build python:build ruby:build
 			fontconfig jpeg cpe
 GNOME_COMPONENTS=	gdkpixbuf introspection libxslt
@@ -107,12 +114,12 @@ INSTALL_TARGET=		install
 CMAKE_ARGS=		-DPORT=GTK
 			-DENABLE_GEOLOCATION:BOOL=ON
 			-DENABLE_MINIBROWSER:BOOL=ON
+			-DENABLE_SPEECH_SYNTHESIS:BOOL=ON
 			-DENABLE_WAYLAND_TARGET:BOOL=OFF
 			-DENABLE_BUBBLEWRAP_SANDBOX:BOOL=OFF
 			-DENABLE_GAMEPAD:BOOL=OFF
 			-DENABLE_INTROSPECTION:BOOL=OFF
 			-DENABLE_JOURNALD_LOG:BOOL=OFF
-			-DENABLE_SPEECH_SYNTHESIS:BOOL=OFF
 			-DSUPPRESS_ASSERT:BOOL=ON
 			-DUSE_JPEGXL:BOOL=ON
 			-DUSE_GSTREAMER_GL:BOOL=ON
@@ -121,6 +128,8 @@ CMAKE_ARGS=		-DPORT=GTK
 			-DUSE_SYSTEM_SYSPROF_CAPTURE:BOOL=OFF
 			-DUSE_SYSTEM_MALLOC:BOOL=ON
 			-DUSE_SKIA_OPENTYPE_SVG:BOOL=OFF
+			-DUSE_FLITE:BOOL=ON
+			-DUSE_VULKAN:BOOL=OFF
 # linux only (simple-mutex)
 			-DENABLE_WEBGL:BOOL=OFF
 # only for Linux, freeBSD 13, and NetBSD 10 (requires eventfd)

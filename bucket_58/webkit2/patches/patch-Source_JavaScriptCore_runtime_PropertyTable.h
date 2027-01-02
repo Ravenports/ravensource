@@ -1,6 +1,6 @@
---- Source/JavaScriptCore/runtime/PropertyTable.h.orig	2026-02-23 14:40:52 UTC
+--- Source/JavaScriptCore/runtime/PropertyTable.h.orig	2026-12-07 11:49:18 UTC
 +++ Source/JavaScriptCore/runtime/PropertyTable.h
-@@ -181,7 +181,7 @@ private:
+@@ -179,7 +179,7 @@ private:
      template<typename Index, typename Entry>
      void reinsert(Index*, Entry*, const ValueType& entry);
  

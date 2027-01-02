@@ -1,4 +1,4 @@
---- Source/JavaScriptCore/heap/BlockDirectory.cpp.orig	2026-02-23 14:40:52 UTC
+--- Source/JavaScriptCore/heap/BlockDirectory.cpp.orig	2026-10-09 16:42:48 UTC
 +++ Source/JavaScriptCore/heap/BlockDirectory.cpp
 @@ -75,6 +75,7 @@ void BlockDirectory::updatePercentageOfP
      auto numberOfPagesInMarkedBlock = MarkedBlock::blockSize / pageSize;
@@ -6,7 +6,7 @@
      using MincoreBufferType = std::remove_pointer_t<FunctionTraits<decltype(mincore)>::ArgumentType<2>>;
 +    using MincoreAddressType = FunctionTraits<decltype(mincore)>::ArgumentType<0>;
      static_assert(std::is_same_v<std::make_unsigned_t<MincoreBufferType>, unsigned char>);
-     Vector<MincoreBufferType, 16> pagedBits(numberOfPagesInMarkedBlock, MincoreBufferType { });
+     Vector<MincoreBufferType, 16> pagedBits(FillWith { }, numberOfPagesInMarkedBlock, MincoreBufferType { });
  
 @@ -86,7 +87,7 @@ void BlockDirectory::updatePercentageOfP
          auto markedBlockSizeInBytes = handle->backingStorageSize();

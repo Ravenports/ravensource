@@ -1,6 +1,6 @@
---- Source/cmake/WebKitCompilerFlags.cmake.orig	2026-02-23 14:40:56 UTC
+--- Source/cmake/WebKitCompilerFlags.cmake.orig	2026-12-18 12:09:49 UTC
 +++ Source/cmake/WebKitCompilerFlags.cmake
-@@ -348,7 +348,7 @@ if (NOT MSVC)
+@@ -446,7 +446,7 @@ if (NOT MSVC)
      string(REGEX MATCHALL "-fsanitize=[^ ]*" ENABLED_COMPILER_SANITIZERS ${CMAKE_CXX_FLAGS})
  endif ()
  
