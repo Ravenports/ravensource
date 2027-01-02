@@ -1,4 +1,4 @@
---- lib/librdkafka-2.15.0/src/rdposix.h.orig	2026-12-14 21:02:08 UTC
+--- lib/librdkafka-2.15.0/src/rdposix.h.orig	2026-12-31 21:56:41 UTC
 +++ lib/librdkafka-2.15.0/src/rdposix.h
 @@ -65,12 +65,12 @@
  /**

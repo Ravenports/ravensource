@@ -1,4 +1,4 @@
---- lib/librdkafka-2.15.0/src/rdaddr.h.orig	2026-12-14 21:02:08 UTC
+--- lib/librdkafka-2.15.0/src/rdaddr.h.orig	2026-12-31 21:56:41 UTC
 +++ lib/librdkafka-2.15.0/src/rdaddr.h
 @@ -39,7 +39,7 @@
  #include <ws2ipdef.h>

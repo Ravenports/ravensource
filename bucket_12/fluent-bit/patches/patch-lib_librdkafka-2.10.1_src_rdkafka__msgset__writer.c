@@ -1,4 +1,4 @@
---- lib/librdkafka-2.15.0/src/rdkafka_msgset_writer.c.orig	2026-12-14 21:02:08 UTC
+--- lib/librdkafka-2.15.0/src/rdkafka_msgset_writer.c.orig	2026-12-31 21:56:41 UTC
 +++ lib/librdkafka-2.15.0/src/rdkafka_msgset_writer.c
 @@ -1043,7 +1043,7 @@ static int rd_kafka_msgset_writer_compre
          int comp_level =

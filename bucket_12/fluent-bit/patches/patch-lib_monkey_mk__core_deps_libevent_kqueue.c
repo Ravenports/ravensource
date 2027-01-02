@@ -1,4 +1,4 @@
---- lib/monkey/mk_core/deps/libevent/kqueue.c.orig	2026-12-14 21:02:08 UTC
+--- lib/monkey/mk_core/deps/libevent/kqueue.c.orig	2026-12-31 21:56:41 UTC
 +++ lib/monkey/mk_core/deps/libevent/kqueue.c
 @@ -54,7 +54,7 @@
  #if defined(__NetBSD__)

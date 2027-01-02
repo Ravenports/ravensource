@@ -1,4 +1,4 @@
---- plugins/out_plot/plot.c.orig	2026-12-14 21:02:08 UTC
+--- plugins/out_plot/plot.c.orig	2026-12-31 21:56:41 UTC
 +++ plugins/out_plot/plot.c
 @@ -28,6 +28,8 @@
  #include <sys/stat.h>

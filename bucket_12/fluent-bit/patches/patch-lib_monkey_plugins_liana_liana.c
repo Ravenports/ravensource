@@ -1,4 +1,4 @@
---- lib/monkey/plugins/liana/liana.c.orig	2026-12-14 21:02:08 UTC
+--- lib/monkey/plugins/liana/liana.c.orig	2026-12-31 21:56:41 UTC
 +++ lib/monkey/plugins/liana/liana.c
 @@ -122,7 +122,7 @@ int mk_liana_send_file(struct mk_plugin
          return len;

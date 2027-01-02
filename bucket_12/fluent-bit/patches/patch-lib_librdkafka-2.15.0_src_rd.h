@@ -1,4 +1,4 @@
---- lib/librdkafka-2.15.0/src/rd.h.orig	2026-12-14 21:02:08 UTC
+--- lib/librdkafka-2.15.0/src/rd.h.orig	2026-12-31 21:56:41 UTC
 +++ lib/librdkafka-2.15.0/src/rd.h
 @@ -40,6 +40,10 @@
  #define _DARWIN_C_SOURCE /* for strlcpy, pthread_setname_np, etc */

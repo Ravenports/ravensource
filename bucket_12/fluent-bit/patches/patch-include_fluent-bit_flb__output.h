@@ -1,4 +1,4 @@
---- include/fluent-bit/flb_output.h.orig	2026-12-14 21:02:08 UTC
+--- include/fluent-bit/flb_output.h.orig	2026-12-31 21:56:41 UTC
 +++ include/fluent-bit/flb_output.h
 @@ -20,10 +20,6 @@
  #ifndef FLB_OUTPUT_H

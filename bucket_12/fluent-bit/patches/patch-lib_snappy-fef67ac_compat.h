@@ -1,4 +1,4 @@
---- lib/snappy-fef67ac/compat.h.orig	2026-12-14 21:02:08 UTC
+--- lib/snappy-fef67ac/compat.h.orig	2026-12-31 21:56:41 UTC
 +++ lib/snappy-fef67ac/compat.h
 @@ -4,6 +4,8 @@
  

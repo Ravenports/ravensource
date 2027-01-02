@@ -1,4 +1,4 @@
---- lib/librdkafka-2.15.0/src/rdendian.h.orig	2026-12-14 21:02:08 UTC
+--- lib/librdkafka-2.15.0/src/rdendian.h.orig	2026-12-31 21:56:41 UTC
 +++ lib/librdkafka-2.15.0/src/rdendian.h
 @@ -40,7 +40,7 @@
   *   le64toh()

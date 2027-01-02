@@ -1,4 +1,4 @@
---- lib/onigmo/regint.h.orig	2026-12-14 21:02:08 UTC
+--- lib/onigmo/regint.h.orig	2026-12-31 21:56:41 UTC
 +++ lib/onigmo/regint.h
 @@ -242,7 +242,7 @@
  # define xsnprintf   sprintf_s

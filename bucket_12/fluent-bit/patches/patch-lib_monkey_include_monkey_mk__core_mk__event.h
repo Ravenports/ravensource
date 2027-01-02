@@ -1,4 +1,4 @@
---- lib/monkey/include/monkey/mk_core/mk_event.h.orig	2026-12-14 21:02:08 UTC
+--- lib/monkey/include/monkey/mk_core/mk_event.h.orig	2026-12-31 21:56:41 UTC
 +++ lib/monkey/include/monkey/mk_core/mk_event.h
 @@ -84,7 +84,7 @@
      /* do our best based on the operating system */

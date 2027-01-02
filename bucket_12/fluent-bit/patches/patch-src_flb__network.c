@@ -1,4 +1,4 @@
---- src/flb_network.c.orig	2026-12-14 21:02:08 UTC
+--- src/flb_network.c.orig	2026-12-31 21:56:41 UTC
 +++ src/flb_network.c
 @@ -2151,7 +2151,7 @@ static int net_address_unix_socket_peer_
                                                  int output_buffer_size,
