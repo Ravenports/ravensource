@@ -1,4 +1,4 @@
-DEF[PORTVERSION]=	0.38
+DEF[PORTVERSION]=	0.39
 # ------------------------------------------------------------------------
 
 NAMEBASE=		perl-Web-Scraper
@@ -43,11 +43,10 @@ DISTNAME=		Web-Scraper-${PORTVERSION}
 # |      runtime : URI
 # |      runtime : XML::XPathEngine
 # |      runtime : YAML
-# |        build : ExtUtils::MakeMaker (perl 5.42 core) (perl 5.44 core)
-# |        build : Test::Base
-# |        build : Test::More (perl 5.42 core) (perl 5.44 core)
-# |        build : Test::Requires
 # |    configure : Module::Build::Tiny
+# |         test : Test::Base
+# |         test : Test::More (perl 5.42 core) (perl 5.44 core)
+# |         test : Test::Requires
 
 [PERL_542].USES_ON=			perl:542,buildmodtiny,run
 [PERL_542].BUILDRUN_DEPENDS_ON=		perl-HTML-Parser:single:542
@@ -60,9 +59,7 @@ DISTNAME=		Web-Scraper-${PORTVERSION}
 					perl-URI:single:542
 					perl-XML-XPathEngine:single:542
 					perl-YAML:single:542
-[PERL_542].BUILD_DEPENDS_ON=		perl-Test-Base:single:542
-					perl-Test-Requires:single:542
-					perl-Module-Build-Tiny:single:542
+[PERL_542].BUILD_DEPENDS_ON=		perl-Module-Build-Tiny:single:542
 [PERL_544].USES_ON=			perl:544,buildmodtiny,run
 [PERL_544].BUILDRUN_DEPENDS_ON=		perl-HTML-Parser:single:544
 					perl-HTML-Selector-XPath:single:544
@@ -74,7 +71,5 @@ DISTNAME=		Web-Scraper-${PORTVERSION}
 					perl-URI:single:544
 					perl-XML-XPathEngine:single:544
 					perl-YAML:single:544
-[PERL_544].BUILD_DEPENDS_ON=		perl-Test-Base:single:544
-					perl-Test-Requires:single:544
-					perl-Module-Build-Tiny:single:544
+[PERL_544].BUILD_DEPENDS_ON=		perl-Module-Build-Tiny:single:544
 
