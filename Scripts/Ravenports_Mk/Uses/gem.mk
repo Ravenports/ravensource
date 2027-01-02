@@ -26,7 +26,7 @@ RUBYGEMBIN=	${LOCALBASE}/bin/gem34
 USING_RUBY=	3.4
 .  else
 GEMS_BASE_DIR=	lib/ruby/gems/4.0
-RUBYGEMBIN=	${LOCALBASE}/bin/gem33
+RUBYGEMBIN=	${LOCALBASE}/bin/gem40
 USING_RUBY=	4.0
 .  endif
 
