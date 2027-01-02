@@ -76,6 +76,9 @@ tuple[int, int]
   Returns image size as (width, height)``. By default, orientation metadata
 is applied for rotated JPEG/TIFF/AVIF/HEIF images; pass
 ``exif_rotation=False`` to get the stored size as-is.
+  For an SVG without an absolute width or height the size comes from its
+viewBox.
+  Only the first 8 KB of an SVG are read.
   On parsing errors it returns ``(-1, -1)``.
 
 * ``imagesize.getDPI(filepath: FileInput) -> tuple[int, int]
@@ -95,6 +98,3 @@ HTTP and HTTPS URLs are accepted as input. The library uses HTTP byte-range
 requests automatically so that pixel data does not need to be downloaded.
 If a
 server does not support range requests, it transparently falls back to one
-full
-download for compatibility. The first request is limited to 8 KiB; later
-random
