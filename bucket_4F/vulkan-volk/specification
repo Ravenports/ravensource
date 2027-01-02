@@ -1,0 +1,31 @@
+DEF[PORTVERSION]=	EXTRACT_INFO(VULKAN_SDK_VERSION)
+DEF[TAG]=		vulkan-sdk-${PORTVERSION}
+# ----------------------------------------------------------------------------
+
+NAMEBASE=		vulkan-volk
+VERSION=		${PORTVERSION}
+KEYWORDS=		graphics
+VARIANTS=		std
+SDESC[std]=		Meta loader for the Vulkan API
+HOMEPAGE=		https://github.com/zeux/volk
+CONTACT=		nobody
+
+DOWNLOAD_GROUPS=	main
+SITES[main]=		GITHUB/zeux:volk:${TAG}
+DISTFILE[1]=		generated:main
+
+SPKGS[std]=		single
+
+OPTIONS_AVAILABLE=	none
+OPTIONS_STANDARD=	none
+
+LICENSE=		MIT:single
+LICENSE_FILE=		MIT:{{WRKSRC}}/LICENSE.md
+LICENSE_SCHEME=		solo
+
+BUILD_DEPENDS=		vulkan-headers:single:std
+			vulkan-loader:dev:std
+BUILDRUN_DEPENDS=	vulkan-loader:primary:std
+
+USES=			cmake
+CMAKE_ARGS=		-DVOLK_INSTALL:BOOL=ON
