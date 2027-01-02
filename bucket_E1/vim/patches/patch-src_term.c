@@ -1,4 +1,4 @@
---- src/term.c.orig	2026-12-25 16:05:26 UTC
+--- src/term.c.orig	2027-01-01 16:49:03 UTC
 +++ src/term.c
 @@ -30,6 +30,7 @@
  #  include <termios.h>	    // seems to be required for some Linux
